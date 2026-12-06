@@ -102,7 +102,7 @@ metadata also does not spatially reorder particle attributes; that is a separate
 
 ### F04 — High: neighbour construction repeats its searches and loses spatial locality afterwards
 
-[discover_row](/Maelstrom/native/neighbours.cuh) performs nine binary lower-bound searches per
+[discover_row](/Maelstrom/native/device/neighbours.cuh) performs nine binary lower-bound searches per
 particle, then scans up to 27 adjacent cells. Count and fill repeat this geometry and distance work.
 The bounds-selected power-of-two width is conservative; for the usual radius 0.1 m it becomes
 0.125 m, admitting more candidates than a radius-width grid. The exact excess requires observation.
@@ -123,9 +123,9 @@ remain resource risks; a sparse benchmark is not proof of a universal linear bou
 
 ### F05 — High: the correction path pays for a CPU-library-compatible power operation
 
-[ordered_power](/Maelstrom/native/power.cuh) performs table-indexed binary64 logarithm/exponential
+[ordered_power](/Maelstrom/native/device/power.cuh) performs table-indexed binary64 logarithm/exponential
 arithmetic inside the pair loop to reproduce host `powf` rounding. The default exponent is 4,
-yet it still takes the general path. [Correction](/Maelstrom/native/solver.cu) executes this for
+yet it still takes the general path. [Correction](/Maelstrom/native/device/solver.cu) executes this for
 active pairs across eight iterations whenever artificial-pressure weight and strength are non-zero.
 
 This is a clear precision/compatibility cost to attribute, not proof that all 2.566 s of correction
@@ -137,7 +137,7 @@ the current compatibility path as its control.
 
 ### F06 — Medium to high: numerical rows are revisited to preserve detailed reference order
 
-[Operation 5](/Maelstrom/native/solver.cu) checks every fixed neighbour distance before multiplier
+[Operation 5](/Maelstrom/native/device/solver.cu) checks every fixed neighbour distance before multiplier
 work; operation 6 filters again for density, owner gradients and the remaining squared-gradient
 suffix; operation 7 revisits rows for correction. Prefix reuse is present and should stay.
 Repeated source-level distance expressions within an individual loop were already shared in the
