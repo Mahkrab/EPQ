@@ -1,0 +1,1707 @@
+diff --git a/build.rs b/build.rs
+index 6566453..edf82dd 100644
+--- a/build.rs
++++ b/build.rs
+@@ -56,6 +56,7 @@ fn main() {
+         "native/solver.h",
+         "native/solver.cu",
+         "native/neighbours.cuh",
++        "native/compact_grid.cuh",
+         "native/row_sort.cuh",
+         "native/spatial_sort.cuh",
+         "native/state_observation.cuh",
+diff --git a/docs/cuda.md b/docs/cuda.md
+index 87266b5..0800975 100644
+--- a/docs/cuda.md
++++ b/docs/cuda.md
+@@ -60,16 +60,22 @@ pageable uploads finish before dependent kernels read them. No shared primary-co
+ reset or process-wide stream is used.
+ 
+ Device data uses separate packed binary32 vectors (12 bytes), planes (16 bytes) and
+-cell entries (32 bytes); probe records use a checked 24-byte layout. u64 identities
+-remain in stable host order. The GPU sorts occupied cells and searches 27 neighbouring
+-cells using conservative power-of-two widths and strict binary32 distance membership.
++u32 compact-grid arrays; probe records use a checked 24-byte layout. u64 identities
++remain in stable host order. The GPU builds a histogram, exclusive cell prefix and
++particle-index scatter, then traverses adjacent cell ranges directly. Conservative
++power-of-two widths guarantee width >= support radius, so the search covers the
++27 adjacent cells with the existing strict binary32 distance membership. Large or
++sparse domains retain sorted 32-byte cells as a bounded-memory fallback. See
++[compact-grid maintenance and verification](compact-grid.md) for admission limits,
++layout, regression controls and benchmark commands.
+ An unsafe bounding diagonal retains distant-pair overflow checks rather than silently
+ discarding them.
+ 
+ Fixed prediction membership uses contiguous u32 neighbour indices and `N + 1` u64
+-row offsets. Count and fill assign adjacent lanes to particles in sorted cell order, improving
+-locality without reordering particle state. Each lane still writes its owner's identity-indexed
+-row and error record; candidate visitation and final ascending row order are unchanged.
++row offsets. Count and fill assign adjacent lanes to particles grouped by cell,
++without reordering particle state. Each lane writes its owner's identity-indexed
++row and error record. Atomic scatter order may vary; the retained row sort restores
++exact ascending identity order before any PBF reduction.
+ A counting pass determines exact row lengths, followed on the same stream by
+ checked integer prefix kernels. Block scans, a scan of block totals and carry addition produce
+ the exact exclusive row offsets. Counts are checked against the row bound before use; only the
+@@ -126,16 +132,14 @@ after submission, while host transfers and growing reservations wait before acce
+ Reservations within capacity and empty transfers require no driver call. Synchronous host
+ copies finish their borrows before returning and add no empty stream wait. Numerical checks and their stage,
+ particle and expression ordering remain unchanged. Final state still returns for inspection.
+-Cell generation, spatial sorting and neighbour counting run in order on the private stream,
+-with one completion at the checked count. Spatial sorting first orders block-sized tiles in
+-shared memory, then merges adjacent runs through two equally sized cell buffers. The final
+-merge always lands at the original cell-array address, without a copy-back pass. Ordering
+-uses all three signed 64-bit coordinates and the particle-index tie-breaker; padding sentinels
+-are retained. A separate sorting entry point keeps its shared-memory allocation out of the
+-numerical kernels. At block size 128 this takes seven sorting launches for 8,000 particles
+-and eleven for 110,592, replacing 91 and 153 global bitonic passes. The second buffer costs
+-32 bytes per padded entry (256 KiB and 4 MiB respectively), retained across timesteps. Their kernels and dependencies are
+-unchanged. Immediate submission failure stops the batch and drains outstanding work;
++Grid construction and neighbour counting run in order on the private stream,
++with one completion at the checked count. The compact grid uses six launches for
++clear, histogram, block scan, block-total scan, carry/cursor initialisation and scatter.
++Cell arrays and scan scratch share one reusable allocation; the normal path allocates
++neither padded cell records nor merge buffers. The sorted fallback still orders block
++sized tiles in shared memory and merges adjacent runs through two cell buffers.
++It retains the full signed coordinates, identity tie-breaker and padding sentinels.
++Immediate submission failure stops the batch and drains outstanding work;
+ completion faults take precedence and invalidate the context before returning. An unchecked
+ submission can report success before a device fault is observed; the next diagnostic or
+ host access reports that completion failure. Failed completion prevents copies, allocation
+@@ -212,8 +216,8 @@ For inputs of at least 32,000 particles, neighbour rows are interleaved in tiles
+ 32 identities. Each tile reserves its longest row for every lane; readers still
+ visit exactly the original identity-sorted members, excluding padding. Compact
+ CSR offsets retain logical row lengths, while a checked integer prefix supplies
+-the physical allocation size. Tile offsets reuse the cell sort's finished scratch
+-half. Cooperative row sorting uses the same network and unrestricted dense-row
++the physical allocation size. Tile offsets occupy an aligned trailer of the
++compact grid allocation, or the finished merge scratch half on the fallback path. Cooperative row sorting uses the same network and unrestricted dense-row
+ fallback with a stride of 32. Small inputs retain compact rows because their
+ measured timestep saving did not repay tiled construction. This storage choice
+ changes neither prediction membership nor the arithmetic/cancellation sequence.
+diff --git a/native/bridge.cpp b/native/bridge.cpp
+index 4118cef..32e7b0b 100644
+--- a/native/bridge.cpp
++++ b/native/bridge.cpp
+@@ -62,6 +62,7 @@ struct Resource {
+     CUfunction spatial_sort = nullptr;
+     CUfunction observe_state = nullptr;
+     CUfunction prefix_counts = nullptr;
++    CUfunction compact_grid = nullptr;
+     CUdeviceptr diagnostic = 0;
+     void *host_diagnostic = nullptr;
+     bool diagnostic_clear = false;
+@@ -109,6 +110,7 @@ static Status initialise(Resource &r, int ordinal, const char *ptx,
+     if (!status.code && (code = d.cuModuleGetFunction_fn(&r.spatial_sort, r.module, "spatial_sort")) != CUDA_SUCCESS) status = {code, 5};
+     if (!status.code && (code = d.cuModuleGetFunction_fn(&r.observe_state, r.module, "observe_state")) != CUDA_SUCCESS) status = {code, 5};
+     if (!status.code && (code = d.cuModuleGetFunction_fn(&r.prefix_counts, r.module, "prefix_counts")) != CUDA_SUCCESS) status = {code, 5};
++    if (!status.code && (code = d.cuModuleGetFunction_fn(&r.compact_grid, r.module, "compact_grid")) != CUDA_SUCCESS) status = {code, 5};
+     // Pageable uploads may return before DMA finishes on the legacy stream.
+     // This private stream must inherit that dependency before reading the data.
+     if (!status.code && (code = d.cuStreamCreate_fn(&r.stream, CU_STREAM_DEFAULT)) != CUDA_SUCCESS) status = {code, 6};
+@@ -277,10 +279,29 @@ static Status solver(Resource &r, SolverSettings settings, unsigned int operatio
+     const bool state=observation==Observation::State;
+     const bool prefix=observation==Observation::CountPrefix || observation==Observation::Prefix;
+     const bool tiled=settings.neighbour_layout==1;
++    const bool grid_build=operation==26;
++    std::uint64_t index_bytes=static_cast<std::uint64_t>(settings.padded)*64;
++    if (settings.grid_cells) {
++        if (operation==2 || operation==3 || operation==13) return {CUDA_ERROR_INVALID_VALUE,7};
++        // Mirror the Rust admission policy at the native trust boundary. All
++        // arithmetic below is u64 and capped before computing buffer addresses.
++        std::uint64_t cells=1;
++        for (unsigned int axis=0;axis<3;++axis) {
++            const auto dimension=settings.grid_dims[axis];
++            if (!dimension || dimension>16777216 || settings.grid_min[axis]<-(1LL<<51) || settings.grid_min[axis]>(1LL<<51)) return {CUDA_ERROR_INVALID_VALUE,7};
++            cells*=dimension;
++            if (cells>16777216) return {CUDA_ERROR_INVALID_VALUE,7};
++        }
++        if (cells!=settings.grid_cells || cells>std::max<std::uint64_t>(4096,static_cast<std::uint64_t>(settings.count)*8)) return {CUDA_ERROR_INVALID_VALUE,7};
++        const auto words=3*cells+1+2*static_cast<std::uint64_t>(settings.count)+(cells+256)/256;
++        if (settings.tile_base!=(words+1)/2 || !std::isfinite(settings.width) ||
++            !std::isfinite(settings.radius) || settings.radius<=0 || settings.width<settings.radius) return {CUDA_ERROR_INVALID_VALUE,7};
++        index_bytes=(settings.tile_base+(static_cast<std::uint64_t>(settings.count)+31)/32+1)*8;
++    } else if (grid_build || settings.tile_base) return {CUDA_ERROR_INVALID_VALUE,7};
+     if (settings.neighbour_layout>1 || (observation!=Observation::None && (!diagnostic || grouped)) ||
+         (state && operation>1) || (prefix && operation!=4) ||
+         (grouped && (!diagnostic || (operation!=5 && operation!=9))) ||
+-        (operation>17 && operation!=24) || ((operation==2 || (operation==4 && observation!=Observation::Prefix) || operation==12) && (!std::isfinite(settings.width) || settings.width<=0)) ||
++        (operation>17 && operation!=24 && !grid_build) || ((operation==2 || (operation==4 && observation!=Observation::Prefix) || operation==12) && (!std::isfinite(settings.width) || settings.width<=0)) ||
+         (threads!=32 && threads!=64 && threads!=128 && threads!=256) ||
+         settings.padded==0 || (settings.padded&(settings.padded-1)) ||
+         settings.count>settings.padded || settings.entries>static_cast<std::uint64_t>(PTRDIFF_MAX)/4 ||
+@@ -292,8 +313,13 @@ static Status solver(Resource &r, SolverSettings settings, unsigned int operatio
+     std::uint64_t required[14]={n*12,velocity_bytes,n*12,velocity_bytes,n*4,n*4,n*4,n ? std::max<std::uint64_t>(n*12,32) : (prefix ? 32 : 0),n*(grouped && operation==5 ? sizeof(PendingJacobi) : sizeof(Vector)),
+         static_cast<std::uint64_t>(settings.planes)*16,static_cast<std::uint64_t>(settings.padded)*64,
+         settings.entries*4,n*4,(n+1)*8};
++    const bool lookup=operation==2 || operation==3 || operation==13 || grid_build ||
++        (operation==4 && observation!=Observation::Prefix) || operation==12;
++    const bool needs_tiles=tiled && !state && (n || prefix);
++    const auto tile_base=settings.tile_base ? settings.tile_base : static_cast<std::uint64_t>(settings.padded)*4;
++    required[10]=lookup && n ? index_bytes : needs_tiles ? (tile_base+(n+31)/32+1)*8 : 0;
+     for (unsigned int slot=0;slot<14;++slot) if (required[slot]>r.capacities[slot]) return {CUDA_ERROR_INVALID_VALUE,7};
+-    if (diagnostic && !r.diagnostic_clear) return {CUDA_ERROR_INVALID_VALUE,7};
++    if ((diagnostic || grid_build) && !r.diagnostic_clear) return {CUDA_ERROR_INVALID_VALUE,7};
+     if (!settings.count && !prefix) {
+         // Empty observations still complete an attempt's queued reset, so
+         // acceptance and deferred driver errors obey the non-empty contract.
+@@ -307,7 +333,11 @@ static Status solver(Resource &r, SolverSettings settings, unsigned int operatio
+         return status;
+     }
+     const unsigned int passes=grouped ? (operation==5 ? 4 : 2) : 1;
+-    const unsigned int record_count=prefix || (state && operation==0) ? 2 : passes;
++    // Grid build owns slot two; count and neighbour-prefix errors own zero
++    // and one. Its completed failure gates both discovery stages without
++    // racing their own particle-priority reductions.
++    const unsigned int record_count=prefix && settings.grid_cells ? 3 :
++        prefix || (state && operation==0) ? 2 : passes;
+     std::uint64_t records[4]={UINT64_MAX,UINT64_MAX,UINT64_MAX,UINT64_MAX};
+     if (diagnostic) r.diagnostic_clear=false;
+     const auto status=solver_call(r,diagnostic ? Boundary::Observe : Boundary::Submit,[&]() -> Status {
+@@ -318,6 +348,7 @@ static Status solver(Resource &r, SolverSettings settings, unsigned int operatio
+         buffers.diagnostic=nullptr;
+         buffers.first_operation=grouped ? operation : 0;
+         if (diagnostic) __builtin_memcpy(&buffers.diagnostic,&r.diagnostic,sizeof(r.diagnostic));
++        if (grid_build) __builtin_memcpy(&buffers.diagnostic,&r.diagnostic,sizeof(r.diagnostic));
+         const bool sort=operation==13;
+         unsigned int kernel_operation=sort ? 3 : operation;
+         void *args[]={&buffers,&settings,&kernel_operation};
+@@ -331,6 +362,19 @@ static Status solver(Resource &r, SolverSettings settings, unsigned int operatio
+                 1,1,threads,1,1,0,r.stream,args,nullptr);
+             return {code,code==CUDA_SUCCESS ? 0 : 9};
+         };
++        if (grid_build) {
++            function=r.compact_grid;
++            // Fixed scan block size is independent of the numerical block policy.
++            threads=256;
++            for (kernel_operation=27;kernel_operation<=32;++kernel_operation) {
++                count=kernel_operation==27 ? settings.grid_cells :
++                    (kernel_operation==28 || kernel_operation==32) ? settings.count :
++                    kernel_operation==30 ? 256 : static_cast<std::uint64_t>(settings.grid_cells)+1;
++                const auto result=launch();
++                if (result.code) return result;
++            }
++            return {0,0};
++        }
+         if (!sort) {
+             for (unsigned int pass=0;observation!=Observation::Prefix && (!prefix || settings.count) && pass<passes;++pass) {
+                 kernel_operation=operation+pass;
+diff --git a/native/neighbours.cuh b/native/neighbours.cuh
+index 33547f2..c940711 100644
+--- a/native/neighbours.cuh
++++ b/native/neighbours.cuh
+@@ -1,9 +1,10 @@
+ // Prediction-time rows contain only actual neighbours, sorted by identity. The
+ // count and fill passes share geometry; checked prefix totals determine storage.
+ // Tiled rows interleave 32 identities without changing their logical sequence.
+-// Their offsets occupy the cell sort's unused second half after sorting finishes.
++// Tile offsets use the grid trailer, or the fallback sort's finished scratch.
+ #pragma once
+ #include "row_sort.cuh"
++#include "compact_grid.cuh"
+ 
+ struct Members {
+     const std::uint32_t *indices;
+@@ -16,7 +17,7 @@ struct Members {
+         // allocation). Do not form a padded lane pointer for an empty row.
+         if (stop) {
+             if (s.neighbour_layout==1) {
+-                const auto offsets=reinterpret_cast<const std::uint64_t *>(b.cells+s.padded);
++                const auto offsets=tile_offsets(b,s);
+                 indices=b.neighbours+offsets[i/32]+i%32;
+                 stride=32;
+             } else indices=b.neighbours+b.offsets[i];
+@@ -56,6 +57,33 @@ __device__ void discover_row(SolverBuffers b, SolverSettings s, unsigned int i,
+     std::uint64_t stop=fill ? b.offsets[i+1] : 0;
+     if (fill && (start>stop || stop>s.entries)) { c.error=52; return; }
+     Cell origin=cell(b.position[i],s.width,i);
++    if (s.grid_cells) {
++        // width >= radius is established by the shared power-of-two policy.
++        // Signed arithmetic clips boundary cells before flattening the key.
++        for (int x=-1;x<=1;++x) for (int y=-1;y<=1;++y) for (int z=-1;z<=1;++z) {
++            const long long cx=origin.x-s.grid_min[0]+x;
++            const long long cy=origin.y-s.grid_min[1]+y;
++            const long long cz=origin.z-s.grid_min[2]+z;
++            if (cx<0 || cy<0 || cz<0 || cx>=s.grid_dims[0] || cy>=s.grid_dims[1] || cz>=s.grid_dims[2]) continue;
++            const auto id=(static_cast<std::uint64_t>(cx)*s.grid_dims[1]+cy)*s.grid_dims[2]+cz;
++            const auto offsets=grid_offsets(b,s);
++            const auto indices=grid_indices(b,s);
++            for (auto k=offsets[id];k<offsets[id+1];++k) {
++                const auto j=indices[k];
++                if (i!=j && separation(b.position[i],b.position[j],c)<s.radius) {
++                    if (fill) {
++                        if (cursor==stop) { c.error=52; return; }
++                        const auto target=s.neighbour_layout==1 ? tile_offsets(b,s)[i/32]+(cursor-start)*32+i%32 : cursor;
++                        b.neighbours[target]=j;
++                    }
++                    ++cursor;
++                }
++            }
++        }
++        if (fill) { if (cursor!=stop) c.error=52; }
++        else { if (!i) b.offsets[0]=0; b.offsets[i+1]=cursor; }
++        return;
++    }
+     for (int x=-1;x<=1;++x) for (int y=-1;y<=1;++y) {
+         // Each z-cell run keeps its own loop. The sorted cursor can advance
+         // between all three without repeating the column's lower-bound search.
+@@ -72,7 +100,7 @@ __device__ void discover_row(SolverBuffers b, SolverSettings s, unsigned int i,
+                         if (cursor==stop) { c.error=52; return; }
+                         auto target=cursor;
+                         if (s.neighbour_layout==1) {
+-                            const auto offsets=reinterpret_cast<const std::uint64_t *>(b.cells+s.padded);
++                            const auto offsets=tile_offsets(b,s);
+                             target=offsets[i/32]+(cursor-start)*32+i%32;
+                         }
+                         b.neighbours[target]=j;
+diff --git a/native/solver.cu b/native/solver.cu
+index c3f469a..535042b 100644
+--- a/native/solver.cu
++++ b/native/solver.cu
+@@ -103,16 +103,19 @@ extern "C" __global__ void solver(SolverBuffers b, SolverSettings s, unsigned in
+         if (b.errors[owner] || start>stop || stop>s.entries) return;
+         if (start!=stop) {
+             if (s.neighbour_layout==1) {
+-                const auto offsets=reinterpret_cast<const std::uint64_t *>(b.cells+s.padded);
++                const auto offsets=tile_offsets(b,s);
+                 sort_row_cooperatively<32>(b.neighbours+offsets[owner/32]+owner%32,stop-start,threadIdx.x%32);
+             } else sort_row_cooperatively(b.neighbours+start,stop-start,threadIdx.x%32);
+         }
+         return;
+     }
++    // Build diagnostics are immutable during discovery. Never skip a row on
++    // another row's current-pass error: it may have a lower identity.
++    if ((operation==4 || operation==12) && s.grid_cells && b.diagnostic && b.diagnostic[2]!=ULLONG_MAX) return;
+     if (lane>=s.count) return;
+     // Adjacent lanes traverse nearby cells, while offsets and diagnostics stay
+     // indexed by particle identity. Every particle still owns exactly one row.
+-    auto i=(operation==4 || operation==12) ? b.cells[lane].index
++    auto i=(operation==4 || operation==12) ? (s.grid_cells ? grid_indices(b,s)[lane] : b.cells[lane].index)
+         : static_cast<unsigned int>(lane);
+     const auto pass=b.first_operation ? operation-b.first_operation : 0;
+     // Earlier kernels have completed on this stream. Their records are no
+diff --git a/native/solver.h b/native/solver.h
+index 06bb9d0..48e7d80 100644
+--- a/native/solver.h
++++ b/native/solver.h
+@@ -28,8 +28,14 @@ struct SolverSettings {
+     std::uint64_t entries;
+     float xsph, vorticity;
+     // Zero selects compact CSR; one selects identity-ordered rows interleaved
+-    // in tiles of 32. Tile offsets reuse the finished cell sort's second half.
++    // in tiles of 32. Tile offsets use the grid trailer or finished sort scratch.
+     std::uint32_t neighbour_layout;
++    // A zero cell count selects the bounded-memory sorted fallback. Otherwise
++    // slot 10 is u32 grid arrays followed by aligned u64 tile offsets.
++    std::int64_t grid_min[3];
++    std::uint32_t grid_dims[3], grid_cells;
++    std::uint64_t tile_base; // u64 words from slot 10; zero uses legacy layout
++
+ };
+ struct SolverBuffers {
+     Vector *old_position, *old_velocity, *position, *velocity;
+@@ -45,6 +51,7 @@ struct SolverBuffers {
+ };
+ static_assert(sizeof(Vector) == 12 && sizeof(DevicePlane) == 16 && sizeof(Cell) == 32);
+ static_assert(sizeof(PendingJacobi) == 16);
+-static_assert(sizeof(SolverSettings) == 104 && offsetof(SolverSettings, width) == 64);
++static_assert(sizeof(SolverSettings) == 152 && offsetof(SolverSettings, width) == 64 &&
++              offsetof(SolverSettings, grid_min) == 104 && offsetof(SolverSettings, tile_base) == 144);
+ static_assert(sizeof(SolverBuffers) == 128 && offsetof(SolverBuffers,diagnostic) == 112 &&
+               offsetof(SolverBuffers,first_operation) == 120);
+diff --git a/native/state_observation.cuh b/native/state_observation.cuh
+index f037f54..bbfa315 100644
+--- a/native/state_observation.cuh
++++ b/native/state_observation.cuh
+@@ -101,18 +101,18 @@ __device__ void inclusive_block_prefix(std::uint64_t *scan) {
+ // dimension, their complete sum fits u64. Invalid counts are diagnosed before
+ // later kernels may use the resulting offsets or allocate neighbour storage.
+ extern "C" __global__ void prefix_counts(SolverBuffers b, SolverSettings s, unsigned int operation) {
+-    if (b.diagnostic[0]!=ULLONG_MAX) return;
++    if (b.diagnostic[0]!=ULLONG_MAX || (s.grid_cells && b.diagnostic[2]!=ULLONG_MAX)) return;
+     const auto lane=threadIdx.x;
+     __shared__ std::uint64_t scan[256];
+     if (operation==25) {
+         // CSR offsets are complete and checked. Pad each group of 32 rows to
+         // its longest row, then scan tile sizes using contiguous lane-owned
+-        // slices. The cell sort has finished with this second scratch half.
++        // slices. The grid trailer or finished sort scratch owns these offsets.
+         // A partial tile reserves all 32 lanes, so every numerical row uses
+         // the same stride without reading another row's padding.
+         if (blockIdx.x || b.diagnostic[1]!=ULLONG_MAX) return;
+         const auto tiles=(static_cast<std::uint64_t>(s.count)+31)/32;
+-        auto *offsets=reinterpret_cast<std::uint64_t *>(b.cells+s.padded);
++        auto *offsets=tile_offsets(b,s);
+         const auto chunk=(tiles+blockDim.x-1)/blockDim.x;
+         const auto first=lane*chunk, last=min(first+chunk,tiles);
+         std::uint64_t sum=0;
+diff --git a/src/cuda/solver.rs b/src/cuda/solver.rs
+index 657ba10..38099f3 100644
+--- a/src/cuda/solver.rs
++++ b/src/cuda/solver.rs
+@@ -40,10 +40,16 @@ pub(super) struct Settings {
+     xsph: f32,
+     vorticity: f32,
+     neighbour_layout: u32,
++    grid_min: [i64; 3],
++    grid_dims: [u32; 3],
++    grid_cells: u32,
++    tile_base: u64,
+ }
+ const _: () = {
+-    assert!(size_of::<Settings>() == 104 && align_of::<Settings>() == 8);
++    assert!(size_of::<Settings>() == 152 && align_of::<Settings>() == 8);
+     assert!(std::mem::offset_of!(Settings, width) == 64);
++    assert!(std::mem::offset_of!(Settings, grid_min) == 104);
++    assert!(std::mem::offset_of!(Settings, tile_base) == 144);
+ };
+ 
+ #[derive(Debug)]
+@@ -51,7 +57,9 @@ pub(crate) struct CudaSolver {
+     pub(crate) context: CudaContext,
+     threads: u32,
+     neighbour_capacity: usize,
++    index_capacity: usize,
+     resident: bool,
++    force_sorted: bool,
+ }
+ 
+ pub(crate) struct CudaStepOutput {
+@@ -112,6 +120,66 @@ fn settings(
+     })
+ }
+ 
++// Dense-grid admission is bounded both absolutely and relative to occupied
++// particles. Sparse volumes retain the existing sorted GPU path. Width is the
++// shared exact power of two >= radius, keeping the adjacent-cell radius at one.
++const MAX_GRID_CELLS: u64 = 16 * 1024 * 1024;
++fn tile_base(s: Settings) -> usize {
++    if s.tile_base == 0 {
++        s.padded as usize * 4
++    } else {
++        s.tile_base as usize
++    }
++}
++fn configure_grid(s: &mut Settings, lower: Vec3, upper: Vec3) {
++    if s.count == 0 || !s.width.is_finite() || s.width < f64::from(s.radius) || s.width <= 0.0 {
++        return;
++    }
++    let mut cells = 1_u64;
++    for (axis, (low, high)) in array(lower).into_iter().zip(array(upper)).enumerate() {
++        let lo = (f64::from(low) / s.width).floor();
++        let hi = (f64::from(high) / s.width).floor();
++        // The width policy bounds live coordinates by 2^50. Check before any
++        // integer cast so this helper also rejects malformed/extreme settings.
++        if !lo.is_finite()
++            || !hi.is_finite()
++            || lo < -(1_i64 << 51) as f64
++            || hi > (1_i64 << 51) as f64
++            || lo > hi
++        {
++            return;
++        }
++        let dimension = hi as i64 - lo as i64 + 1;
++        let Ok(dimension) = u32::try_from(dimension) else {
++            return;
++        };
++        let Some(product) = cells.checked_mul(u64::from(dimension)) else {
++            return;
++        };
++        cells = product;
++        if cells > MAX_GRID_CELLS || cells > (u64::from(s.count) * 8).max(4096) {
++            return;
++        }
++        s.grid_min[axis] = lo as i64;
++        s.grid_dims[axis] = dimension;
++    }
++    s.grid_cells = cells as u32;
++    let words = 3 * cells + 1 + 2 * u64::from(s.count) + (cells + 1).div_ceil(256);
++    s.tile_base = words.div_ceil(2);
++}
++
++fn max_index_bytes(s: Settings) -> Result<usize, CudaError> {
++    let n = u128::from(s.count);
++    let cells = u128::from(MAX_GRID_CELLS).min((n * 8).max(4096));
++    let words = 3 * cells + 1 + 2 * n + (cells + 1).div_ceil(256);
++    let grid = (words.div_ceil(2) + n.div_ceil(32) + 1) * 8;
++    let limit = grid.max(u128::from(s.padded) * 64);
++    usize::try_from(limit)
++        .ok()
++        .filter(|&size| size <= isize::MAX as usize)
++        .ok_or(CudaError::Capacity)
++}
++
+ fn storage_sizes(s: Settings) -> Result<[usize; 14], CudaError> {
+     let n = u128::from(s.count);
+     let velocity = if n == 0 { 0 } else { n * 12 + 16 };
+@@ -128,7 +196,11 @@ fn storage_sizes(s: Settings) -> Result<[usize; 14], CudaError> {
+         // error word; position/velocity candidates later use its vector prefix.
+         n * 16,
+         u128::from(s.planes) * 16,
+-        u128::from(s.padded) * 64,
++        if s.grid_cells == 0 {
++            u128::from(s.padded) * 64
++        } else {
++            (u128::from(s.tile_base) + u128::from(s.count).div_ceil(32) + 1) * 8
++        },
+         u128::from(s.entries) * 4,
+         n * 4,
+         (n + 1) * 8,
+@@ -200,7 +272,10 @@ impl CudaSolver {
+             context: CudaContext::new(device)?,
+             threads,
+             neighbour_capacity: 0,
++            index_capacity: 0,
+             resident: false,
++            force_sorted: std::env::var_os("MAELSTROM_CUDA_SPATIAL_INDEX").as_deref()
++                == Some(std::ffi::OsStr::new("sort")),
+         })
+     }
+ 
+@@ -212,7 +287,11 @@ impl CudaSolver {
+     ) -> Result<(), CudaError> {
+         self.resident = false;
+         for (slot, size) in storage_sizes(s)?.into_iter().enumerate() {
+-            self.context.inner.reserve(slot as u32, size)?;
++            // The prediction bounds select and reserve the index later. Avoid
++            // a full legacy cell allocation before a compact-grid first step.
++            if slot != 10 {
++                self.context.inner.reserve(slot as u32, size)?;
++            }
+         }
+         let positions: Vec<_> = host_values(particles.iter().map(|p| array(p.position_m)))?;
+         let velocities: Vec<_> = host_values(particles.iter().map(|p| array(p.velocity_m_s)))?;
+@@ -235,6 +314,7 @@ impl CudaSolver {
+ 
+     fn operation(&mut self, s: Settings, operation: u32) -> Result<(), StepError> {
+         if operation == 2 || operation == 3 {
++            self.reserve_index(s)?;
+             return self
+                 .context
+                 .inner
+@@ -275,27 +355,59 @@ impl CudaSolver {
+         while s.width < minimum {
+             s.width *= 2.0;
+         }
++        self.select_grid(s, lower, upper);
+         self.discover_with_width(s)
+     }
+ 
++    fn select_grid(&self, s: &mut Settings, lower: Vec3, upper: Vec3) {
++        s.grid_cells = 0;
++        s.tile_base = 0;
++        if !self.force_sorted {
++            configure_grid(s, lower, upper);
++        }
++    }
++
++    fn reserve_index(&mut self, s: Settings) -> Result<(), CudaError> {
++        let required = storage_sizes(s)?[10];
++        if required > self.index_capacity {
++            // Moving bounds can add a few cells every step. Amortise those
++            // changes without exceeding either representation's validated cap.
++            let limit = max_index_bytes(s)?;
++            let capacity = self
++                .index_capacity
++                .checked_add(self.index_capacity / 2)
++                .unwrap_or(limit)
++                .max(required)
++                .min(limit);
++            self.context.inner.reserve(10, capacity)?;
++            self.index_capacity = capacity;
++        }
++        Ok(())
++    }
++
+     fn discover_with_width(&mut self, s: &mut Settings) -> Result<(), StepError> {
+         s.entries = 0;
+         if s.count == 0 {
+             self.context.inner.upload(13, &[0_u64])?;
+             return Ok(());
+         }
++        self.reserve_index(*s)?;
+         // Cell generation, sorting, counting and checked prefix formation share
+         // the stream. The host needs only the total before allocating row storage.
+-        self.operation(*s, 2)?;
+-        if s.padded > 1 {
+-            self.context.inner.launch(*s, 13, self.threads)?;
++        if s.grid_cells != 0 {
++            self.context.inner.launch(*s, 26, self.threads)?;
++        } else {
++            self.operation(*s, 2)?;
++            if s.padded > 1 {
++                self.context.inner.launch(*s, 13, self.threads)?;
++            }
+         }
+         let record = self.context.inner.prefix(*s, self.threads, true)?;
+         diagnostic_error(record, s.count)?;
+         s.entries = if s.neighbour_layout == 1 {
+             self.context.inner.download_at::<u64>(
+                 10,
+-                s.padded as usize * 4 + (s.count as usize).div_ceil(32),
++                tile_base(*s) + (s.count as usize).div_ceil(32),
+                 1,
+             )?[0]
+         } else {
+@@ -387,6 +499,7 @@ impl CudaSolver {
+         // The PC comparison favours compact rows for small inputs. Larger
+         // inputs amortise tiled construction across repeated numerical passes.
+         s.neighbour_layout = u32::from(particles.len() >= 32_000);
++        self.select_grid(&mut s, lower, upper);
+         self.discover_with_width(&mut s)?;
+         check_cancellation(cancelled)?;
+         clock.mark(Stage::NeighbourSearch);
+@@ -572,3 +685,7 @@ mod mirror_tests;
+ #[cfg(test)]
+ #[path = "../../tests/unit/cuda/tiled_tests.rs"]
+ mod tiled_tests;
++
++#[cfg(test)]
++#[path = "../../tests/unit/cuda/compact_grid_tests.rs"]
++mod compact_grid_tests;
+diff --git a/tests/native/tests.cpp b/tests/native/tests.cpp
+index 873b6e8..e83b444 100644
+--- a/tests/native/tests.cpp
++++ b/tests/native/tests.cpp
+@@ -187,6 +187,43 @@ static void ready(Resource &r) {
+     assert(observed.pops == 1);
+ }
+ 
++static void compact_grid_submissions() {
++    for (unsigned int failure=0;failure<=6;++failure) {
++        observed={};Resource r;ready(r);
++        SolverSettings s{};s.count=5;s.padded=8;s.radius=1;s.width=1;
++        s.grid_dims[0]=4;s.grid_dims[1]=s.grid_dims[2]=1;s.grid_cells=4;s.tile_base=12;
++        for (unsigned int slot=0;slot<14;++slot)
++            assert(maelstrom_cuda_storage(&r,slot,nullptr,512,0).code==0);
++        assert(maelstrom_cuda_begin_attempt(&r).code==0);
++        auto bad=s;bad.grid_dims[0]=UINT32_MAX;
++        assert(maelstrom_cuda_solver(&r,bad,26,128).stage==7 && !r.poisoned);
++        bad=s;bad.tile_base++;
++        assert(maelstrom_cuda_solver(&r,bad,26,128).stage==7 && !r.poisoned);
++        bad=s;bad.width=0.5;
++        assert(maelstrom_cuda_solver(&r,bad,26,128).stage==7 && !r.poisoned);
++        for (auto operation : {2U,3U,13U})
++            assert(maelstrom_cuda_solver(&r,s,operation,128).stage==7 && !r.poisoned);
++        observed.record_solver=true;observed.fail_launch=failure;
++        const auto completions=observed.completions;
++        const auto status=maelstrom_cuda_solver(&r,s,26,128);
++        assert(observed.launches.size()==(failure ? failure : 6));
++        for (unsigned int k=0;k<observed.launches.size();++k) {
++            assert(observed.launches[k].operation==27+k);
++            assert(observed.launches[k].block==256);
++        }
++        assert(status.code ? r.poisoned && observed.completions==completions+1 :
++            !r.poisoned && observed.completions==completions && r.pending);
++    }
++    observed={};Resource r;ready(r);
++    assert(maelstrom_cuda_storage(&r,10,nullptr,64,0).code==0);
++    const auto original=r.slots[10];
++    observed.fail=7;
++    assert(maelstrom_cuda_storage(&r,10,nullptr,1024,0).stage==7 && !r.poisoned);
++    assert(r.slots[10]==original && r.capacities[10]==64);
++    observed.fail=0;
++    assert(maelstrom_cuda_storage(&r,10,nullptr,1024,0).code==0);
++}
++
+ static void sort_batches() {
+     for (auto threads : {32U,64U,128U,256U}) {
+         observed={};
+@@ -692,6 +729,7 @@ int main() {
+     compact_observation_failures();
+     submission_boundaries();
+     accepted_vectors();
++    compact_grid_submissions();
+     sort_batches();
+     merge_sort_submissions();
+     row_sort_batches();
+diff --git a/tests/unit/cuda/solver_tests.rs b/tests/unit/cuda/solver_tests.rs
+index 93bdf30..d11ad19 100644
+--- a/tests/unit/cuda/solver_tests.rs
++++ b/tests/unit/cuda/solver_tests.rs
+@@ -675,6 +675,7 @@ fn hardware_failed_fill_does_not_sort_invalid_rows_and_can_retry() {
+         s.radius = 0.1;
+         s.width = 0.125;
+         s.entries = 6;
++        gpu.select_grid(&mut s, Vec3::ZERO, Vec3::ZERO);
+         let before = vec![99_u32; 6];
+         gpu.context.inner.upload(11, &before).unwrap();
+         // Every range is reversed or beyond storage. No lane may access it.
+@@ -715,6 +716,7 @@ fn hardware_compact_rows_grow_shrink_and_reject_inconsistent_offsets() {
+     let mut s = settings(&config, 2, 0).unwrap();
+     s.width = 0.125;
+     s.entries = 2;
++    gpu.select_grid(&mut s, Vec3::ZERO, Vec3::ZERO);
+     // A bad row must fail before writing past its reserved range. This private
+     // injection does not expose arbitrary native buffers through the public API.
+     gpu.context.inner.upload(13, &[0_u64, 0, 2]).unwrap();
+diff --git a/tests/unit/cuda/spatial_sort_tests.rs b/tests/unit/cuda/spatial_sort_tests.rs
+index 7af771f..c19570e 100644
+--- a/tests/unit/cuda/spatial_sort_tests.rs
++++ b/tests/unit/cuda/spatial_sort_tests.rs
+@@ -20,6 +20,10 @@ fn hardware_spatial_sort_preserves_full_keys_padding_and_reused_storage() {
+             ];
+             let s = settings(&config, count, 0).unwrap();
+             gpu.prepare(s, &particles, &[]).unwrap();
++            gpu.context
++                .inner
++                .reserve(10, storage_sizes(s).unwrap()[10])
++                .unwrap();
+             let coordinates = [i64::MIN, -(1_i64 << 52), -1, 0, 1, 1_i64 << 52, i64::MAX];
+             let mut keys: Vec<_> = (0..count)
+                 .map(|i| {
+diff --git a/tests/unit/cuda/tiled_tests.rs b/tests/unit/cuda/tiled_tests.rs
+index bd67307..ba47d51 100644
+--- a/tests/unit/cuda/tiled_tests.rs
++++ b/tests/unit/cuda/tiled_tests.rs
+@@ -211,7 +211,7 @@ fn tiled_density_matches_independent_intermediates_for_fixed_rows() {
+                 assert_eq!(
+                     gpu.context
+                         .inner
+-                        .download_at::<u64>(10, s.padded as usize * 4, tile_offsets.len())
++                        .download_at::<u64>(10, tile_base(s), tile_offsets.len())
+                         .unwrap(),
+                     tile_offsets
+                 );
+diff --git a/docs/compact-grid.md b/docs/compact-grid.md
+new file mode 100644
+index 0000000..8ae1ccc
+--- /dev/null
++++ b/docs/compact-grid.md
+@@ -0,0 +1,151 @@
++# CUDA compact uniform grid
++
++Normal neighbour discovery builds a compact uniform grid on the resource's existing
++CUDA context and stream. It replaces operation 13 and the cell-key lower-bound
++searches. This checkout's previous operation 13 was already a tiled merge sort;
++the original individual bitonic stages remain available to existing regression tests.
++There is no Runtime API dependency or new full-particle host observation.
++
++The PTX-only build compiles `native/kernels.cu`, then the C++ bridge loads its named
++entry points through the Driver API. A host CUB device-scan dispatch would not fit
++that compilation boundary without changing the host build/dependency model. The
++implementation instead follows the existing integer prefix approach: 256-thread
++block scans, a block scanning contiguous chunks of block totals, and carry addition.
++The largest admitted grid has 65,537 block totals, at most 257 per lane in the
++upper scan. Shared-memory size is fixed, all lanes participate in barriers, and
++all sums are exact u32 integers bounded by particle count (currently at most 2^31).
++
++`SolverSettings` extends the private by-value Rust/C++ ABI with signed grid minima,
++u32 dimensions and cell count, and a u64 tile-offset base. Its checked size is 152
++bytes. `SolverBuffers`, the FFI entry points in `native.rs`/`probe.h`, and the fourteen
++persistent storage slots are unchanged. The compact entry point takes the same
++three kernel arguments as the other solver entry points.
++
++The cell buffer, slot 10, contains these u32 arrays in order, where M is admitted
++cell count and N is particle count:
++
++| Array | Length | Purpose |
++| --- | ---: | --- |
++| counts | M | histogram, cleared each build |
++| offsets | M + 1 | exclusive range boundaries, final value N |
++| cursors | M | mutable scatter cursors, initialised from offsets |
++| particle cell IDs | N | avoid repeating coordinate conversion during scatter |
++| grouped particle indices | N | permutation of 0..N, grouped by cell |
++| block totals | ceil((M + 1) / 256) | reusable integer scan scratch |
++
++After rounding up to eight-byte alignment, the allocation contains u64 neighbour
++row tile offsets of length `ceil(N / 32) + 1`. CSR builds reserve the same small
++trailer for a simple shared layout. No cell record or padding sentinel is generated
++on this path. The first attempt defers slot 10 allocation until prediction bounds
++select its representation. Index capacity grows geometrically when bounds exceed its reservation, rather
++than reallocating for every small cell-count change. Growth is capped at the
++larger of the maximum admitted grid layout and the sorted layout for that particle
++count, using checked byte arithmetic. Switching to a smaller domain retains the
++previous high-water capacity.
++
++Operation 26 submits operations 27–32: clear counts, assign/histogram, exclusive
++block scans, exclusive block-total scan, carry addition plus cursor initialisation,
++and atomic scatter. Neighbour count and fill read `offsets[cell]..offsets[cell+1]`
++directly. Both are scheduled in grouped-cell order. The width remains the existing
++power of two greater than or equal to support radius and the large-coordinate
++safety bound, which proves the adjacent-cell search radius is one. Negative cell
++coordinates use floor in double precision, matching the existing implementation;
++clipping precedes unsigned flattening. Malformed coordinates or bounds in the
++native interface record the existing neighbour-storage diagnostic before count
++can access grouped indices. Build errors own diagnostic slot two, separate from
++count (zero) and neighbour-prefix (one). Discovery gates only on the completed
++build slot; every count/fill row still participates in its own minimum-error
++reduction, preserving lowest-identity selection across blocks.
++
++Atomic scatter does not specify order within a cell. The existing complete
++per-particle neighbour-row sort is mandatory. Subsequent PBF passes consume the
++same ascending identity rows, preserving floating-point reduction order. Self
++handling, strict rounded distance predicate, unsafe-diagonal pair validation,
++`Checked`, numerical formulas, cancellation boundaries, accepted-state promotion,
++velocity effects and the existing GPU neighbour-list prefix are unchanged.
++
++Dense-grid admission requires `M <= 16,777,216` and `M <= max(4096, 8*N)`. Signed
++coordinate conversion is checked before casts, dimension products use checked
++u64 arithmetic, and allocation sizes use checked u128/usize arithmetic. The
++native bridge independently validates dimensions, product, width and layout.
++These limits bound the grid by both volume and particle population; they are a
++memory policy, not physical acceptance criteria. Domains outside them use the
++previous sorted GPU implementation, with no CPU execution fallback. Empty input
++sets the single row offset to zero without launching a grid. Degenerate bounds
++produce a one-cell grid. Allocation exhaustion retains existing retry/error
++semantics and never accepts partial state. Allocation failure does not trigger a
++second, potentially larger sorted allocation.
++
++Explicit neighbour lists can still require quadratic storage when particles are
++coincident or densely packed. No neighbour cap, truncation or precision reduction
++is introduced. The compact grid bounds spatial-index storage, not total simulation
++storage. Geometric neighbour-buffer growth and temporary old/new allocations during
++growth can exceed steady-state reservations.
++
++Set `MAELSTROM_CUDA_SPATIAL_INDEX=sort` before starting a process to force the old
++sorted path. An unset variable, `grid`, or other values select automatic grid
++admission with sparse fallback. This diagnostic policy is read once when each
++CUDA solver is created; it does not change physical configuration or recorded
++inputs. Tests use per-solver overrides to compare both paths without mutating the
++process environment.
++
++## Reproduction
++
++Run from the Maelstrom repository on the selected CUDA measurement machine:
++
++```sh
++CUDA_HOME=/usr/local/cuda cargo test --locked --offline --features cuda --lib cuda:: -- --include-ignored
++MAELSTROM_CUDA_SPATIAL_INDEX=sort CUDA_HOME=/usr/local/cuda cargo test --locked --offline --features cuda --lib cuda:: -- --include-ignored
++CUDA_HOME=/usr/local/cuda cargo test --locked --offline --features cuda --test cuda_execution --test cuda_boundary -- --include-ignored
++MAELSTROM_CUDA_SPATIAL_INDEX=sort CUDA_HOME=/usr/local/cuda cargo test --locked --offline --features cuda --test cuda_execution --test cuda_boundary -- --include-ignored
++c++ -std=c++17 -O2 -Wall -Wextra -Werror -I/usr/local/cuda/include tests/native/tests.cpp -ldl -o /tmp/maelstrom-native-tests
++/tmp/maelstrom-native-tests
++```
++
++Build the attribution harness and the complete Simulation example. `PTX` must be
++the `roundtrip.ptx` from this exact build; use a dedicated `CARGO_TARGET_DIR` when
++multiple source exports share a machine. These commands start new simulations;
++they do not load or continue saved observations.
++
++```sh
++CUDA_HOME=/usr/local/cuda cargo build --locked --offline --release --features cuda --example compact_grid_step_bench
++c++ -std=c++17 -O2 -Wall -Wextra -Werror -I/usr/local/cuda/include tests/native/compact_grid_bench.cpp -ldl -o /tmp/compact-grid-bench
++# Set this to the matching target/release/build/maelstrom-*/out/roundtrip.ptx.
++PTX=/absolute/path/to/roundtrip.ptx
++python3 tests/native/compact_grid_bench.py /tmp/compact-grid-bench "$PTX" /tmp/grid-attribution
++python3 tests/native/compact_grid_bench.py target/release/examples/compact_grid_step_bench "$PTX" /tmp/grid-steps --steps 12 --warmup 5
++MAELSTROM_GRID_BENCH_PROFILE=1 target/release/examples/compact_grid_step_bench 1048576 normal 3
++```
++
++The collector defaults to five alternating pairs for each of 65,536, 262,144,
++1,048,576, 2,097,152 and 4,194,304 particles and three distributions. It preserves
++raw stdout/stderr and JSON samples with executable/PTX hashes and GPU information.
++The native harness warms a complete discovery before each sample. CUDA events
++measure index construction, count, fill and row sort separately. Wall time covers
++complete discovery including the existing neighbour prefix, total readback,
++allocation and checked completion. Stage-event samples are separate from ordinary
++wall samples; do not sum them into a claimed production timestep.
++
++The native distributions use unit radius/width and lattice spacings 0.6, 0.4 and
++4.0. They isolate indexing with fixed geometry. Complete Simulation measurements
++use the actual resolved physical configuration, refinement four, eight iterations,
++spacings 0.05, 0.035 and 0.4 metres, default effects, and no planes. The default
++example warms one accepted step. The delivered qualification uses
++five warm-up steps and twelve measured accepted steps, without stage profiling.
++`--sort-executable /path/to/control` compares the candidate with an independently
++built original source control instead of forcing sort in the candidate binary.
++`--warmup 5 --steps 12` selects the delivered qualification protocol. Keep other
++protocols separate rather than pooling their samples. Host allocation warm-up can
++outlast the first device warm-up step.
++
++Every final position/velocity and identity is hashed outside timing; the collector
++requires exact final-state equality across all matched policies and repetitions.
++These short lattice runs do not measure long-duration impact or rendering.
++
++`reserved_device_bytes` is the high-water explicit allocation sum, including the
++device diagnostic allocation. `observed_device_growth_bytes` uses Driver API free
++memory before allocations and after warm-up, including allocator/JIT costs and
++potential unrelated device activity; it is not a sampled whole-device peak.
++Production Simulation reservations can differ because neighbour storage grows
++geometrically across changing timesteps. Use separate memory tracing when peak
++transient usage is the question.
+diff --git a/examples/compact_grid_step_bench.rs b/examples/compact_grid_step_bench.rs
+new file mode 100644
+index 0000000..976f68a
+--- /dev/null
++++ b/examples/compact_grid_step_bench.rs
+@@ -0,0 +1,103 @@
++//! Complete public Simulation timestep timing, separate from native attribution.
++//! Each process starts a new simulation; accepted warm-up steps are untimed.
++use maelstrom::{
++    config::{parse_configuration_overlay, resolve_effective_configuration},
++    execution::ExecutionMode,
++    math::Vec3,
++    neighbours::SearchBackend,
++    scene::Particle,
++    simulation::Simulation,
++};
++use sha2::{Digest, Sha256};
++
++fn main() -> Result<(), Box<dyn std::error::Error>> {
++    let args: Vec<_> = std::env::args().collect();
++    if !(4..=5).contains(&args.len()) {
++        return Err(
++            "usage: compact_grid_step_bench PARTICLES normal|dense|sparse STEPS [WARMUP_STEPS]"
++                .into(),
++        );
++    }
++    let count = args[1].parse::<usize>()?;
++    if count == 0 || count > 1 << 26 {
++        return Err("particle count outside benchmark bound".into());
++    }
++    let spacing = match args[2].as_str() {
++        "normal" => 0.05,
++        "dense" => 0.035,
++        "sparse" => 0.4,
++        _ => return Err("unknown distribution".into()),
++    };
++    let steps = args[3].parse::<usize>()?;
++    let overlay = parse_configuration_overlay("[numerical]\nrefine_timestep=4")?;
++    let config = resolve_effective_configuration(None, None, Some(&overlay))?;
++    let side = (count as f64).cbrt().ceil() as usize;
++    let particles: Vec<_> = (0..count)
++        .map(|i| Particle {
++            identity: i as u64,
++            position_m: Vec3::new(
++                (i % side) as f32 * spacing,
++                (i / side % side) as f32 * spacing + 1.0,
++                (i / (side * side)) as f32 * spacing,
++            ),
++            velocity_m_s: Vec3::ZERO,
++        })
++        .collect();
++    let mut simulation = Simulation::new_with_execution(
++        &config,
++        particles,
++        vec![],
++        SearchBackend::UniformGrid,
++        ExecutionMode::Cuda {
++            device: 0,
++            threads: 128,
++        },
++    )?;
++    let warmup = args
++        .get(4)
++        .map(|x| x.parse::<usize>())
++        .transpose()?
++        .unwrap_or(1);
++    if warmup == 0 {
++        return Err("warm-up must include an accepted step".into());
++    }
++    for _ in 0..warmup {
++        let _ = simulation.step()?;
++    }
++    let profile = std::env::var_os("MAELSTROM_GRID_BENCH_PROFILE").is_some();
++    let mut times = Vec::new();
++    let mut stage_times = Vec::new();
++    for _ in 0..steps {
++        let (_, measurement) = simulation.step_measured_with_cancellation(profile, || false)?;
++        times.push(measurement.total_s);
++        stage_times.push(measurement.stages);
++    }
++    // Final state hashing is outside solver clocks. Compare matched policies
++    // including every position and velocity, independent of timing variability.
++    let mut hash = Sha256::new();
++    for particle in simulation.snapshot().particles() {
++        hash.update(particle.identity.to_le_bytes());
++        for value in [
++            particle.position_m.x,
++            particle.position_m.y,
++            particle.position_m.z,
++            particle.velocity_m_s.x,
++            particle.velocity_m_s.y,
++            particle.velocity_m_s.z,
++        ] {
++            hash.update(value.to_bits().to_le_bytes());
++        }
++    }
++    let digest: String = hash.finalize().iter().map(|b| format!("{b:02x}")).collect();
++    println!(
++        "{}",
++        serde_json::json!({
++            "policy": std::env::var("MAELSTROM_CUDA_SPATIAL_INDEX").unwrap_or_else(|_| "grid".into()),
++            "particles": count, "distribution": args[2], "warmup_steps": warmup, "steps_s": times, "stage_times": stage_times,
++            "accepted_state_sha256": digest, "solver_iterations": config.numerical.solver_iterations,
++            "timestep_s": config.numerical.fixed_timestep_s, "support_radius_m": config.derived.support_radius_m,
++            "source_sha256": env!("MAELSTROM_EXPORT_SOURCE"),
++        })
++    );
++    Ok(())
++}
+diff --git a/native/compact_grid.cuh b/native/compact_grid.cuh
+new file mode 100644
+index 0000000..0dbacbd
+--- /dev/null
++++ b/native/compact_grid.cuh
+@@ -0,0 +1,79 @@
++// Driver-only compact grid. Every launch uses the owning resource's stream.
++// Layout in u32 words: counts[M], offsets[M+1], cursors[M], particle_cells[N],
++// indices[N], block_totals[ceil((M+1)/256)], alignment, then u64 row tile offsets.
++#pragma once
++__device__ std::uint32_t *grid_counts(SolverBuffers b) { return reinterpret_cast<std::uint32_t *>(b.cells); }
++__device__ std::uint32_t *grid_offsets(SolverBuffers b, SolverSettings s) { return grid_counts(b)+s.grid_cells; }
++__device__ std::uint32_t *grid_cursors(SolverBuffers b, SolverSettings s) { return grid_offsets(b,s)+s.grid_cells+1; }
++__device__ std::uint32_t *grid_particle_cells(SolverBuffers b, SolverSettings s) { return grid_cursors(b,s)+s.grid_cells; }
++__device__ std::uint32_t *grid_indices(SolverBuffers b, SolverSettings s) { return grid_particle_cells(b,s)+s.count; }
++__device__ std::uint32_t *grid_totals(SolverBuffers b, SolverSettings s) { return grid_indices(b,s)+s.count; }
++__device__ std::uint64_t *tile_offsets(SolverBuffers b, SolverSettings s) {
++    return reinterpret_cast<std::uint64_t *>(b.cells)+(s.tile_base ? s.tile_base : static_cast<std::uint64_t>(s.padded)*4);
++}
++
++// Inclusive scan of one block, with a read barrier before each shared write.
++// Only integer additions are reordered; totals are bounded by count <= 2^31.
++__device__ void grid_block_scan(std::uint32_t *scan) {
++    __syncthreads();
++    for (unsigned int offset=1;offset<256;offset*=2) {
++        auto previous=threadIdx.x>=offset ? scan[threadIdx.x-offset] : 0;
++        __syncthreads();
++        scan[threadIdx.x]+=previous;
++        __syncthreads();
++    }
++}
++__device__ void record_diagnostic(SolverBuffers, unsigned int, unsigned long long);
++extern "C" __global__ void compact_grid(SolverBuffers b, SolverSettings s, unsigned int operation) {
++    const auto lane=threadIdx.x;
++    const auto i=static_cast<std::uint64_t>(blockIdx.x)*256+lane;
++    const auto m=s.grid_cells;
++    auto counts=grid_counts(b), offsets=grid_offsets(b,s), cursors=grid_cursors(b,s);
++    auto ids=grid_particle_cells(b,s), indices=grid_indices(b,s), totals=grid_totals(b,s);
++    if (operation==27) {
++        if (i<m) counts[i]=0;
++    } else if (operation==28) {
++        if (i>=s.count) return;
++        const auto p=b.position[i];
++        // Bounds originate in the prediction summary, but guard the native
++        // interface too: no undefined float-to-integer conversion or OOB atomic.
++        const double qx=floor(static_cast<double>(p.x)/s.width), qy=floor(static_cast<double>(p.y)/s.width), qz=floor(static_cast<double>(p.z)/s.width);
++        if (!isfinite(qx) || !isfinite(qy) || !isfinite(qz) || fabs(qx)>0x1p51 || fabs(qy)>0x1p51 || fabs(qz)>0x1p51) {
++            ids[i]=UINT_MAX; record_diagnostic(b,2,(i<<32)|52); return;
++        }
++        const auto x=static_cast<long long>(floor(static_cast<double>(p.x)/s.width))-s.grid_min[0];
++        const auto y=static_cast<long long>(floor(static_cast<double>(p.y)/s.width))-s.grid_min[1];
++        const auto z=static_cast<long long>(floor(static_cast<double>(p.z)/s.width))-s.grid_min[2];
++        if (x<0 || y<0 || z<0 || x>=s.grid_dims[0] || y>=s.grid_dims[1] || z>=s.grid_dims[2]) {
++            ids[i]=UINT_MAX; record_diagnostic(b,2,(i<<32)|52); return;
++        }
++        const auto id=static_cast<std::uint32_t>((static_cast<std::uint64_t>(x)*s.grid_dims[1]+y)*s.grid_dims[2]+z);
++        ids[i]=id;
++        atomicAdd(counts+id,1U);
++    } else if (operation==29) {
++        __shared__ std::uint32_t scan[256];
++        const auto value=i<m ? counts[i] : 0;
++        scan[lane]=value;
++        grid_block_scan(scan);
++        if (i<=m) offsets[i]=scan[lane]-value;
++        if (lane==255) totals[blockIdx.x]=scan[lane];
++    } else if (operation==30) {
++        // Scan block totals using contiguous per-lane chunks. The largest
++        // admitted grid has 65,537 totals: <=257 additions per lane, no serial
++        // full-array scan and no fixed shared-memory ceiling on grid size.
++        __shared__ std::uint32_t scan[256];
++        const auto blocks=(static_cast<std::uint64_t>(m)+256)/256;
++        const auto chunk=(blocks+255)/256;
++        const auto first=lane*chunk, last=min(first+chunk,blocks);
++        std::uint32_t sum=0;
++        for (auto k=first;k<last;++k) sum+=totals[k];
++        scan[lane]=sum;
++        grid_block_scan(scan);
++        auto carry=scan[lane]-sum;
++        for (auto k=first;k<last;++k) { const auto v=totals[k]; totals[k]=carry; carry+=v; }
++    } else if (operation==31) {
++        if (i<=m) { const auto value=offsets[i]+totals[blockIdx.x]; offsets[i]=value; if (i<m) cursors[i]=value; }
++    } else if (operation==32) {
++        if (i<s.count && ids[i]!=UINT_MAX) indices[atomicAdd(cursors+ids[i],1U)]=static_cast<std::uint32_t>(i);
++    }
++}
+diff --git a/tests/native/compact_grid_bench.cpp b/tests/native/compact_grid_bench.cpp
+new file mode 100644
+index 0000000..dd1a270
+--- /dev/null
++++ b/tests/native/compact_grid_bench.cpp
+@@ -0,0 +1,125 @@
++// Standalone, Driver-only attribution harness. See docs/compact-grid.md.
++// Stage events are diagnostic; discovery_wall_ms includes the production bridge
++// prefix, total readback, allocation and fill/sort completion boundaries.
++#include "../../native/bridge.cpp"
++#include <chrono>
++#include <fstream>
++#include <iostream>
++#include <vector>
++#include <string>
++#include <stdexcept>
++
++static void check(Status s) {
++    if (s.code) throw std::runtime_error("CUDA code "+std::to_string(s.code)+" stage "+std::to_string(s.stage));
++}
++static void cuda_check(CUresult c) { if (c) throw std::runtime_error("CUDA event error "+std::to_string(c)); }
++struct Events {
++    decltype(&cuEventCreate) create;
++    decltype(&cuEventRecord) record;
++    decltype(&cuEventSynchronize) sync;
++    decltype(&cuEventElapsedTime) elapsed;
++    decltype(&cuEventDestroy) destroy;
++    CUevent start{},stop{};
++    explicit Events(Driver &d) {
++        create=reinterpret_cast<decltype(create)>(dlsym(d.library,"cuEventCreate"));
++        record=reinterpret_cast<decltype(record)>(dlsym(d.library,"cuEventRecord"));
++        sync=reinterpret_cast<decltype(sync)>(dlsym(d.library,"cuEventSynchronize"));
++        elapsed=reinterpret_cast<decltype(elapsed)>(dlsym(d.library,"cuEventElapsedTime"));
++        destroy=reinterpret_cast<decltype(destroy)>(dlsym(d.library,"cuEventDestroy_v2"));
++        if (!create || !record || !sync || !elapsed || !destroy) throw std::runtime_error("event symbols unavailable");
++        cuda_check(create(&start,0)); cuda_check(create(&stop,0));
++    }
++    ~Events() { destroy(start);destroy(stop); }
++    template<class F> float time(Resource &r,F f) {
++        cuda_check(record(start,r.stream)); f(); cuda_check(record(stop,r.stream));
++        cuda_check(sync(stop)); float ms=0;cuda_check(elapsed(&ms,start,stop)); return ms;
++    }
++};
++int main(int argc,char **argv) try {
++    if (argc!=6) throw std::runtime_error("usage: compact-grid-bench PTX grid|sort PARTICLES normal|dense|sparse REPETITIONS");
++    const bool grid=std::string(argv[2])=="grid";
++    const auto parsed=std::stoull(argv[3]);
++    if (!parsed || parsed>(1U<<26)) throw std::runtime_error("particle count outside benchmark bound");
++    const auto n=static_cast<std::uint32_t>(parsed);
++    const std::string distribution=argv[4];
++    const float spacing=distribution=="normal" ? 0.6f : distribution=="dense" ? 0.4f : distribution=="sparse" ? 4.0f : 0.0f;
++    if (!spacing) throw std::runtime_error("unknown distribution");
++    const auto repeats=std::stoi(argv[5]);
++    Resource r; check(r.driver.load());
++    std::ifstream file(argv[1],std::ios::binary);
++    std::string ptx((std::istreambuf_iterator<char>(file)),{});
++    if (ptx.empty()) throw std::runtime_error("empty PTX");
++    ptx.push_back(0);
++    DeviceInfo info{};check(initialise(r,0,ptx.c_str(),89,&info));
++    SolverSettings s{};s.count=n;s.padded=1;while (s.padded<n) s.padded*=2;
++    s.width=1;s.radius=1;s.neighbour_layout=n>=32000;
++    const auto side=static_cast<unsigned int>(std::ceil(std::cbrt(static_cast<double>(n))));
++    std::vector<Vector> points(n);
++    std::uint32_t dims[3]={};
++    for (unsigned int i=0;i<n;++i) {
++        points[i]={static_cast<float>(i%side)*spacing,static_cast<float>(i/side%side)*spacing,static_cast<float>(i/(side*side))*spacing};
++        const float coordinates[]={points[i].x,points[i].y,points[i].z};
++        for (unsigned int a=0;a<3;++a) dims[a]=std::max(dims[a],static_cast<unsigned int>(std::floor(coordinates[a]))+1);
++    }
++    const auto cells=static_cast<std::uint64_t>(dims[0])*dims[1]*dims[2];
++    if (grid && cells<=16777216 && cells<=std::max<std::uint64_t>(4096,8ULL*n)) {
++        s.grid_cells=static_cast<unsigned int>(cells);
++        for (unsigned int a=0;a<3;++a) s.grid_dims[a]=dims[a];
++        const auto words=3*cells+1+2ULL*n+(cells+256)/256;
++        s.tile_base=(words+1)/2;
++    }
++    const std::uint64_t index_bytes=s.grid_cells ? (s.tile_base+(n+31ULL)/32+1)*8 : static_cast<std::uint64_t>(s.padded)*64;
++    using MemInfo=decltype(&cuMemGetInfo);
++    const auto mem_info=reinterpret_cast<MemInfo>(dlsym(r.driver.library,"cuMemGetInfo_v2"));
++    if (!mem_info) throw std::runtime_error("memory info symbol unavailable");
++    auto free_memory=[&] { std::size_t free=0,total=0; cuda_check(r.driver.cuCtxPushCurrent_fn(r.context)); cuda_check(mem_info(&free,&total)); CUcontext previous;cuda_check(r.driver.cuCtxPopCurrent_fn(&previous)); return free; };
++    const auto initial_free=free_memory();
++    const std::uint64_t sizes[]={n*12ULL,n*12ULL+16,n*12ULL,n*12ULL+16,n*4ULL,n*4ULL,n*4ULL,std::max(32ULL,n*12ULL),n*16ULL,0,index_bytes,0,n*4ULL,(n+1ULL)*8};
++    for (unsigned int slot=0;slot<14;++slot) check(maelstrom_cuda_storage(&r,slot,nullptr,sizes[slot],0));
++    check(maelstrom_cuda_storage(&r,2,points.data(),n*12ULL,1));
++    check(maelstrom_cuda_begin_attempt(&r));
++    auto build=[&] { if (s.grid_cells) check(solver(r,s,26,128)); else {check(solver(r,s,2,128));check(solver(r,s,13,128));} };
++    auto discover=[&] {
++        s.entries=0;build();std::uint64_t diagnostic;
++        check(solver(r,s,4,128,&diagnostic,false,Observation::CountPrefix));
++        if (diagnostic!=UINT64_MAX) throw std::runtime_error("count diagnostic "+std::to_string(diagnostic));
++        const auto offset=s.neighbour_layout ? (s.tile_base ? s.tile_base : static_cast<std::uint64_t>(s.padded)*4)+(n+31ULL)/32 : n;
++        check(maelstrom_cuda_storage(&r,s.neighbour_layout ? 10 : 13,&s.entries,8,2,offset*8));
++        check(maelstrom_cuda_storage(&r,11,nullptr,s.entries*4,0));
++        check(solver(r,s,12,128,&diagnostic));
++        if (diagnostic!=UINT64_MAX) throw std::runtime_error("fill diagnostic "+std::to_string(diagnostic));
++    };
++    // One untimed complete discovery warms JIT, allocations and all kernels.
++    discover();
++    check(solver_call(r,Boundary::HostAccess,[]()->Status{return {0,0};}));
++    cuda_check(r.driver.cuCtxPushCurrent_fn(r.context));
++    {
++    Events events(r.driver);
++    for (int sample=0;sample<repeats;++sample) {
++        // Context remains current; nested bridge calls restore it correctly.
++        const auto start=std::chrono::steady_clock::now();discover();
++        const auto wall=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
++        const float index=events.time(r,build);
++        SolverBuffers b{};__builtin_memcpy(&b,r.slots,sizeof(r.slots));
++        __builtin_memcpy(&b.diagnostic,&r.diagnostic,sizeof(r.diagnostic));
++        auto direct=[&](unsigned int op) {
++            void *args[]={&b,&s,&op};
++            const auto lanes=op==18 ? 32ULL*n : n;
++            cuda_check(r.driver.cuLaunchKernel_fn(r.solver,static_cast<unsigned int>((lanes+127)/128),1,1,128,1,1,0,r.stream,args,nullptr));
++        };
++        const auto count=events.time(r,[&]{direct(4);});
++        std::uint64_t diagnostic;
++        check(solver(r,s,4,128,&diagnostic,false,Observation::Prefix));
++        if (diagnostic!=UINT64_MAX) throw std::runtime_error("prefix diagnostic");
++        const auto fill=events.time(r,[&]{direct(12);});
++        const auto sort=events.time(r,[&]{direct(18);});
++        // Exact high-water reservation and driver memory observation. The latter
++        // includes context/module overhead and is process/device dependent.
++        std::size_t reserved=diagnostic_allocation_bytes;
++        for (const auto capacity:r.capacities) reserved+=capacity;
++        std::cout<<"{\"policy\":\""<<argv[2]<<"\",\"selected\":\""<<(s.grid_cells ? "grid" : "sort")<<"\",\"distribution\":\""<<distribution<<"\",\"particles\":"<<n<<",\"sample\":"<<sample<<",\"index_ms\":"<<index<<",\"count_ms\":"<<count<<",\"fill_ms\":"<<fill<<",\"row_sort_ms\":"<<sort<<",\"discovery_wall_ms\":"<<wall<<",\"reserved_device_bytes\":"<<reserved<<",\"observed_device_growth_bytes\":"<<(initial_free-free_memory())<<",\"index_bytes\":"<<index_bytes<<",\"entries\":"<<s.entries<<"}\n";
++    }
++    }
++    CUcontext previous;cuda_check(r.driver.cuCtxPopCurrent_fn(&previous));
++    return 0;
++} catch (const std::exception &error) { std::cerr<<error.what()<<'\n';return 1; }
+diff --git a/tests/native/compact_grid_bench.py b/tests/native/compact_grid_bench.py
+new file mode 100644
+index 0000000..03f17da
+--- /dev/null
++++ b/tests/native/compact_grid_bench.py
+@@ -0,0 +1,74 @@
++#!/usr/bin/env python3
++"""Collect alternating Driver-only grid/sort samples; preserve every raw result."""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import platform
++import subprocess
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("executable", type=Path)
++    parser.add_argument("ptx", type=Path)
++    parser.add_argument("output", type=Path)
++    parser.add_argument("--sort-executable", type=Path, help="optional unmodified control executable for complete-step comparisons")
++    parser.add_argument("--sizes", nargs="+", type=int, default=[65536, 262144, 1048576, 2097152, 4194304])
++    parser.add_argument("--distributions", nargs="+", choices=["normal", "dense", "sparse"], default=["normal", "dense", "sparse"])
++    parser.add_argument("--pairs", type=int, default=5)
++    parser.add_argument("--warmup", type=int, default=1, help="accepted warm-up steps in complete-step mode")
++    parser.add_argument("--steps", type=int, help="use the complete Simulation example executable and collect this many measured steps after one warm-up")
++    args = parser.parse_args()
++    args.output.mkdir(parents=True, exist_ok=False)
++    metadata = {"host": platform.node(), "platform": platform.platform(), "pairs": args.pairs,
++                "sizes": args.sizes, "distributions": args.distributions, "warmup_steps": args.warmup,
++                "executable_sha256": hashlib.sha256(args.executable.read_bytes()).hexdigest(),
++                "ptx_sha256": hashlib.sha256(args.ptx.read_bytes()).hexdigest(),
++                "method": "one untimed discovery then one timed discovery and separate CUDA-event stages per process; five alternating pairs by default"}
++    if args.sort_executable is not None:
++        if args.steps is None:
++            parser.error("--sort-executable requires --steps")
++        metadata["sort_executable_sha256"] = hashlib.sha256(args.sort_executable.read_bytes()).hexdigest()
++    if args.steps is not None:
++        metadata["method"] = "one untimed accepted step then timed total-only Simulation steps; alternating policies; exact final-state hashes required"
++    result = subprocess.run(["nvidia-smi", "--query-gpu=name,driver_version,memory.total", "--format=csv"], capture_output=True, text=True, check=True)
++    metadata["gpu"] = result.stdout
++    (args.output / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
++    hashes = {}
++    with (args.output / "samples.jsonl").open("w") as samples:
++        for distribution in args.distributions:
++            for size in args.sizes:
++                for pair in range(args.pairs):
++                    for policy in (["sort", "grid"] if pair % 2 == 0 else ["grid", "sort"]):
++                        command = [str(args.executable.resolve()), str(args.ptx.resolve()), policy, str(size), distribution, "1"]
++                        environment = os.environ.copy()
++                        if args.steps is not None:
++                            command = [str(args.executable.resolve()), str(size), distribution, str(args.steps)]
++                            if policy == "sort" and args.sort_executable is not None:
++                                command[0] = str(args.sort_executable.resolve())
++                            environment["MAELSTROM_CUDA_SPATIAL_INDEX"] = policy
++                        if args.steps is not None and args.warmup != 1:
++                            command.append(str(args.warmup))
++                        result = subprocess.run(command, env=environment, capture_output=True, text=True, timeout=180)
++                        stem = f"{distribution}-{size}-{pair}-{policy}"
++                        (args.output / f"{stem}.stdout").write_text(result.stdout)
++                        (args.output / f"{stem}.stderr").write_text(result.stderr)
++                        if result.returncode:
++                            raise RuntimeError(f"{stem} exited {result.returncode}: {result.stderr}")
++                        for line in result.stdout.splitlines():
++                            record = json.loads(line)
++                            record["pair"] = pair
++                            if args.steps is not None:
++                                key = (distribution, size)
++                                expected = hashes.setdefault(key, record["accepted_state_sha256"])
++                                if expected != record["accepted_state_sha256"]:
++                                    raise RuntimeError(f"exact state mismatch: {stem}")
++                            samples.write(json.dumps(record) + "\n")
++                        samples.flush()
++                print(f"completed {distribution}: {size}", flush=True)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/tests/native/compact_grid_resources.cpp b/tests/native/compact_grid_resources.cpp
+new file mode 100644
+index 0000000..033fd4c
+--- /dev/null
++++ b/tests/native/compact_grid_resources.cpp
+@@ -0,0 +1,35 @@
++// Inspect JIT resource costs for matched module exports; no kernels are run.
++#include "../../native/bridge.cpp"
++#include <fstream>
++#include <iostream>
++#include <string>
++#include <stdexcept>
++static std::string read(const char *path) {
++    std::ifstream file(path,std::ios::binary);
++    std::string value((std::istreambuf_iterator<char>(file)),{});
++    if (value.empty()) throw std::runtime_error("empty PTX");
++    value.push_back(0);return value;
++}
++int main(int argc,char **argv) try {
++    if (argc!=3) throw std::runtime_error("usage: resources CANDIDATE_PTX CONTROL_PTX");
++    Resource r;DeviceInfo info{};
++    if (r.driver.load().code) throw std::runtime_error("load driver");
++    const auto current=read(argv[1]);
++    if (initialise(r,0,current.c_str(),89,&info).code) throw std::runtime_error("initialise");
++    if (r.driver.cuCtxPushCurrent_fn(r.context)) throw std::runtime_error("bind context");
++    const auto attribute=reinterpret_cast<decltype(&cuFuncGetAttribute)>(dlsym(r.driver.library,"cuFuncGetAttribute"));
++    if (!attribute) throw std::runtime_error("attribute symbol");
++    const auto old=read(argv[2]);CUmodule module{};
++    if (r.driver.cuModuleLoadData_fn(&module,old.c_str())) throw std::runtime_error("control module");
++    for (auto source : {std::make_pair("candidate",r.module),std::make_pair("original",module)}) {
++        for (auto name : {"solver","discover_neighbours","compact_grid","prefix_counts","spatial_sort"}) {
++            CUfunction function{};
++            if (r.driver.cuModuleGetFunction_fn(&function,source.second,name)) continue;
++            int registers=0,local=0,shared=0;
++            if (attribute(&registers,CU_FUNC_ATTRIBUTE_NUM_REGS,function) || attribute(&local,CU_FUNC_ATTRIBUTE_LOCAL_SIZE_BYTES,function) || attribute(&shared,CU_FUNC_ATTRIBUTE_SHARED_SIZE_BYTES,function)) throw std::runtime_error("attributes");
++            std::cout<<"{\"source\":\""<<source.first<<"\",\"kernel\":\""<<name<<"\",\"registers\":"<<registers<<",\"local_bytes\":"<<local<<",\"shared_bytes\":"<<shared<<"}\n";
++        }
++    }
++    CUcontext previous;if (r.driver.cuCtxPopCurrent_fn(&previous)) throw std::runtime_error("unbind");
++    return 0;
++} catch(const std::exception &e) {std::cerr<<e.what()<<'\n';return 1;}
+diff --git a/tests/unit/cuda/compact_grid_tests.rs b/tests/unit/cuda/compact_grid_tests.rs
+new file mode 100644
+index 0000000..0c9bd2b
+--- /dev/null
++++ b/tests/unit/cuda/compact_grid_tests.rs
+@@ -0,0 +1,433 @@
++//! The sorted GPU path and independent all-pairs oracle check every ordered row.
++use super::*;
++
++#[test]
++fn grid_admission_bounds_dimensions_storage_and_sparse_fallback() {
++    let mut s = Settings {
++        count: 1000,
++        padded: 1024,
++        radius: 1.0,
++        width: 1.0,
++        ..Default::default()
++    };
++    configure_grid(
++        &mut s,
++        Vec3::new(-2.0, -3.0, -4.0),
++        Vec3::new(2.0, 3.0, 4.0),
++    );
++    assert_eq!(s.grid_min, [-2, -3, -4]);
++    assert_eq!(s.grid_dims, [5, 7, 9]);
++    assert_eq!(s.grid_cells, 315);
++    assert!(storage_sizes(s).unwrap()[10] < 1024 * 64);
++    for (lower, upper) in [
++        (Vec3::ZERO, Vec3::new(1e20, 0.0, 0.0)),
++        (Vec3::ZERO, Vec3::new(1000.0, 1000.0, 1000.0)),
++        (Vec3::new(f32::NAN, 0.0, 0.0), Vec3::ZERO),
++        (Vec3::new(1.0, 0.0, 0.0), Vec3::ZERO),
++    ] {
++        s.grid_cells = 0;
++        s.tile_base = 0;
++        configure_grid(&mut s, lower, upper);
++        assert_eq!(s.grid_cells, 0);
++    }
++    s.count = 1;
++    configure_grid(
++        &mut s,
++        Vec3::new(-1e15, 0.0, 0.0),
++        Vec3::new(-1e15, 0.0, 0.0),
++    );
++    assert_eq!(s.grid_cells, 1);
++    s.grid_cells = 0;
++    s.width = 0.5;
++    configure_grid(&mut s, Vec3::ZERO, Vec3::ZERO);
++    assert_eq!(s.grid_cells, 0, "adjacent cells require width >= radius");
++}
++
++fn rows(gpu: &mut CudaSolver, points: &[Vec3], tiled: bool) -> (Settings, Vec<Vec<usize>>) {
++    let config = crate::config::resolve_effective_configuration(None, None, None).unwrap();
++    let mut s = settings(&config, points.len(), 0).unwrap();
++    s.radius = 1.0;
++    s.neighbour_layout = u32::from(tiled);
++    let particles: Vec<_> = points
++        .iter()
++        .enumerate()
++        .map(|(i, &p)| Particle {
++            identity: i as u64,
++            position_m: p,
++            velocity_m_s: Vec3::ZERO,
++        })
++        .collect();
++    gpu.prepare(s, &particles, &[]).unwrap();
++    gpu.context
++        .inner
++        .upload(2, &points.iter().copied().map(array).collect::<Vec<_>>())
++        .unwrap();
++    gpu.discover(&mut s, points).unwrap();
++    let offsets = gpu
++        .context
++        .inner
++        .download::<u64>(13, points.len() + 1)
++        .unwrap();
++    assert_eq!(offsets[0], 0);
++    let indices = gpu
++        .context
++        .inner
++        .download::<u32>(11, s.entries as usize)
++        .unwrap();
++    let tiles = if tiled && !points.is_empty() {
++        gpu.context
++            .inner
++            .download_at::<u64>(10, tile_base(s), points.len().div_ceil(32) + 1)
++            .unwrap()
++    } else {
++        vec![]
++    };
++    let result = (0..points.len())
++        .map(|i| {
++            assert!(offsets[i] <= offsets[i + 1]);
++            let row: Vec<_> = (0..(offsets[i + 1] - offsets[i]) as usize)
++                .map(|k| {
++                    let at = if tiled {
++                        tiles[i / 32] as usize + i % 32 + k * 32
++                    } else {
++                        offsets[i] as usize + k
++                    };
++                    let j = indices[at] as usize;
++                    assert!(j < points.len() && j != i);
++                    j
++                })
++                .collect();
++            assert!(
++                row.windows(2).all(|pair| pair[0] < pair[1]),
++                "duplicates or unsorted row {i}"
++            );
++            row
++        })
++        .collect();
++    if s.grid_cells != 0 {
++        let m = s.grid_cells as usize;
++        let counts = gpu.context.inner.download::<u32>(10, m).unwrap();
++        let grid_offsets = gpu.context.inner.download_at::<u32>(10, m, m + 1).unwrap();
++        assert_eq!(grid_offsets[0], 0);
++        assert_eq!(grid_offsets[m] as usize, points.len());
++        for i in 0..m {
++            assert_eq!(grid_offsets[i + 1] - grid_offsets[i], counts[i]);
++        }
++        let mut permutation = gpu
++            .context
++            .inner
++            .download_at::<u32>(10, 3 * m + 1 + points.len(), points.len())
++            .unwrap();
++        permutation.sort_unstable();
++        assert_eq!(permutation, (0..s.count).collect::<Vec<_>>());
++    }
++    (s, result)
++}
++
++#[test]
++#[ignore = "requires an explicitly selected CUDA hardware test run"]
++fn hardware_compact_grid_matches_sorted_and_bruteforce_complete_rows() {
++    let below = f32::from_bits(1.0_f32.to_bits() - 1);
++    let above = f32::from_bits(1.0_f32.to_bits() + 1);
++    let mut cases = vec![
++        vec![],
++        vec![Vec3::ZERO],
++        vec![Vec3::ZERO, Vec3::new(below, 0.0, 0.0)],
++        vec![Vec3::ZERO, Vec3::new(1.0, 0.0, 0.0)],
++        vec![Vec3::ZERO, Vec3::new(above, 0.0, 0.0)],
++        vec![Vec3::ZERO; 257],
++    ];
++    cases.push(
++        (-9..=9)
++            .flat_map(|x| (-4..=4).map(move |y| Vec3::new(x as f32 * 0.5, y as f32 * 0.5, -1.0)))
++            .collect(),
++    );
++    let mut seed = 0x4d595df4d0f33173_u64;
++    let mut random = || {
++        seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1);
++        ((seed >> 40) as f32 / 16777216.0 - 0.5) * 8.0
++    };
++    cases.push(
++        (0..513)
++            .map(|_| Vec3::new(random(), random(), random()))
++            .collect(),
++    );
++    cases.push(vec![Vec3::new(-1e15, 0.0, 0.0), Vec3::new(-1e15, 0.0, 0.0)]);
++    cases.push(vec![
++        Vec3::ZERO,
++        Vec3::new(1e15, 0.0, 0.0),
++        Vec3::new(0.0, -1e15, 0.0),
++    ]);
++    // >256 scan blocks exercises the chunked upper scan and sparse empty cells.
++    cases.push(
++        (0..33_001)
++            .map(|i| {
++                Vec3::new(
++                    (i % 41) as f32 * 1.3,
++                    (i / 41 % 41) as f32 * 1.3,
++                    (i / 1681) as f32 * 1.3,
++                )
++            })
++            .collect(),
++    );
++    for threads in [32, 64, 128, 256] {
++        let mut grid = CudaSolver::new(0, threads).unwrap();
++        grid.force_sorted = false;
++        let mut sorted = CudaSolver::new(0, threads).unwrap();
++        sorted.force_sorted = true;
++        for (case, points) in cases.iter().enumerate() {
++            let oracle = if points.len() < 2000 {
++                crate::neighbours::brute_force(points, 1.0).unwrap()
++            } else {
++                crate::neighbours::uniform_grid(points, 1.0).unwrap()
++            };
++            for tiled in [false, true] {
++                let (s, actual) = rows(&mut grid, points, tiled);
++                assert_eq!(
++                    actual,
++                    rows(&mut sorted, points, tiled).1,
++                    "sorted case {case}, threads {threads}"
++                );
++                for (i, row) in actual.iter().enumerate() {
++                    assert_eq!(
++                        row,
++                        oracle.for_particle(i).unwrap(),
++                        "oracle case {case}, row {i}"
++                    );
++                }
++                for _ in 0..2 {
++                    assert_eq!(
++                        actual,
++                        rows(&mut grid, points, tiled).1,
++                        "repeat case {case}"
++                    );
++                }
++                if case == 9 {
++                    assert_eq!(s.grid_cells, 0, "pathological sparse fallback");
++                } else if !points.is_empty() {
++                    assert_ne!(s.grid_cells, 0, "normal case {case} should use grid");
++                }
++            }
++        }
++    }
++}
++
++#[test]
++#[ignore = "requires an explicitly selected CUDA hardware test run"]
++fn hardware_compact_grid_and_sorted_steps_are_bitwise_identical() {
++    let mut config = crate::config::resolve_effective_configuration(None, None, None).unwrap();
++    config.numerical.xsph_viscosity_enabled = true;
++    config.numerical.vorticity_confinement_enabled = true;
++    let mut grid = CudaSolver::new(0, 128).unwrap();
++    grid.force_sorted = false;
++    let mut sorted = CudaSolver::new(0, 128).unwrap();
++    sorted.force_sorted = true;
++    let mut particles: Vec<_> = (0..513)
++        .map(|i| Particle {
++            identity: i,
++            position_m: Vec3::new(
++                (i % 9) as f32 * 0.025,
++                (i / 9 % 9) as f32 * 0.025 + 0.1,
++                (i / 81) as f32 * 0.025,
++            ),
++            velocity_m_s: Vec3::new(i as f32 * 0.00001, 0.0, 0.0),
++        })
++        .collect();
++    let planes = [Plane::new(Vec3::new(0.0, 1.0, 0.0), 0.0, 1e-6).unwrap()];
++    for _ in 0..12 {
++        let a = grid
++            .step(
++                &config,
++                &particles,
++                &planes,
++                &mut || false,
++                &mut StageClock::<false>::new(),
++            )
++            .unwrap();
++        let b = sorted
++            .step(
++                &config,
++                &particles,
++                &planes,
++                &mut || false,
++                &mut StageClock::<false>::new(),
++            )
++            .unwrap();
++        let bits = |p: &[Particle]| {
++            p.iter()
++                .map(|p| {
++                    (
++                        p.identity,
++                        array(p.position_m).map(f32::to_bits),
++                        array(p.velocity_m_s).map(f32::to_bits),
++                    )
++                })
++                .collect::<Vec<_>>()
++        };
++        assert_eq!(bits(&a.particles), bits(&b.particles));
++        assert_eq!(a.cfl, b.cfl);
++        assert_eq!(a.planes_checked, b.planes_checked);
++        grid.accept().unwrap();
++        sorted.accept().unwrap();
++        particles = a.particles;
++    }
++}
++
++#[test]
++#[ignore = "requires an explicitly selected CUDA hardware test run"]
++fn hardware_grid_rejects_bad_bounds_and_coordinates_before_neighbour_access() {
++    let config = crate::config::resolve_effective_configuration(None, None, None).unwrap();
++    let particles = vec![
++        Particle {
++            identity: 0,
++            position_m: Vec3::ZERO,
++            velocity_m_s: Vec3::ZERO
++        };
++        3
++    ];
++    let mut gpu = CudaSolver::new(0, 128).unwrap();
++    let mut s = settings(&config, 3, 0).unwrap();
++    s.radius = 1.0;
++    s.width = 1.0;
++    configure_grid(&mut s, Vec3::ZERO, Vec3::ZERO);
++    gpu.prepare(s, &particles, &[]).unwrap();
++    gpu.context
++        .inner
++        .reserve(10, storage_sizes(s).unwrap()[10])
++        .unwrap();
++    for x in [2.0, f32::NAN, f32::MAX, 0.0] {
++        gpu.context.inner.begin_attempt().unwrap();
++        gpu.context
++            .inner
++            .upload(2, &[[x, 0.0, 0.0], [0.0; 3], [0.0; 3]])
++            .unwrap();
++        gpu.context.inner.launch(s, 26, 128).unwrap();
++        let record = gpu.context.inner.prefix(s, 128, true).unwrap();
++        assert_eq!(record, if x == 0.0 { u64::MAX } else { 52 });
++    }
++}
++
++#[test]
++#[ignore = "requires an explicitly selected CUDA hardware test run; scans the admission ceiling"]
++fn hardware_grid_scan_at_cell_limit_keeps_exact_offsets_and_permutation() {
++    let config = crate::config::resolve_effective_configuration(None, None, None).unwrap();
++    let count = 128_usize.pow(3);
++    let mut points: Vec<_> = (0..count)
++        .map(|i| {
++            Vec3::new(
++                (i % 128) as f32 * 2.0,
++                (i / 128 % 128) as f32 * 2.0,
++                (i / 16384) as f32 * 2.0,
++            )
++        })
++        .collect();
++    points[count - 1] = Vec3::new(255.0, 255.0, 255.0);
++    let particles: Vec<_> = points
++        .iter()
++        .enumerate()
++        .map(|(i, &position_m)| Particle {
++            identity: i as u64,
++            position_m,
++            velocity_m_s: Vec3::ZERO,
++        })
++        .collect();
++    let mut s = settings(&config, count, 0).unwrap();
++    s.width = 1.0;
++    s.radius = 1.0;
++    configure_grid(&mut s, Vec3::ZERO, Vec3::new(255.0, 255.0, 255.0));
++    assert_eq!(u64::from(s.grid_cells), MAX_GRID_CELLS);
++    let mut gpu = CudaSolver::new(0, 128).unwrap();
++    gpu.prepare(s, &particles, &[]).unwrap();
++    gpu.context
++        .inner
++        .reserve(10, storage_sizes(s).unwrap()[10])
++        .unwrap();
++    gpu.context
++        .inner
++        .upload(2, &points.iter().copied().map(array).collect::<Vec<_>>())
++        .unwrap();
++    gpu.context.inner.launch(s, 26, 128).unwrap();
++    assert_eq!(
++        gpu.context.inner.checked_launch(s, 0, 128).unwrap(),
++        u64::MAX
++    );
++    let m = s.grid_cells as usize;
++    let packed = gpu.context.inner.download::<u32>(10, 2 * m + 1).unwrap();
++    let (counts, offsets) = packed.split_at(m);
++    assert_eq!(offsets[0], 0);
++    assert_eq!(offsets[m] as usize, count);
++    for cell in 0..m {
++        assert_eq!(offsets[cell + 1] - offsets[cell], counts[cell]);
++    }
++    let indices = gpu
++        .context
++        .inner
++        .download_at::<u32>(10, 3 * m + 1 + count, count)
++        .unwrap();
++    let mut seen = vec![false; count];
++    for (cell, range) in offsets.windows(2).enumerate() {
++        for &j in &indices[range[0] as usize..range[1] as usize] {
++            let j = j as usize;
++            assert!(j < count && !seen[j]);
++            seen[j] = true;
++            let p = points[j];
++            assert_eq!(
++                (p.x as usize * 256 + p.y as usize) * 256 + p.z as usize,
++                cell
++            );
++        }
++    }
++    assert!(seen.into_iter().all(|x| x));
++}
++
++#[test]
++#[ignore = "requires an explicitly selected CUDA hardware test run"]
++fn hardware_grid_fill_errors_keep_lowest_identity_across_blocks() {
++    let points: Vec<_> = (0..1025)
++        .map(|i| Vec3::new(i as f32 * 0.5, 0.0, 0.0))
++        .collect();
++    for threads in [32, 64, 128, 256] {
++        let mut gpu = CudaSolver::new(0, threads).unwrap();
++        gpu.force_sorted = false;
++        for _ in 0..8 {
++            let (s, _) = rows(&mut gpu, &points, false);
++            let offsets = vec![s.entries + 1; points.len() + 1];
++            gpu.context.inner.upload(13, &offsets).unwrap();
++            assert_eq!(
++                gpu.context.inner.checked_launch(s, 12, threads).unwrap(),
++                52
++            );
++            gpu.context.inner.begin_attempt().unwrap();
++            // The next rebuild must clear rejected rows and diagnostics.
++        }
++    }
++}
++
++#[test]
++#[ignore = "requires an explicitly selected CUDA hardware test run"]
++fn hardware_grid_reservation_amortises_small_bounds_growth_within_cap() {
++    let config = crate::config::resolve_effective_configuration(None, None, None).unwrap();
++    let mut gpu = CudaSolver::new(0, 128).unwrap();
++    let mut s = settings(&config, 1024, 0).unwrap();
++    s.width = 1.0;
++    s.radius = 1.0;
++    let mut changes = 0;
++    let mut previous = 0;
++    for cells in 1000..1500 {
++        s.grid_cells = 0;
++        s.tile_base = 0;
++        configure_grid(&mut s, Vec3::ZERO, Vec3::new(cells as f32 - 1.0, 0.0, 0.0));
++        assert_eq!(s.grid_cells, cells);
++        gpu.reserve_index(s).unwrap();
++        assert!(gpu.index_capacity >= storage_sizes(s).unwrap()[10]);
++        assert!(gpu.index_capacity <= max_index_bytes(s).unwrap());
++        if gpu.index_capacity != previous {
++            changes += 1;
++            previous = gpu.index_capacity;
++        }
++    }
++    assert_eq!(
++        changes, 2,
++        "500 small changes should need only two reservations"
++    );
++}

@@ -1,5 +1,10 @@
 # Initial particle groups and container authoring
 
+The resource caps recorded here describe the original authoring implementation. The later
+[scalability revision](/docs/project/development/scalability-resource-limits.md) removes the fixed
+group/particle caps and replaces the large explicit-source validation bottleneck. Source order,
+identity, geometry and numerical contracts remain unchanged.
+
 ## Scope and state
 
 This records the scene-construction work for Phase 02, following the

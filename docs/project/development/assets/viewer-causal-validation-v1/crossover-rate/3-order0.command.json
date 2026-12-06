@@ -1,0 +1,55 @@
+{
+  "mode": "crossover-rate",
+  "run": 3,
+  "order": 0,
+  "command": [
+    "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/crossover-candidate-target/release/maelstrom",
+    "view",
+    "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+    "--backend",
+    "cuda",
+    "--device",
+    "0",
+    "--block-size",
+    "128",
+    "--numerical-mode",
+    "scene",
+    "--steps",
+    "650",
+    "--render-config",
+    "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+    "--width",
+    "960",
+    "--height",
+    "540",
+    "--fit-camera"
+  ],
+  "binary_sha256": "d485e1b056af4d255390b8cd9adfe2752bba942870e8a0a830a37c6854fb5402",
+  "source_fingerprint": "ef54fa9277ea7390212acadba16302efcff1e0925d61f764fff495fd0b7ee7ff",
+  "exit": 0,
+  "start_mono_s": 3472.036724358,
+  "end_mono_s": 3516.325678947,
+  "start_epoch_ns": 1794744427278630063,
+  "environment_overrides": {
+    "MAELSTROM_WINDOW_BACKEND": "x11",
+    "MAELSTROM_PARTICLE_RENDERER": "impostor",
+    "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/crossover-rate/3-order0.csv",
+    "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/crossover-rate/3-order0-accepted.csv",
+    "MAELSTROM_DIAG_STATE_HASH": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/crossover-rate/3-order0-state.csv",
+    "MAELSTROM_CROSSOVER_MODE": "rate",
+    "MAELSTROM_CROSSOVER_ORDER": "0"
+  },
+  "window": {
+    "after_s": 1.6148578100001032,
+    "geometry": "window 4194306 drawable 960 540\n"
+  },
+  "measured_accepted_range": [
+    200,
+    500
+  ],
+  "phase_steps": 50,
+  "washout_steps": 5,
+  "target_steps": 650,
+  "gpu_sampler_1hz": false,
+  "nsight_profile": false
+}

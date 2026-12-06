@@ -1,0 +1,1423 @@
+
+/home/mahkrab/.local/share/maelstrom-experiments/viewer-throughput-investigation-v1/control-maelstrom:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000440860 <maelstrom::simulation::Simulation::step_inner>:
+  440860:	push   %rbp
+  440861:	push   %r15
+  440863:	push   %r14
+  440865:	push   %r13
+  440867:	push   %r12
+  440869:	push   %rbx
+  44086a:	sub    $0x218,%rsp
+  440871:	mov    %rdi,%rbx
+  440874:	mov    (%rdx),%rax
+  440877:	mov    (%rax),%rax
+  44087a:	mov    (%rax),%rax
+  44087d:	movzbl 0x10(%rax),%eax
+  440881:	test   %al,%al
+  440883:	je     44088d <maelstrom::simulation::Simulation::step_inner+0x2d>
+  440885:	movb   $0xc,(%rbx)
+  440888:	jmp    440caa <maelstrom::simulation::Simulation::step_inner+0x44a>
+  44088d:	mov    %rsi,%r14
+  440890:	mov    %rcx,%r15
+  440893:	mov    %rdx,0x10(%rsp)
+  440898:	mov    0x1e0(%rsi),%rsi
+  44089f:	mov    0x1e8(%r14),%rdx
+  4408a6:	lea    0x50(%rsp),%rdi
+  4408ab:	call   *0x95a47f(%rip)        # d9ad30 <_DYNAMIC+0xdb8>
+  4408b1:	cmpb   $0xe,0x50(%rsp)
+  4408b6:	jne    440992 <maelstrom::simulation::Simulation::step_inner+0x132>
+  4408bc:	mov    0x1f0(%r14),%r13
+  4408c3:	inc    %r13
+  4408c6:	je     44186c <maelstrom::simulation::Simulation::step_inner+0x100c>
+  4408cc:	xor    %eax,%eax
+  4408ce:	cmp    0x1f8(%r14),%rax
+  4408d5:	jno    4409b1 <maelstrom::simulation::Simulation::step_inner+0x151>
+  4408db:	mov    0x1e8(%r14),%r15
+  4408e2:	test   %r15,%r15
+  4408e5:	jne    440f47 <maelstrom::simulation::Simulation::step_inner+0x6e7>
+  4408eb:	mov    %r15,0xe8(%rsp)
+  4408f3:	movq   $0x4,0xf0(%rsp)
+  4408ff:	movq   $0x0,0xf8(%rsp)
+  44090b:	mov    $0x4,%esi
+  440910:	xor    %ebp,%ebp
+  440912:	movss  0x180(%r14),%xmm1
+  44091b:	movss  0x12c(%r14),%xmm0
+  440924:	movss  0x130(%r14),%xmm2
+  44092d:	lea    0x50(%rsp),%rdi
+  440932:	mov    %rbp,%rdx
+  440935:	call   *0x95a3fd(%rip)        # d9ad38 <_DYNAMIC+0xdc0>
+  44093b:	mov    0x50(%rsp),%eax
+  44093f:	movups 0x54(%rsp),%xmm0
+  440944:	movaps %xmm0,0x20(%rsp)
+  440949:	cmp    $0x14,%eax
+  44094c:	jne    440c31 <maelstrom::simulation::Simulation::step_inner+0x3d1>
+  440952:	movaps 0x20(%rsp),%xmm0
+  440957:	movaps %xmm0,0x1f0(%rsp)
+  44095f:	mov    0x10(%rsp),%rax
+  440964:	mov    (%rax),%rax
+  440967:	mov    (%rax),%rax
+  44096a:	mov    (%rax),%rax
+  44096d:	movzbl 0x10(%rax),%eax
+  440971:	test   %al,%al
+  440973:	je     440cbc <maelstrom::simulation::Simulation::step_inner+0x45c>
+  440979:	movb   $0xc,(%rbx)
+  44097c:	mov    0xe8(%rsp),%rax
+  440984:	test   %rax,%rax
+  440987:	jne    440c5d <maelstrom::simulation::Simulation::step_inner+0x3fd>
+  44098d:	jmp    440caa <maelstrom::simulation::Simulation::step_inner+0x44a>
+  440992:	movups 0x50(%rsp),%xmm0
+  440997:	movups 0x60(%rsp),%xmm1
+  44099c:	movups 0x70(%rsp),%xmm2
+  4409a1:	movups %xmm2,0x20(%rbx)
+  4409a5:	movups %xmm1,0x10(%rbx)
+  4409a9:	movups %xmm0,(%rbx)
+  4409ac:	jmp    440caa <maelstrom::simulation::Simulation::step_inner+0x44a>
+  4409b1:	mov    %r13,0x120(%rsp)
+  4409b9:	lea    0x1f8(%r14),%r13
+  4409c0:	mov    0x1e0(%r14),%rcx
+  4409c7:	mov    0x1e8(%r14),%r8
+  4409ce:	mov    0x1c8(%r14),%r9
+  4409d5:	sub    $0x8,%rsp
+  4409d9:	lea    0x58(%rsp),%rdi
+  4409de:	mov    %r13,%rsi
+  4409e1:	mov    %r14,%rdx
+  4409e4:	push   %r15
+  4409e6:	push   0x20(%rsp)
+  4409ea:	push   0x1d0(%r14)
+  4409f1:	call   3ebe20 <maelstrom::cuda::solver::CudaSolver::step>
+  4409f6:	add    $0x20,%rsp
+  4409fa:	mov    0x58(%rsp),%r15
+  4409ff:	mov    0x60(%rsp),%rsi
+  440a04:	mov    0x68(%rsp),%rbp
+  440a09:	movups 0x70(%rsp),%xmm0
+  440a0e:	movaps %xmm0,0x20(%rsp)
+  440a13:	movzbl 0x80(%rsp),%r12d
+  440a1c:	cmpb   $0x0,0x50(%rsp)
+  440a21:	je     440a54 <maelstrom::simulation::Simulation::step_inner+0x1f4>
+  440a23:	mov    0x81(%rsp),%eax
+  440a2a:	mov    0x84(%rsp),%ecx
+  440a31:	mov    %ecx,0x2c(%rbx)
+  440a34:	mov    %eax,0x29(%rbx)
+  440a37:	mov    %r15,(%rbx)
+  440a3a:	mov    %rsi,0x8(%rbx)
+  440a3e:	mov    %rbp,0x10(%rbx)
+  440a42:	movaps 0x20(%rsp),%xmm0
+  440a47:	movups %xmm0,0x18(%rbx)
+  440a4b:	mov    %r12b,0x28(%rbx)
+  440a4f:	jmp    440caa <maelstrom::simulation::Simulation::step_inner+0x44a>
+  440a54:	movaps 0x20(%rsp),%xmm0
+  440a59:	movaps %xmm0,0x1e0(%rsp)
+  440a61:	lea    0x50(%rsp),%rdi
+  440a66:	mov    %rsi,0x8(%rsp)
+  440a6b:	mov    %rbp,%rdx
+  440a6e:	call   *0x95a2bc(%rip)        # d9ad30 <_DYNAMIC+0xdb8>
+  440a74:	cmpb   $0xe,0x50(%rsp)
+  440a79:	mov    0x10(%rsp),%rcx
+  440a7e:	jne    440c74 <maelstrom::simulation::Simulation::step_inner+0x414>
+  440a84:	test   $0x1,%r12b
+  440a88:	jne    440c17 <maelstrom::simulation::Simulation::step_inner+0x3b7>
+  440a8e:	test   %rbp,%rbp
+  440a91:	je     440c17 <maelstrom::simulation::Simulation::step_inner+0x3b7>
+  440a97:	mov    0x1d0(%r14),%rdx
+  440a9e:	test   %rdx,%rdx
+  440aa1:	je     440c17 <maelstrom::simulation::Simulation::step_inner+0x3b7>
+  440aa7:	mov    %rbp,%rsi
+  440aaa:	shl    $0x5,%rsi
+  440aae:	mov    0x8(%rsp),%r9
+  440ab3:	add    %r9,%rsi
+  440ab6:	mov    0x1c8(%r14),%r8
+  440abd:	shl    $0x4,%rdx
+  440ac1:	xorps  %xmm1,%xmm1
+  440ac4:	mov    $0x7,%r11d
+  440aca:	movd   0x8(%r9),%xmm2
+  440ad0:	movd   %xmm2,%r10d
+  440ad5:	movsd  0xc(%r9),%xmm3
+  440adb:	movaps %xmm3,%xmm4
+  440ade:	shufps $0x55,%xmm3,%xmm4
+  440ae2:	movd   %xmm4,%edi
+  440ae6:	movd   %xmm3,%eax
+  440aea:	and    $0x7fffffff,%r10d
+  440af1:	and    $0x7fffffff,%eax
+  440af6:	cmp    $0x7f800000,%eax
+  440afb:	setge  %al
+  440afe:	and    $0x7fffffff,%edi
+  440b04:	cmp    $0x7f800000,%edi
+  440b0a:	setge  %dil
+  440b0e:	cmp    $0x7f7fffff,%r10d
+  440b15:	jg     441794 <maelstrom::simulation::Simulation::step_inner+0xf34>
+  440b1b:	test   %al,%al
+  440b1d:	jne    441794 <maelstrom::simulation::Simulation::step_inner+0xf34>
+  440b23:	test   %dil,%dil
+  440b26:	jne    441794 <maelstrom::simulation::Simulation::step_inner+0xf34>
+  440b2c:	movss  (%r8),%xmm5
+  440b31:	mulss  %xmm2,%xmm5
+  440b35:	movsd  0x4(%r8),%xmm4
+  440b3b:	mulps  %xmm3,%xmm4
+  440b3e:	addss  %xmm4,%xmm5
+  440b42:	shufps $0x55,%xmm4,%xmm4
+  440b46:	addss  %xmm5,%xmm4
+  440b4a:	movd   %xmm4,%eax
+  440b4e:	and    $0x7fffffff,%eax
+  440b53:	mov    $0x11,%r10d
+  440b59:	cmp    $0x7f7fffff,%eax
+  440b5e:	jg     4411ab <maelstrom::simulation::Simulation::step_inner+0x94b>
+  440b64:	subss  0xc(%r8),%xmm4
+  440b6a:	movd   %xmm4,%eax
+  440b6e:	and    $0x7fffffff,%eax
+  440b73:	cmp    $0x7f7fffff,%eax
+  440b78:	jg     4411b4 <maelstrom::simulation::Simulation::step_inner+0x954>
+  440b7e:	lea    0x20(%r9),%rax
+  440b82:	mov    %rax,0xc8(%rsp)
+  440b8a:	mov    $0x10,%edi
+  440b8f:	xor    %eax,%eax
+  440b91:	ucomiss %xmm1,%xmm4
+  440b94:	jb     4411da <maelstrom::simulation::Simulation::step_inner+0x97a>
+  440b9a:	movaps %xmm4,%xmm0
+  440b9d:	cmp    %rdi,%rdx
+  440ba0:	je     440c03 <maelstrom::simulation::Simulation::step_inner+0x3a3>
+  440ba2:	movss  (%r8,%rdi,1),%xmm5
+  440ba8:	mulss  %xmm2,%xmm5
+  440bac:	movsd  0x4(%r8,%rdi,1),%xmm4
+  440bb3:	mulps  %xmm3,%xmm4
+  440bb6:	addss  %xmm4,%xmm5
+  440bba:	shufps $0x55,%xmm4,%xmm4
+  440bbe:	addss  %xmm5,%xmm4
+  440bc2:	movd   %xmm4,%r12d
+  440bc7:	and    $0x7fffffff,%r12d
+  440bce:	cmp    $0x7f7fffff,%r12d
+  440bd5:	jg     4411ab <maelstrom::simulation::Simulation::step_inner+0x94b>
+  440bdb:	subss  0xc(%r8,%rdi,1),%xmm4
+  440be2:	movd   %xmm4,%r12d
+  440be7:	and    $0x7fffffff,%r12d
+  440bee:	inc    %rax
+  440bf1:	add    $0x10,%rdi
+  440bf5:	cmp    $0x7f7fffff,%r12d
+  440bfc:	jle    440b91 <maelstrom::simulation::Simulation::step_inner+0x331>
+  440bfe:	jmp    4411b4 <maelstrom::simulation::Simulation::step_inner+0x954>
+  440c03:	mov    0xc8(%rsp),%rax
+  440c0b:	mov    %rax,%r9
+  440c0e:	cmp    %rsi,%rax
+  440c11:	jne    440aca <maelstrom::simulation::Simulation::step_inner+0x26a>
+  440c17:	mov    (%rcx),%rax
+  440c1a:	mov    (%rax),%rax
+  440c1d:	mov    (%rax),%rax
+  440c20:	movzbl 0x10(%rax),%eax
+  440c24:	test   %al,%al
+  440c26:	je     440e77 <maelstrom::simulation::Simulation::step_inner+0x617>
+  440c2c:	movb   $0xc,(%rbx)
+  440c2f:	jmp    440c8e <maelstrom::simulation::Simulation::step_inner+0x42e>
+  440c31:	mov    0x74(%rsp),%ecx
+  440c35:	mov    %ecx,0x2c(%rbx)
+  440c38:	movups 0x64(%rsp),%xmm0
+  440c3d:	movups %xmm0,0x1c(%rbx)
+  440c41:	movaps 0x20(%rsp),%xmm0
+  440c46:	movups %xmm0,0xc(%rbx)
+  440c4a:	movb   $0x9,(%rbx)
+  440c4d:	mov    %eax,0x8(%rbx)
+  440c50:	mov    0xe8(%rsp),%rax
+  440c58:	test   %rax,%rax
+  440c5b:	je     440caa <maelstrom::simulation::Simulation::step_inner+0x44a>
+  440c5d:	mov    0xf0(%rsp),%rdi
+  440c65:	shl    $0x2,%rax
+  440c69:	lea    (%rax,%rax,2),%rsi
+  440c6d:	mov    $0x4,%edx
+  440c72:	jmp    440ca4 <maelstrom::simulation::Simulation::step_inner+0x444>
+  440c74:	movups 0x50(%rsp),%xmm0
+  440c79:	movups 0x60(%rsp),%xmm1
+  440c7e:	movups 0x70(%rsp),%xmm2
+  440c83:	movups %xmm2,0x20(%rbx)
+  440c87:	movups %xmm1,0x10(%rbx)
+  440c8b:	movups %xmm0,(%rbx)
+  440c8e:	test   %r15,%r15
+  440c91:	je     440caa <maelstrom::simulation::Simulation::step_inner+0x44a>
+  440c93:	shl    $0x5,%r15
+  440c97:	mov    $0x8,%edx
+  440c9c:	mov    0x8(%rsp),%rdi
+  440ca1:	mov    %r15,%rsi
+  440ca4:	call   *0x959556(%rip)        # d9a200 <_DYNAMIC+0x288>
+  440caa:	add    $0x218,%rsp
+  440cb1:	pop    %rbx
+  440cb2:	pop    %r12
+  440cb4:	pop    %r13
+  440cb6:	pop    %r14
+  440cb8:	pop    %r15
+  440cba:	pop    %rbp
+  440cbb:	ret
+  440cbc:	mov    0xf8(%rsp),%rsi
+  440cc4:	lea    0x50(%rsp),%rdi
+  440cc9:	call   419260 <maelstrom::storage::vector>
+  440cce:	movabs $0x8000000000000000,%rcx
+  440cd8:	mov    0x50(%rsp),%rax
+  440cdd:	cmp    %rcx,%rax
+  440ce0:	jne    440cff <maelstrom::simulation::Simulation::step_inner+0x49f>
+  440ce2:	movb   $0x9,(%rbx)
+  440ce5:	movl   $0x0,0x8(%rbx)
+  440cec:	mov    0xe8(%rsp),%rax
+  440cf4:	test   %rax,%rax
+  440cf7:	jne    440c5d <maelstrom::simulation::Simulation::step_inner+0x3fd>
+  440cfd:	jmp    440caa <maelstrom::simulation::Simulation::step_inner+0x44a>
+  440cff:	mov    %r13,0x120(%rsp)
+  440d07:	movups 0x58(%rsp),%xmm0
+  440d0c:	mov    %rax,0xb0(%rsp)
+  440d14:	movups %xmm0,0xb8(%rsp)
+  440d1c:	mov    0x1e8(%r14),%rcx
+  440d23:	mov    0xe8(%rsp),%rax
+  440d2b:	mov    %rax,0xd0(%rsp)
+  440d33:	mov    0xf0(%rsp),%rax
+  440d3b:	mov    %rax,0x8(%rsp)
+  440d40:	mov    %rcx,0xc8(%rsp)
+  440d48:	test   %rcx,%rcx
+  440d4b:	je     440f00 <maelstrom::simulation::Simulation::step_inner+0x6a0>
+  440d51:	mov    0x1e0(%r14),%r13
+  440d58:	shlq   $0x5,0xc8(%rsp)
+  440d61:	mov    0xf8(%rsp),%rax
+  440d69:	shl    $0x2,%rax
+  440d6d:	lea    (%rax,%rax,2),%rax
+  440d71:	mov    %rax,0x118(%rsp)
+  440d79:	add    $0x8,%r13
+  440d7d:	xor    %ebp,%ebp
+  440d7f:	xor    %r15d,%r15d
+  440d82:	jmp    440dc8 <maelstrom::simulation::Simulation::step_inner+0x568>
+  440d84:	mov    0xb8(%rsp),%rax
+  440d8c:	lea    (%r12,%r12,2),%rcx
+  440d90:	mov    0x170(%rsp),%edx
+  440d97:	mov    %edx,0x8(%rax,%rcx,4)
+  440d9b:	mov    0x168(%rsp),%rdx
+  440da3:	mov    %rdx,(%rax,%rcx,4)
+  440da7:	inc    %r12
+  440daa:	mov    %r12,0xc0(%rsp)
+  440db2:	add    $0xc,%r15
+  440db6:	add    $0x20,%rbp
+  440dba:	cmp    %rbp,0xc8(%rsp)
+  440dc2:	je     440f00 <maelstrom::simulation::Simulation::step_inner+0x6a0>
+  440dc8:	cmp    %r15,0x118(%rsp)
+  440dd0:	je     440f00 <maelstrom::simulation::Simulation::step_inner+0x6a0>
+  440dd6:	mov    0x8(%rsp),%rax
+  440ddb:	add    %r15,%rax
+  440dde:	mov    0x8(%rax),%ecx
+  440de1:	mov    %ecx,0x1d8(%rsp)
+  440de8:	mov    (%rax),%rax
+  440deb:	mov    %rax,0x1d0(%rsp)
+  440df3:	mov    0x8(%r13,%rbp,1),%eax
+  440df8:	mov    %eax,0x28(%rsp)
+  440dfc:	mov    0x0(%r13,%rbp,1),%rax
+  440e01:	mov    %rax,0x20(%rsp)
+  440e06:	movss  0x12c(%r14),%xmm0
+  440e0f:	lea    0x50(%rsp),%rdi
+  440e14:	lea    0x20(%rsp),%rsi
+  440e19:	lea    0x1d0(%rsp),%rdx
+  440e21:	call   *0x959f19(%rip)        # d9ad40 <_DYNAMIC+0xdc8>
+  440e27:	mov    0x50(%rsp),%eax
+  440e2b:	lea    0x54(%rsp),%rdx
+  440e30:	mov    (%rdx),%rcx
+  440e33:	mov    %rcx,0x168(%rsp)
+  440e3b:	mov    0x8(%rdx),%ecx
+  440e3e:	mov    %ecx,0x170(%rsp)
+  440e45:	cmp    $0x14,%eax
+  440e48:	jne    44114f <maelstrom::simulation::Simulation::step_inner+0x8ef>
+  440e4e:	mov    0xc0(%rsp),%r12
+  440e56:	cmp    0xb0(%rsp),%r12
+  440e5e:	jne    440d84 <maelstrom::simulation::Simulation::step_inner+0x524>
+  440e64:	lea    0xb0(%rsp),%rdi
+  440e6c:	call   *0x95964e(%rip)        # d9a4c0 <_DYNAMIC+0x548>
+  440e72:	jmp    440d84 <maelstrom::simulation::Simulation::step_inner+0x524>
+  440e77:	lea    0x50(%rsp),%rdi
+  440e7c:	mov    %r13,%rsi
+  440e7f:	call   *0x959ec3(%rip)        # d9ad48 <_DYNAMIC+0xdd0>
+  440e85:	cmpb   $0x9,0x50(%rsp)
+  440e8a:	jne    440f7d <maelstrom::simulation::Simulation::step_inner+0x71d>
+  440e90:	lea    0x1d8(%r14),%rax
+  440e97:	movups (%rax),%xmm0
+  440e9a:	movaps %xmm0,0x200(%rsp)
+  440ea2:	mov    0x10(%rax),%rax
+  440ea6:	mov    %rax,0x210(%rsp)
+  440eae:	mov    %r15,0x1d8(%r14)
+  440eb5:	mov    0x8(%rsp),%rax
+  440eba:	mov    %rax,0x1e0(%r14)
+  440ec1:	mov    %rbp,0x1e8(%r14)
+  440ec8:	mov    0x120(%rsp),%r15
+  440ed0:	mov    %r15,0x1f0(%r14)
+  440ed7:	lea    0x200(%rsp),%rsi
+  440edf:	mov    %r13,%rdi
+  440ee2:	call   *0x959e68(%rip)        # d9ad50 <_DYNAMIC+0xdd8>
+  440ee8:	movaps 0x1e0(%rsp),%xmm0
+  440ef0:	movups %xmm0,0x8(%rbx)
+  440ef4:	mov    %r15,0x18(%rbx)
+  440ef8:	movb   $0xe,(%rbx)
+  440efb:	jmp    440caa <maelstrom::simulation::Simulation::step_inner+0x44a>
+  440f00:	mov    0xd0(%rsp),%rax
+  440f08:	test   %rax,%rax
+  440f0b:	je     440f25 <maelstrom::simulation::Simulation::step_inner+0x6c5>
+  440f0d:	shl    $0x2,%rax
+  440f11:	lea    (%rax,%rax,2),%rsi
+  440f15:	mov    $0x4,%edx
+  440f1a:	mov    0x8(%rsp),%rdi
+  440f1f:	call   *0x9592db(%rip)        # d9a200 <_DYNAMIC+0x288>
+  440f25:	mov    0x10(%rsp),%rax
+  440f2a:	mov    (%rax),%rax
+  440f2d:	mov    (%rax),%rax
+  440f30:	mov    (%rax),%rax
+  440f33:	movzbl 0x10(%rax),%eax
+  440f37:	test   %al,%al
+  440f39:	je     4410d0 <maelstrom::simulation::Simulation::step_inner+0x870>
+  440f3f:	movb   $0xc,(%rbx)
+  440f42:	jmp    44209d <maelstrom::simulation::Simulation::step_inner+0x183d>
+  440f47:	lea    0x50(%rsp),%rdi
+  440f4c:	mov    $0x4,%edx
+  440f51:	mov    $0x4,%r8d
+  440f57:	mov    $0xc,%r9d
+  440f5d:	xor    %esi,%esi
+  440f5f:	mov    %r15,%rcx
+  440f62:	call   4e61e0 <alloc::raw_vec::RawVecInner<A>::finish_grow>
+  440f67:	cmpb   $0x0,0x50(%rsp)
+  440f6c:	je     440fa2 <maelstrom::simulation::Simulation::step_inner+0x742>
+  440f6e:	movb   $0x9,(%rbx)
+  440f71:	movl   $0x0,0x8(%rbx)
+  440f78:	jmp    440caa <maelstrom::simulation::Simulation::step_inner+0x44a>
+  440f7d:	movups 0x50(%rsp),%xmm0
+  440f82:	movaps %xmm0,0x20(%rsp)
+  440f87:	movups %xmm0,0x57(%rsp)
+  440f8c:	movb   $0x6,(%rbx)
+  440f8f:	movups 0x50(%rsp),%xmm0
+  440f94:	movups %xmm0,0x1(%rbx)
+  440f98:	mov    0x5f(%rsp),%rax
+  440f9d:	jmp    4411e4 <maelstrom::simulation::Simulation::step_inner+0x984>
+  440fa2:	mov    0x58(%rsp),%rsi
+  440fa7:	mov    0x1e8(%r14),%r12
+  440fae:	mov    %r15,0xe8(%rsp)
+  440fb6:	mov    %rsi,0xf0(%rsp)
+  440fbe:	movq   $0x0,0xf8(%rsp)
+  440fca:	test   %r12,%r12
+  440fcd:	je     440910 <maelstrom::simulation::Simulation::step_inner+0xb0>
+  440fd3:	mov    %r13,0x120(%rsp)
+  440fdb:	mov    0x1e0(%r14),%r15
+  440fe2:	shl    $0x5,%r12
+  440fe6:	add    $0x14,%r15
+  440fea:	xor    %r13d,%r13d
+  440fed:	jmp    441031 <maelstrom::simulation::Simulation::step_inner+0x7d1>
+  440fef:	mov    0xf0(%rsp),%rax
+  440ff7:	lea    0x0(,%rbp,2),%rcx
+  440fff:	add    %rbp,%rcx
+  441002:	mov    0x160(%rsp),%edx
+  441009:	mov    %edx,0x8(%rax,%rcx,4)
+  44100d:	mov    0x158(%rsp),%rdx
+  441015:	mov    %rdx,(%rax,%rcx,4)
+  441019:	inc    %rbp
+  44101c:	mov    %rbp,0xf8(%rsp)
+  441024:	add    $0x20,%r13
+  441028:	cmp    %r13,%r12
+  44102b:	je     441254 <maelstrom::simulation::Simulation::step_inner+0x9f4>
+  441031:	mov    0x8(%r15,%r13,1),%eax
+  441036:	mov    %eax,0x138(%rsp)
+  44103d:	mov    (%r15,%r13,1),%rax
+  441041:	mov    %rax,0x130(%rsp)
+  441049:	lea    0x120(%r14),%rcx
+  441050:	mov    0x8(%rcx),%eax
+  441053:	mov    %eax,0x28(%rsp)
+  441057:	mov    (%rcx),%rax
+  44105a:	mov    %rax,0x20(%rsp)
+  44105f:	movss  0x12c(%r14),%xmm0
+  441068:	lea    0x50(%rsp),%rdi
+  44106d:	lea    0x130(%rsp),%rsi
+  441075:	lea    0x20(%rsp),%rdx
+  44107a:	call   *0x959cd8(%rip)        # d9ad58 <_DYNAMIC+0xde0>
+  441080:	mov    0x50(%rsp),%eax
+  441084:	lea    0x54(%rsp),%rdx
+  441089:	mov    (%rdx),%rcx
+  44108c:	mov    %rcx,0x158(%rsp)
+  441094:	mov    0x8(%rdx),%ecx
+  441097:	mov    %ecx,0x160(%rsp)
+  44109e:	cmp    $0x14,%eax
+  4410a1:	jne    441227 <maelstrom::simulation::Simulation::step_inner+0x9c7>
+  4410a7:	mov    0xf8(%rsp),%rbp
+  4410af:	cmp    0xe8(%rsp),%rbp
+  4410b7:	jne    440fef <maelstrom::simulation::Simulation::step_inner+0x78f>
+  4410bd:	lea    0xe8(%rsp),%rdi
+  4410c5:	call   *0x9593f5(%rip)        # d9a4c0 <_DYNAMIC+0x548>
+  4410cb:	jmp    440fef <maelstrom::simulation::Simulation::step_inner+0x78f>
+  4410d0:	movzbl 0x2e4(%r14),%esi
+  4410d8:	mov    0xb8(%rsp),%rdx
+  4410e0:	mov    0xc0(%rsp),%rcx
+  4410e8:	movss  0x2c0(%r14),%xmm0
+  4410f1:	lea    0x50(%rsp),%rdi
+  4410f6:	call   *0x959c64(%rip)        # d9ad60 <_DYNAMIC+0xde8>
+  4410fc:	mov    0x50(%rsp),%eax
+  441100:	cmp    $0x14,%eax
+  441103:	mov    0x10(%rsp),%rcx
+  441108:	movabs $0x8000000000000000,%r12
+  441112:	jne    4411ed <maelstrom::simulation::Simulation::step_inner+0x98d>
+  441118:	mov    0x68(%rsp),%rax
+  44111d:	movups 0x58(%rsp),%xmm0
+  441122:	movaps %xmm0,0x130(%rsp)
+  44112a:	mov    %rax,0x140(%rsp)
+  441132:	mov    (%rcx),%rax
+  441135:	mov    (%rax),%rax
+  441138:	mov    (%rax),%rax
+  44113b:	movzbl 0x10(%rax),%eax
+  44113f:	test   %al,%al
+  441141:	je     441269 <maelstrom::simulation::Simulation::step_inner+0xa09>
+  441147:	movb   $0xc,(%rbx)
+  44114a:	jmp    442090 <maelstrom::simulation::Simulation::step_inner+0x1830>
+  44114f:	mov    0x70(%rsp),%rcx
+  441154:	mov    %rcx,0x28(%rbx)
+  441158:	movups 0x60(%rsp),%xmm0
+  44115d:	movups %xmm0,0x18(%rbx)
+  441161:	mov    0x170(%rsp),%ecx
+  441168:	mov    %ecx,0x14(%rbx)
+  44116b:	mov    0x168(%rsp),%rcx
+  441173:	mov    %rcx,0xc(%rbx)
+  441177:	movb   $0x9,(%rbx)
+  44117a:	mov    %eax,0x8(%rbx)
+  44117d:	mov    0xd0(%rsp),%rax
+  441185:	test   %rax,%rax
+  441188:	je     44209d <maelstrom::simulation::Simulation::step_inner+0x183d>
+  44118e:	shl    $0x2,%rax
+  441192:	lea    (%rax,%rax,2),%rsi
+  441196:	mov    $0x4,%edx
+  44119b:	mov    0x8(%rsp),%rdi
+  4411a0:	call   *0x95905a(%rip)        # d9a200 <_DYNAMIC+0x288>
+  4411a6:	jmp    44209d <maelstrom::simulation::Simulation::step_inner+0x183d>
+  4411ab:	lea    -0x32dae8(%rip),%rax        # 1136ca <anon.b2a64e65f4536bae8ac634dbdc8c099f.202.llvm.12195452162622281488+0xe>
+  4411b2:	jmp    4411c1 <maelstrom::simulation::Simulation::step_inner+0x961>
+  4411b4:	mov    $0x10,%r10d
+  4411ba:	lea    -0x3b8e21(%rip),%rax        # 883a0 <anon.67bd254b24a6d92e24a86683ea3928f1.75.llvm.8054805135815067921>
+  4411c1:	movb   $0x9,(%rbx)
+  4411c4:	mov    %r11d,0x8(%rbx)
+  4411c8:	movss  %xmm0,0xc(%rbx)
+  4411cd:	mov    %rax,0x10(%rbx)
+  4411d1:	mov    %r10,0x18(%rbx)
+  4411d5:	jmp    440c8e <maelstrom::simulation::Simulation::step_inner+0x42e>
+  4411da:	mov    (%r9),%rcx
+  4411dd:	movb   $0xb,(%rbx)
+  4411e0:	mov    %rcx,0x8(%rbx)
+  4411e4:	mov    %rax,0x10(%rbx)
+  4411e8:	jmp    440c8e <maelstrom::simulation::Simulation::step_inner+0x42e>
+  4411ed:	movups 0x54(%rsp),%xmm0
+  4411f2:	movups 0x60(%rsp),%xmm1
+  4411f7:	movups %xmm1,0x2c(%rsp)
+  4411fc:	movaps %xmm0,0x20(%rsp)
+  441201:	mov    0x70(%rsp),%rcx
+  441206:	movups 0x2c(%rsp),%xmm0
+  44120b:	movups %xmm0,0x18(%rbx)
+  44120f:	movaps 0x20(%rsp),%xmm0
+  441214:	movups %xmm0,0xc(%rbx)
+  441218:	movb   $0x9,(%rbx)
+  44121b:	mov    %eax,0x8(%rbx)
+  44121e:	mov    %rcx,0x28(%rbx)
+  441222:	jmp    44209d <maelstrom::simulation::Simulation::step_inner+0x183d>
+  441227:	mov    0x70(%rsp),%rcx
+  44122c:	mov    %rcx,0x28(%rbx)
+  441230:	movups 0x60(%rsp),%xmm0
+  441235:	movups %xmm0,0x18(%rbx)
+  441239:	mov    0x160(%rsp),%ecx
+  441240:	mov    %ecx,0x14(%rbx)
+  441243:	mov    0x158(%rsp),%rcx
+  44124b:	mov    %rcx,0xc(%rbx)
+  44124f:	jmp    440c4a <maelstrom::simulation::Simulation::step_inner+0x3ea>
+  441254:	mov    0xf0(%rsp),%rsi
+  44125c:	mov    0x120(%rsp),%r13
+  441264:	jmp    440912 <maelstrom::simulation::Simulation::step_inner+0xb2>
+  441269:	mov    0x140(%r14),%ebp
+  441270:	test   %ebp,%ebp
+  441272:	je     441765 <maelstrom::simulation::Simulation::step_inner+0xf05>
+  441278:	lea    0x2c0(%r14),%r10
+  44127f:	lea    0x2b8(%r14),%r9
+  441286:	xor    %r15d,%r15d
+  441289:	lea    0x50(%rsp),%rdi
+  44128e:	lea    0x130(%rsp),%rcx
+  441296:	lea    0x20(%rsp),%r8
+  44129b:	mov    0x959ac6(%rip),%r11        # d9ad68 <_DYNAMIC+0xdf0>
+  4412a2:	mov    0xb8(%rsp),%rsi
+  4412aa:	mov    0xc0(%rsp),%rdx
+  4412b2:	mov    0x20(%r10),%eax
+  4412b6:	mov    %eax,0x40(%rsp)
+  4412ba:	movups (%r10),%xmm0
+  4412be:	movups 0x10(%r10),%xmm1
+  4412c3:	movaps %xmm1,0x30(%rsp)
+  4412c8:	movaps %xmm0,0x20(%rsp)
+  4412cd:	call   *%r11
+  4412d0:	mov    0x50(%rsp),%rsi
+  4412d5:	mov    0x58(%rsp),%rdi
+  4412da:	mov    0x60(%rsp),%rax
+  4412df:	mov    0x68(%rsp),%r9
+  4412e4:	mov    0x70(%rsp),%r10
+  4412e9:	cmp    %r12,%rsi
+  4412ec:	movss  0x19c(%rsp),%xmm1
+  4412f5:	je     441d29 <maelstrom::simulation::Simulation::step_inner+0x14c9>
+  4412fb:	inc    %r15d
+  4412fe:	mov    %r15,0x1c0(%rsp)
+  441306:	mov    0x80(%rsp),%rcx
+  44130e:	mov    %rcx,0xd8(%rsp)
+  441316:	mov    0x88(%rsp),%rcx
+  44131e:	mov    %rcx,0x148(%rsp)
+  441326:	mov    0x98(%rsp),%rcx
+  44132e:	mov    %rcx,0x18(%rsp)
+  441333:	mov    0xa0(%rsp),%r13
+  44133b:	mov    0xa8(%rsp),%r15
+  441343:	movss  0x18c(%r14),%xmm0
+  44134c:	shl    $0x2,%rax
+  441350:	xor    %edx,%edx
+  441352:	mov    0x10(%rsp),%rcx
+  441357:	movaps %xmm1,%xmm2
+  44135a:	cmp    %rdx,%rax
+  44135d:	je     441386 <maelstrom::simulation::Simulation::step_inner+0xb26>
+  44135f:	movss  (%rdi,%rdx,1),%xmm1
+  441364:	mulss  %xmm0,%xmm1
+  441368:	movd   %xmm1,%r8d
+  44136d:	and    $0x7fffffff,%r8d
+  441374:	add    $0x4,%rdx
+  441378:	cmp    $0x7f7fffff,%r8d
+  44137f:	jle    441357 <maelstrom::simulation::Simulation::step_inner+0xaf7>
+  441381:	jmp    4417bd <maelstrom::simulation::Simulation::step_inner+0xf5d>
+  441386:	movss  %xmm2,0x19c(%rsp)
+  44138f:	mov    %r10,0x128(%rsp)
+  441397:	mov    %r9,0x110(%rsp)
+  44139f:	test   %rsi,%rsi
+  4413a2:	je     4413b8 <maelstrom::simulation::Simulation::step_inner+0xb58>
+  4413a4:	shl    $0x2,%rsi
+  4413a8:	mov    $0x4,%edx
+  4413ad:	call   *0x958e4d(%rip)        # d9a200 <_DYNAMIC+0x288>
+  4413b3:	mov    0x10(%rsp),%rcx
+  4413b8:	mov    (%rcx),%rax
+  4413bb:	mov    (%rax),%rax
+  4413be:	mov    (%rax),%rax
+  4413c1:	movzbl 0x10(%rax),%eax
+  4413c5:	test   %al,%al
+  4413c7:	jne    441d4a <maelstrom::simulation::Simulation::step_inner+0x14ea>
+  4413cd:	mov    0xc0(%rsp),%rsi
+  4413d5:	lea    0x50(%rsp),%rdi
+  4413da:	mov    %r13,0xe0(%rsp)
+  4413e2:	call   419260 <maelstrom::storage::vector>
+  4413e7:	mov    0x50(%rsp),%rax
+  4413ec:	cmp    %r12,%rax
+  4413ef:	setne  %cl
+  4413f2:	mov    %ecx,0x198(%rsp)
+  4413f9:	je     441d7a <maelstrom::simulation::Simulation::step_inner+0x151a>
+  4413ff:	mov    %ebp,0x194(%rsp)
+  441406:	mov    0x60(%rsp),%r13
+  44140b:	movups 0x58(%rsp),%xmm0
+  441410:	mov    %rax,0x20(%rsp)
+  441415:	movups %xmm0,0x28(%rsp)
+  44141a:	mov    0xc0(%rsp),%rax
+  441422:	test   %rax,%rax
+  441425:	je     441582 <maelstrom::simulation::Simulation::step_inner+0xd22>
+  44142b:	mov    0xb8(%rsp),%rcx
+  441433:	lea    (%rax,%rax,2),%rax
+  441437:	mov    %rcx,0xd0(%rsp)
+  44143f:	lea    (%rcx,%rax,4),%rax
+  441443:	mov    %rax,0x150(%rsp)
+  44144b:	shl    $0x2,%r15
+  44144f:	lea    (%r15,%r15,2),%rax
+  441453:	mov    %rax,0x118(%rsp)
+  44145b:	lea    0x0(,%r13,2),%rax
+  441463:	add    %r13,%rax
+  441466:	lea    0x4(,%rax,4),%rax
+  44146e:	mov    %rax,0x1c8(%rsp)
+  441476:	xor    %r15d,%r15d
+  441479:	mov    0xe0(%rsp),%rbp
+  441481:	movss  0x8(%rsp),%xmm0
+  441487:	jmp    4414d4 <maelstrom::simulation::Simulation::step_inner+0xc74>
+  441489:	add    $0xc,%rbp
+  44148d:	mov    0x28(%rsp),%rax
+  441492:	add    0x1c8(%rsp),%rax
+  44149a:	movss  0x8(%rsp),%xmm1
+  4414a0:	movss  %xmm1,-0x4(%r15,%rax,1)
+  4414a7:	mov    0xc8(%rsp),%rcx
+  4414af:	mov    %rcx,(%r15,%rax,1)
+  4414b3:	inc    %r13
+  4414b6:	mov    %r13,0x30(%rsp)
+  4414bb:	add    $0xc,%r15
+  4414bf:	add    $0xc,%r12
+  4414c3:	movaps %xmm1,%xmm0
+  4414c6:	cmp    0x150(%rsp),%r12
+  4414ce:	je     44158d <maelstrom::simulation::Simulation::step_inner+0xd2d>
+  4414d4:	cmp    %r15,0x118(%rsp)
+  4414dc:	je     44158a <maelstrom::simulation::Simulation::step_inner+0xd2a>
+  4414e2:	mov    0xd0(%rsp),%rax
+  4414ea:	lea    (%rax,%r15,1),%r12
+  4414ee:	movss  0x0(%rbp),%xmm1
+  4414f3:	addss  (%r12),%xmm1
+  4414f9:	movss  %xmm1,0x8(%rsp)
+  4414ff:	movd   %xmm1,%eax
+  441503:	movsd  0x4(%rbp),%xmm2
+  441508:	movsd  0x4(%r12),%xmm1
+  44150f:	addps  %xmm2,%xmm1
+  441512:	movlps %xmm1,0x50(%rsp)
+  441517:	and    $0x7fffffff,%eax
+  44151c:	cmp    $0x7f7fffff,%eax
+  441521:	jg     441c0d <maelstrom::simulation::Simulation::step_inner+0x13ad>
+  441527:	movd   %xmm1,%ecx
+  44152b:	and    $0x7fffffff,%ecx
+  441531:	shufps $0x55,%xmm1,%xmm1
+  441535:	movd   %xmm1,%eax
+  441539:	and    $0x7fffffff,%eax
+  44153e:	cmp    $0x7f800000,%eax
+  441543:	setge  %al
+  441546:	cmp    $0x7f7fffff,%ecx
+  44154c:	jg     441c0d <maelstrom::simulation::Simulation::step_inner+0x13ad>
+  441552:	test   %al,%al
+  441554:	jne    441c0d <maelstrom::simulation::Simulation::step_inner+0x13ad>
+  44155a:	mov    0x50(%rsp),%rax
+  44155f:	mov    %rax,0xc8(%rsp)
+  441567:	cmp    0x20(%rsp),%r13
+  44156c:	jne    441489 <maelstrom::simulation::Simulation::step_inner+0xc29>
+  441572:	lea    0x20(%rsp),%rdi
+  441577:	call   *0x958f43(%rip)        # d9a4c0 <_DYNAMIC+0x548>
+  44157d:	jmp    441489 <maelstrom::simulation::Simulation::step_inner+0xc29>
+  441582:	movss  0x8(%rsp),%xmm1
+  441588:	jmp    44158d <maelstrom::simulation::Simulation::step_inner+0xd2d>
+  44158a:	movaps %xmm0,%xmm1
+  44158d:	movss  %xmm1,0x8(%rsp)
+  441593:	mov    0x18(%rsp),%rax
+  441598:	test   %rax,%rax
+  44159b:	je     4415c1 <maelstrom::simulation::Simulation::step_inner+0xd61>
+  44159d:	lea    0x0(,%rax,4),%rax
+  4415a5:	lea    (%rax,%rax,2),%rsi
+  4415a9:	mov    $0x4,%edx
+  4415ae:	mov    0xe0(%rsp),%rdi
+  4415b6:	call   *0x958c44(%rip)        # d9a200 <_DYNAMIC+0x288>
+  4415bc:	mov    0x30(%rsp),%r13
+  4415c1:	test   %r13,%r13
+  4415c4:	lea    0x54(%rsp),%rbp
+  4415c9:	je     441664 <maelstrom::simulation::Simulation::step_inner+0xe04>
+  4415cf:	mov    0x28(%rsp),%r15
+  4415d4:	shl    $0x2,%r13
+  4415d8:	lea    0x0(,%r13,2),%r12
+  4415e0:	add    %r13,%r12
+  4415e3:	xor    %r13d,%r13d
+  4415e6:	mov    0x8(%r15,%r13,1),%eax
+  4415eb:	mov    %eax,0x108(%rsp)
+  4415f2:	mov    (%r15,%r13,1),%rax
+  4415f6:	mov    %rax,0x100(%rsp)
+  4415fe:	mov    0x1c8(%r14),%rdx
+  441605:	mov    0x1d0(%r14),%rcx
+  44160c:	lea    0x50(%rsp),%rdi
+  441611:	lea    0x100(%rsp),%rsi
+  441619:	call   *0x959751(%rip)        # d9ad70 <_DYNAMIC+0xdf8>
+  44161f:	mov    0x50(%rsp),%eax
+  441623:	mov    0x0(%rbp),%rcx
+  441627:	mov    %rcx,0x178(%rsp)
+  44162f:	mov    0x8(%rbp),%ecx
+  441632:	mov    %ecx,0x180(%rsp)
+  441639:	cmp    $0x14,%eax
+  44163c:	jne    441c61 <maelstrom::simulation::Simulation::step_inner+0x1401>
+  441642:	lea    (%r15,%r13,1),%rax
+  441646:	mov    0x180(%rsp),%ecx
+  44164d:	mov    %ecx,0x8(%rax)
+  441650:	mov    0x178(%rsp),%rcx
+  441658:	mov    %rcx,(%rax)
+  44165b:	add    $0xc,%r13
+  44165f:	cmp    %r13,%r12
+  441662:	jne    4415e6 <maelstrom::simulation::Simulation::step_inner+0xd86>
+  441664:	mov    0x30(%rsp),%rax
+  441669:	mov    %rax,0x60(%rsp)
+  44166e:	movups 0x20(%rsp),%xmm0
+  441673:	movaps %xmm0,0x50(%rsp)
+  441678:	mov    0xb0(%rsp),%rax
+  441680:	test   %rax,%rax
+  441683:	je     4416a0 <maelstrom::simulation::Simulation::step_inner+0xe40>
+  441685:	mov    0xb8(%rsp),%rdi
+  44168d:	shl    $0x2,%rax
+  441691:	lea    (%rax,%rax,2),%rsi
+  441695:	mov    $0x4,%edx
+  44169a:	call   *0x958b60(%rip)        # d9a200 <_DYNAMIC+0x288>
+  4416a0:	mov    0x60(%rsp),%rax
+  4416a5:	mov    %rax,0xc0(%rsp)
+  4416ad:	movaps 0x50(%rsp),%xmm0
+  4416b2:	movaps %xmm0,0xb0(%rsp)
+  4416ba:	mov    0x10(%rsp),%rax
+  4416bf:	mov    (%rax),%rax
+  4416c2:	mov    (%rax),%rax
+  4416c5:	mov    (%rax),%rax
+  4416c8:	movzbl 0x10(%rax),%eax
+  4416cc:	test   %al,%al
+  4416ce:	jne    441e60 <maelstrom::simulation::Simulation::step_inner+0x1600>
+  4416d4:	mov    0x110(%rsp),%rsi
+  4416dc:	test   %rsi,%rsi
+  4416df:	je     4416f8 <maelstrom::simulation::Simulation::step_inner+0xe98>
+  4416e1:	shl    $0x2,%rsi
+  4416e5:	mov    $0x4,%edx
+  4416ea:	mov    0x128(%rsp),%rdi
+  4416f2:	call   *0x958b08(%rip)        # d9a200 <_DYNAMIC+0x288>
+  4416f8:	mov    0xd8(%rsp),%rsi
+  441700:	test   %rsi,%rsi
+  441703:	je     44171c <maelstrom::simulation::Simulation::step_inner+0xebc>
+  441705:	shl    $0x2,%rsi
+  441709:	mov    $0x4,%edx
+  44170e:	mov    0x148(%rsp),%rdi
+  441716:	call   *0x958ae4(%rip)        # d9a200 <_DYNAMIC+0x288>
+  44171c:	mov    0x194(%rsp),%ebp
+  441723:	mov    0x1c0(%rsp),%r15
+  44172b:	cmp    %ebp,%r15d
+  44172e:	movabs $0x8000000000000000,%r12
+  441738:	lea    0x2c0(%r14),%r10
+  44173f:	lea    0x2b8(%r14),%r9
+  441746:	lea    0x50(%rsp),%rdi
+  44174b:	lea    0x130(%rsp),%rcx
+  441753:	lea    0x20(%rsp),%r8
+  441758:	mov    0x959609(%rip),%r11        # d9ad68 <_DYNAMIC+0xdf0>
+  44175f:	jne    4412a2 <maelstrom::simulation::Simulation::step_inner+0xa42>
+  441765:	mov    0xc0(%rsp),%rsi
+  44176d:	lea    0x50(%rsp),%rdi
+  441772:	call   4192f0 <maelstrom::storage::vector>
+  441777:	mov    0x50(%rsp),%rax
+  44177c:	cmp    %r12,%rax
+  44177f:	jne    441874 <maelstrom::simulation::Simulation::step_inner+0x1014>
+  441785:	movb   $0x9,(%rbx)
+  441788:	movl   $0x0,0x8(%rbx)
+  44178f:	jmp    441852 <maelstrom::simulation::Simulation::step_inner+0xff2>
+  441794:	lea    -0x3baddb(%rip),%rax        # 869c0 <anon.67bd254b24a6d92e24a86683ea3928f1.245.llvm.8054805135815067921>
+  44179b:	mov    %eax,0x50(%rsp)
+  44179f:	shr    $0x20,%rax
+  4417a3:	mov    %eax,0x54(%rsp)
+  4417a7:	mov    $0x10,%r10d
+  4417ad:	mov    $0x4,%r11d
+  4417b3:	mov    0x50(%rsp),%rax
+  4417b8:	jmp    4411c1 <maelstrom::simulation::Simulation::step_inner+0x961>
+  4417bd:	movb   $0x9,(%rbx)
+  4417c0:	movl   $0x7,0x8(%rbx)
+  4417c7:	movss  %xmm2,0xc(%rbx)
+  4417cc:	lea    -0x3b9e83(%rip),%rax        # 87950 <anon.f3f00f4d56b1b5f69e4bd0e8b9fffb9f.314.llvm.15945617350469302009+0x50>
+  4417d3:	mov    %rax,0x10(%rbx)
+  4417d7:	movq   $0x10,0x18(%rbx)
+  4417df:	test   %rsi,%rsi
+  4417e2:	je     4417ff <maelstrom::simulation::Simulation::step_inner+0xf9f>
+  4417e4:	shl    $0x2,%rsi
+  4417e8:	mov    $0x4,%edx
+  4417ed:	mov    %r9,%rbx
+  4417f0:	mov    %r10,%r14
+  4417f3:	call   *0x958a07(%rip)        # d9a200 <_DYNAMIC+0x288>
+  4417f9:	mov    %r14,%r10
+  4417fc:	mov    %rbx,%r9
+  4417ff:	xor    %ebp,%ebp
+  441801:	mov    0xd8(%rsp),%rbx
+  441809:	mov    0x18(%rsp),%r14
+  44180e:	test   %r9,%r9
+  441811:	je     441828 <maelstrom::simulation::Simulation::step_inner+0xfc8>
+  441813:	shl    $0x2,%r9
+  441817:	mov    $0x4,%edx
+  44181c:	mov    %r10,%rdi
+  44181f:	mov    %r9,%rsi
+  441822:	call   *0x9589d8(%rip)        # d9a200 <_DYNAMIC+0x288>
+  441828:	test   %rbx,%rbx
+  44182b:	je     441847 <maelstrom::simulation::Simulation::step_inner+0xfe7>
+  44182d:	shl    $0x2,%rbx
+  441831:	mov    $0x4,%edx
+  441836:	mov    0x148(%rsp),%rdi
+  44183e:	mov    %rbx,%rsi
+  441841:	call   *0x9589b9(%rip)        # d9a200 <_DYNAMIC+0x288>
+  441847:	test   %r14,%r14
+  44184a:	sete   %al
+  44184d:	or     %al,%bpl
+  441850:	je     441857 <maelstrom::simulation::Simulation::step_inner+0xff7>
+  441852:	jmp    442090 <maelstrom::simulation::Simulation::step_inner+0x1830>
+  441857:	shl    $0x2,%r14
+  44185b:	lea    (%r14,%r14,2),%rsi
+  44185f:	mov    $0x4,%edx
+  441864:	mov    %r13,%rdi
+  441867:	jmp    44208a <maelstrom::simulation::Simulation::step_inner+0x182a>
+  44186c:	movb   $0xd,(%rbx)
+  44186f:	jmp    440caa <maelstrom::simulation::Simulation::step_inner+0x44a>
+  441874:	mov    0x60(%rsp),%rbp
+  441879:	movups 0x58(%rsp),%xmm0
+  44187e:	mov    %rax,0x20(%rsp)
+  441883:	movups %xmm0,0x28(%rsp)
+  441888:	mov    0x1e8(%r14),%rcx
+  44188f:	mov    0xc0(%rsp),%rax
+  441897:	cmp    %rcx,%rax
+  44189a:	cmovb  %rax,%rcx
+  44189e:	mov    %rcx,0x8(%rsp)
+  4418a3:	test   %rcx,%rcx
+  4418a6:	je     4419d2 <maelstrom::simulation::Simulation::step_inner+0x1172>
+  4418ac:	mov    0x1e0(%r14),%r12
+  4418b3:	mov    0xb8(%rsp),%r13
+  4418bb:	add    $0x8,%r12
+  4418bf:	jmp    44191c <maelstrom::simulation::Simulation::step_inner+0x10bc>
+  4418c1:	mov    0x28(%rsp),%rax
+  4418c6:	mov    %rbp,%rcx
+  4418c9:	shl    $0x5,%rcx
+  4418cd:	mov    %r15,(%rax,%rcx,1)
+  4418d1:	mov    0x1b8(%rsp),%edx
+  4418d8:	mov    %edx,0x10(%rax,%rcx,1)
+  4418dc:	mov    0x1b0(%rsp),%rdx
+  4418e4:	mov    %rdx,0x8(%rax,%rcx,1)
+  4418e9:	mov    0x188(%rsp),%rdx
+  4418f1:	mov    %rdx,0x14(%rax,%rcx,1)
+  4418f6:	mov    0x190(%rsp),%edx
+  4418fd:	mov    %edx,0x1c(%rax,%rcx,1)
+  441901:	inc    %rbp
+  441904:	mov    %rbp,0x30(%rsp)
+  441909:	add    $0xc,%r13
+  44190d:	add    $0x20,%r12
+  441911:	decq   0x8(%rsp)
+  441916:	je     4419d2 <maelstrom::simulation::Simulation::step_inner+0x1172>
+  44191c:	mov    0x8(%r13),%eax
+  441920:	mov    %eax,0x1b8(%rsp)
+  441927:	mov    0x0(%r13),%rax
+  44192b:	mov    %rax,0x1b0(%rsp)
+  441933:	mov    -0x8(%r12),%r15
+  441938:	mov    0x8(%r12),%eax
+  44193d:	mov    %eax,0x1a8(%rsp)
+  441944:	mov    (%r12),%rax
+  441948:	mov    %rax,0x1a0(%rsp)
+  441950:	movss  0x12c(%r14),%xmm0
+  441959:	mov    0x8(%r13),%eax
+  44195d:	mov    %eax,0x108(%rsp)
+  441964:	mov    0x0(%r13),%rax
+  441968:	mov    %rax,0x100(%rsp)
+  441970:	lea    0x50(%rsp),%rdi
+  441975:	lea    0x1a0(%rsp),%rsi
+  44197d:	lea    0x100(%rsp),%rdx
+  441985:	call   *0x9593ed(%rip)        # d9ad78 <_DYNAMIC+0xe00>
+  44198b:	mov    0x50(%rsp),%eax
+  44198f:	lea    0x54(%rsp),%rdx
+  441994:	mov    (%rdx),%rcx
+  441997:	mov    %rcx,0x188(%rsp)
+  44199f:	mov    0x8(%rdx),%ecx
+  4419a2:	mov    %ecx,0x190(%rsp)
+  4419a9:	cmp    $0x14,%eax
+  4419ac:	jne    441c91 <maelstrom::simulation::Simulation::step_inner+0x1431>
+  4419b2:	mov    0x30(%rsp),%rbp
+  4419b7:	cmp    0x20(%rsp),%rbp
+  4419bc:	jne    4418c1 <maelstrom::simulation::Simulation::step_inner+0x1061>
+  4419c2:	lea    0x20(%rsp),%rdi
+  4419c7:	call   *0x9593b3(%rip)        # d9ad80 <_DYNAMIC+0xe08>
+  4419cd:	jmp    4418c1 <maelstrom::simulation::Simulation::step_inner+0x1061>
+  4419d2:	cmpb   $0x1,0x163(%r14)
+  4419da:	jne    441b8c <maelstrom::simulation::Simulation::step_inner+0x132c>
+  4419e0:	movss  0x15c(%r14),%xmm0
+  4419e9:	xorps  %xmm1,%xmm1
+  4419ec:	ucomiss %xmm1,%xmm0
+  4419ef:	jne    4419f7 <maelstrom::simulation::Simulation::step_inner+0x1197>
+  4419f1:	jnp    441b8c <maelstrom::simulation::Simulation::step_inner+0x132c>
+  4419f7:	mov    0x10(%rsp),%rax
+  4419fc:	mov    (%rax),%rax
+  4419ff:	mov    (%rax),%rax
+  441a02:	mov    (%rax),%rax
+  441a05:	movzbl 0x10(%rax),%eax
+  441a09:	test   %al,%al
+  441a0b:	jne    44204f <maelstrom::simulation::Simulation::step_inner+0x17ef>
+  441a11:	mov    0x28(%rsp),%rsi
+  441a16:	shl    $0x5,%rbp
+  441a1a:	add    %rsi,%rbp
+  441a1d:	lea    0x50(%rsp),%rdi
+  441a22:	mov    %rbp,%rdx
+  441a25:	call   419be0 <maelstrom::storage::collect>
+  441a2a:	mov    0x50(%rsp),%r12
+  441a2f:	movabs $0x8000000000000000,%rax
+  441a39:	cmp    %rax,%r12
+  441a3c:	je     441bfe <maelstrom::simulation::Simulation::step_inner+0x139e>
+  441a42:	mov    0x58(%rsp),%r15
+  441a47:	mov    0x60(%rsp),%r8
+  441a4c:	mov    0xb8(%rsp),%rsi
+  441a54:	mov    0xc0(%rsp),%rdx
+  441a5c:	movss  0x12c(%r14),%xmm0
+  441a65:	movss  0x15c(%r14),%xmm1
+  441a6e:	movsd  0x184(%r14),%xmm2
+  441a77:	movsd  %xmm2,0x100(%rsp)
+  441a80:	movss  %xmm1,0x108(%rsp)
+  441a89:	movss  %xmm0,0x10c(%rsp)
+  441a92:	lea    0x2b8(%r14),%r10
+  441a99:	mov    0x10(%rsp),%rax
+  441a9e:	mov    %rax,0x1a0(%rsp)
+  441aa6:	sub    $0x8,%rsp
+  441aaa:	lea    0x1a8(%rsp),%rax
+  441ab2:	lea    0x108(%rsp),%r11
+  441aba:	lea    0x58(%rsp),%rdi
+  441abf:	lea    0x138(%rsp),%r9
+  441ac7:	mov    %r15,%rcx
+  441aca:	push   %rax
+  441acb:	push   %r10
+  441acd:	push   %r11
+  441acf:	call   419cf0 <maelstrom::velocity::vorticity::with_execution>
+  441ad4:	add    $0x20,%rsp
+  441ad8:	movzbl 0x50(%rsp),%eax
+  441add:	cmp    $0xe,%al
+  441adf:	jne    441e33 <maelstrom::simulation::Simulation::step_inner+0x15d3>
+  441ae5:	mov    0x58(%rsp),%rax
+  441aea:	mov    0x60(%rsp),%rdi
+  441aef:	mov    0x68(%rsp),%rsi
+  441af4:	mov    0x10(%rsp),%rcx
+  441af9:	mov    (%rcx),%rcx
+  441afc:	mov    (%rcx),%rcx
+  441aff:	mov    (%rcx),%rcx
+  441b02:	movzbl 0x10(%rcx),%ecx
+  441b06:	test   %cl,%cl
+  441b08:	jne    441e16 <maelstrom::simulation::Simulation::step_inner+0x15b6>
+  441b0e:	mov    0x30(%rsp),%rcx
+  441b13:	test   %rcx,%rcx
+  441b16:	je     441b59 <maelstrom::simulation::Simulation::step_inner+0x12f9>
+  441b18:	mov    0x28(%rsp),%rdx
+  441b1d:	shl    $0x5,%rcx
+  441b21:	shl    $0x2,%rsi
+  441b25:	lea    (%rsi,%rsi,2),%rsi
+  441b29:	add    $0x14,%rdx
+  441b2d:	xor    %r8d,%r8d
+  441b30:	xor    %r9d,%r9d
+  441b33:	cmp    %r9,%rsi
+  441b36:	je     441b59 <maelstrom::simulation::Simulation::step_inner+0x12f9>
+  441b38:	lea    (%rdi,%r9,1),%r10
+  441b3c:	mov    (%r10),%r11
+  441b3f:	mov    0x8(%r10),%r10d
+  441b43:	mov    %r10d,0x8(%rdx,%r8,1)
+  441b48:	mov    %r11,(%rdx,%r8,1)
+  441b4c:	add    $0xc,%r9
+  441b50:	add    $0x20,%r8
+  441b54:	cmp    %r8,%rcx
+  441b57:	jne    441b33 <maelstrom::simulation::Simulation::step_inner+0x12d3>
+  441b59:	test   %rax,%rax
+  441b5c:	je     441b71 <maelstrom::simulation::Simulation::step_inner+0x1311>
+  441b5e:	shl    $0x2,%rax
+  441b62:	lea    (%rax,%rax,2),%rsi
+  441b66:	mov    $0x4,%edx
+  441b6b:	call   *0x95868f(%rip)        # d9a200 <_DYNAMIC+0x288>
+  441b71:	test   %r12,%r12
+  441b74:	je     441b8c <maelstrom::simulation::Simulation::step_inner+0x132c>
+  441b76:	shl    $0x2,%r12
+  441b7a:	lea    (%r12,%r12,2),%rsi
+  441b7e:	mov    $0x4,%edx
+  441b83:	mov    %r15,%rdi
+  441b86:	call   *0x958674(%rip)        # d9a200 <_DYNAMIC+0x288>
+  441b8c:	cmpb   $0x1,0x162(%r14)
+  441b94:	jne    441f29 <maelstrom::simulation::Simulation::step_inner+0x16c9>
+  441b9a:	movss  0x158(%r14),%xmm0
+  441ba3:	xorps  %xmm1,%xmm1
+  441ba6:	ucomiss %xmm1,%xmm0
+  441ba9:	jne    441bb1 <maelstrom::simulation::Simulation::step_inner+0x1351>
+  441bab:	jnp    441f29 <maelstrom::simulation::Simulation::step_inner+0x16c9>
+  441bb1:	mov    0x10(%rsp),%rax
+  441bb6:	mov    (%rax),%rax
+  441bb9:	mov    (%rax),%rax
+  441bbc:	mov    (%rax),%rax
+  441bbf:	movzbl 0x10(%rax),%eax
+  441bc3:	test   %al,%al
+  441bc5:	jne    44204f <maelstrom::simulation::Simulation::step_inner+0x17ef>
+  441bcb:	mov    0x28(%rsp),%rsi
+  441bd0:	mov    0x30(%rsp),%rdx
+  441bd5:	shl    $0x5,%rdx
+  441bd9:	add    %rsi,%rdx
+  441bdc:	lea    0x50(%rsp),%rdi
+  441be1:	call   419be0 <maelstrom::storage::collect>
+  441be6:	mov    0x50(%rsp),%r12
+  441beb:	movabs $0x8000000000000000,%rax
+  441bf5:	cmp    %rax,%r12
+  441bf8:	jne    441d89 <maelstrom::simulation::Simulation::step_inner+0x1529>
+  441bfe:	movb   $0x9,(%rbx)
+  441c01:	movl   $0x0,0x8(%rbx)
+  441c08:	jmp    44206e <maelstrom::simulation::Simulation::step_inner+0x180e>
+  441c0d:	movb   $0x9,(%rbx)
+  441c10:	movl   $0x7,0x8(%rbx)
+  441c17:	movss  %xmm0,0xc(%rbx)
+  441c1c:	lea    -0x3346dc(%rip),%rax        # 10d547 <anon.b2a64e65f4536bae8ac634dbdc8c099f.49.llvm.12195452162622281488+0x53>
+  441c23:	mov    %rax,0x10(%rbx)
+  441c27:	movq   $0x12,0x18(%rbx)
+  441c2f:	cmpq   $0x0,0x18(%rsp)
+  441c35:	je     441cc4 <maelstrom::simulation::Simulation::step_inner+0x1464>
+  441c3b:	mov    0x18(%rsp),%rax
+  441c40:	lea    0x0(,%rax,4),%rax
+  441c48:	lea    (%rax,%rax,2),%rsi
+  441c4c:	mov    $0x4,%edx
+  441c51:	mov    0xe0(%rsp),%rdi
+  441c59:	call   *0x9585a1(%rip)        # d9a200 <_DYNAMIC+0x288>
+  441c5f:	jmp    441ccd <maelstrom::simulation::Simulation::step_inner+0x146d>
+  441c61:	mov    0x70(%rsp),%rcx
+  441c66:	mov    %rcx,0x28(%rbx)
+  441c6a:	movups 0x60(%rsp),%xmm0
+  441c6f:	movups %xmm0,0x18(%rbx)
+  441c73:	mov    0x180(%rsp),%ecx
+  441c7a:	mov    %ecx,0x14(%rbx)
+  441c7d:	mov    0x178(%rsp),%rcx
+  441c85:	mov    %rcx,0xc(%rbx)
+  441c89:	movb   $0x9,(%rbx)
+  441c8c:	mov    %eax,0x8(%rbx)
+  441c8f:	jmp    441ccd <maelstrom::simulation::Simulation::step_inner+0x146d>
+  441c91:	mov    0x70(%rsp),%rcx
+  441c96:	mov    %rcx,0x28(%rbx)
+  441c9a:	movups 0x60(%rsp),%xmm0
+  441c9f:	movups %xmm0,0x18(%rbx)
+  441ca3:	mov    0x190(%rsp),%ecx
+  441caa:	mov    %ecx,0x14(%rbx)
+  441cad:	mov    0x188(%rsp),%rcx
+  441cb5:	mov    %rcx,0xc(%rbx)
+  441cb9:	movb   $0x9,(%rbx)
+  441cbc:	mov    %eax,0x8(%rbx)
+  441cbf:	jmp    44206e <maelstrom::simulation::Simulation::step_inner+0x180e>
+  441cc4:	movq   $0x0,0x18(%rsp)
+  441ccd:	mov    0x20(%rsp),%rax
+  441cd2:	test   %rax,%rax
+  441cd5:	je     441cef <maelstrom::simulation::Simulation::step_inner+0x148f>
+  441cd7:	mov    0x28(%rsp),%rdi
+  441cdc:	shl    $0x2,%rax
+  441ce0:	lea    (%rax,%rax,2),%rsi
+  441ce4:	mov    $0x4,%edx
+  441ce9:	call   *0x958511(%rip)        # d9a200 <_DYNAMIC+0x288>
+  441cef:	mov    0xe0(%rsp),%r13
+  441cf7:	mov    0xd8(%rsp),%rbx
+  441cff:	mov    0x18(%rsp),%r14
+  441d04:	mov    0x110(%rsp),%r9
+  441d0c:	mov    0x128(%rsp),%r10
+  441d14:	mov    0x198(%rsp),%ebp
+  441d1b:	test   %r9,%r9
+  441d1e:	jne    441813 <maelstrom::simulation::Simulation::step_inner+0xfb3>
+  441d24:	jmp    441828 <maelstrom::simulation::Simulation::step_inner+0xfc8>
+  441d29:	mov    0x78(%rsp),%rcx
+  441d2e:	movb   $0x9,(%rbx)
+  441d31:	mov    %rdi,0x8(%rbx)
+  441d35:	mov    %rax,0x10(%rbx)
+  441d39:	mov    %r9,0x18(%rbx)
+  441d3d:	mov    %r10,0x20(%rbx)
+  441d41:	mov    %rcx,0x28(%rbx)
+  441d45:	jmp    442090 <maelstrom::simulation::Simulation::step_inner+0x1830>
+  441d4a:	movb   $0xc,(%rbx)
+  441d4d:	xor    %ebp,%ebp
+  441d4f:	mov    0xd8(%rsp),%rbx
+  441d57:	mov    0x18(%rsp),%r14
+  441d5c:	mov    0x110(%rsp),%r9
+  441d64:	mov    0x128(%rsp),%r10
+  441d6c:	test   %r9,%r9
+  441d6f:	jne    441813 <maelstrom::simulation::Simulation::step_inner+0xfb3>
+  441d75:	jmp    441828 <maelstrom::simulation::Simulation::step_inner+0xfc8>
+  441d7a:	movb   $0x9,(%rbx)
+  441d7d:	movl   $0x0,0x8(%rbx)
+  441d84:	jmp    441cef <maelstrom::simulation::Simulation::step_inner+0x148f>
+  441d89:	mov    0x58(%rsp),%r15
+  441d8e:	mov    0x60(%rsp),%r8
+  441d93:	mov    0xb8(%rsp),%rsi
+  441d9b:	mov    0xc0(%rsp),%rdx
+  441da3:	movss  0x158(%r14),%xmm2
+  441dac:	movss  0x184(%r14),%xmm0
+  441db5:	movss  0x188(%r14),%xmm1
+  441dbe:	lea    0x2b8(%r14),%rax
+  441dc5:	sub    $0x8,%rsp
+  441dc9:	lea    0x58(%rsp),%rdi
+  441dce:	lea    0x138(%rsp),%r9
+  441dd6:	mov    %r15,%rcx
+  441dd9:	push   %rax
+  441dda:	call   *0x958fa8(%rip)        # d9ad88 <_DYNAMIC+0xe10>
+  441de0:	add    $0x10,%rsp
+  441de4:	mov    0x50(%rsp),%eax
+  441de8:	cmp    $0x14,%eax
+  441deb:	jne    441e68 <maelstrom::simulation::Simulation::step_inner+0x1608>
+  441ded:	mov    0x58(%rsp),%rax
+  441df2:	mov    0x60(%rsp),%rdi
+  441df7:	mov    0x68(%rsp),%rsi
+  441dfc:	mov    0x10(%rsp),%rcx
+  441e01:	mov    (%rcx),%rcx
+  441e04:	mov    (%rcx),%rcx
+  441e07:	mov    (%rcx),%rcx
+  441e0a:	movzbl 0x10(%rcx),%ecx
+  441e0e:	test   %cl,%cl
+  441e10:	je     441eab <maelstrom::simulation::Simulation::step_inner+0x164b>
+  441e16:	movb   $0xc,(%rbx)
+  441e19:	test   %rax,%rax
+  441e1c:	je     441e87 <maelstrom::simulation::Simulation::step_inner+0x1627>
+  441e1e:	shl    $0x2,%rax
+  441e22:	lea    (%rax,%rax,2),%rsi
+  441e26:	mov    $0x4,%edx
+  441e2b:	call   *0x9583cf(%rip)        # d9a200 <_DYNAMIC+0x288>
+  441e31:	jmp    441e87 <maelstrom::simulation::Simulation::step_inner+0x1627>
+  441e33:	mov    0x51(%rsp),%ecx
+  441e37:	mov    0x54(%rsp),%edx
+  441e3b:	mov    %edx,0x4(%rbx)
+  441e3e:	mov    %ecx,0x1(%rbx)
+  441e41:	movups 0x58(%rsp),%xmm0
+  441e46:	mov    0x68(%rsp),%rcx
+  441e4b:	movups 0x70(%rsp),%xmm1
+  441e50:	movups %xmm1,0x20(%rbx)
+  441e54:	movups %xmm0,0x8(%rbx)
+  441e58:	mov    %rcx,0x18(%rbx)
+  441e5c:	mov    %al,(%rbx)
+  441e5e:	jmp    441e87 <maelstrom::simulation::Simulation::step_inner+0x1627>
+  441e60:	movb   $0xc,(%rbx)
+  441e63:	jmp    441cef <maelstrom::simulation::Simulation::step_inner+0x148f>
+  441e68:	mov    0x54(%rsp),%ecx
+  441e6c:	movups 0x58(%rsp),%xmm0
+  441e71:	movups 0x68(%rsp),%xmm1
+  441e76:	mov    %ecx,0xc(%rbx)
+  441e79:	movups %xmm0,0x10(%rbx)
+  441e7d:	movb   $0x9,(%rbx)
+  441e80:	mov    %eax,0x8(%rbx)
+  441e83:	movups %xmm1,0x20(%rbx)
+  441e87:	test   %r12,%r12
+  441e8a:	je     44206e <maelstrom::simulation::Simulation::step_inner+0x180e>
+  441e90:	shl    $0x2,%r12
+  441e94:	lea    (%r12,%r12,2),%rsi
+  441e98:	mov    $0x4,%edx
+  441e9d:	mov    %r15,%rdi
+  441ea0:	call   *0x95835a(%rip)        # d9a200 <_DYNAMIC+0x288>
+  441ea6:	jmp    44206e <maelstrom::simulation::Simulation::step_inner+0x180e>
+  441eab:	mov    0x30(%rsp),%rcx
+  441eb0:	test   %rcx,%rcx
+  441eb3:	je     441ef6 <maelstrom::simulation::Simulation::step_inner+0x1696>
+  441eb5:	mov    0x28(%rsp),%rdx
+  441eba:	shl    $0x5,%rcx
+  441ebe:	shl    $0x2,%rsi
+  441ec2:	lea    (%rsi,%rsi,2),%rsi
+  441ec6:	add    $0x14,%rdx
+  441eca:	xor    %r8d,%r8d
+  441ecd:	xor    %r9d,%r9d
+  441ed0:	cmp    %r9,%rsi
+  441ed3:	je     441ef6 <maelstrom::simulation::Simulation::step_inner+0x1696>
+  441ed5:	lea    (%rdi,%r9,1),%r10
+  441ed9:	mov    (%r10),%r11
+  441edc:	mov    0x8(%r10),%r10d
+  441ee0:	mov    %r10d,0x8(%rdx,%r8,1)
+  441ee5:	mov    %r11,(%rdx,%r8,1)
+  441ee9:	add    $0xc,%r9
+  441eed:	add    $0x20,%r8
+  441ef1:	cmp    %r8,%rcx
+  441ef4:	jne    441ed0 <maelstrom::simulation::Simulation::step_inner+0x1670>
+  441ef6:	test   %rax,%rax
+  441ef9:	je     441f0e <maelstrom::simulation::Simulation::step_inner+0x16ae>
+  441efb:	shl    $0x2,%rax
+  441eff:	lea    (%rax,%rax,2),%rsi
+  441f03:	mov    $0x4,%edx
+  441f08:	call   *0x9582f2(%rip)        # d9a200 <_DYNAMIC+0x288>
+  441f0e:	test   %r12,%r12
+  441f11:	je     441f29 <maelstrom::simulation::Simulation::step_inner+0x16c9>
+  441f13:	shl    $0x2,%r12
+  441f17:	lea    (%r12,%r12,2),%rsi
+  441f1b:	mov    $0x4,%edx
+  441f20:	mov    %r15,%rdi
+  441f23:	call   *0x9582d7(%rip)        # d9a200 <_DYNAMIC+0x288>
+  441f29:	mov    0x28(%rsp),%rsi
+  441f2e:	mov    0x30(%rsp),%rdx
+  441f33:	lea    0x50(%rsp),%rdi
+  441f38:	call   *0x958df2(%rip)        # d9ad30 <_DYNAMIC+0xdb8>
+  441f3e:	cmpb   $0xe,0x50(%rsp)
+  441f43:	jne    442054 <maelstrom::simulation::Simulation::step_inner+0x17f4>
+  441f49:	mov    0x30(%rsp),%rcx
+  441f4e:	test   %rcx,%rcx
+  441f51:	je     442039 <maelstrom::simulation::Simulation::step_inner+0x17d9>
+  441f57:	mov    %rcx,%rax
+  441f5a:	mov    0x1d0(%r14),%rcx
+  441f61:	mov    %rcx,0xc8(%rsp)
+  441f69:	test   %rcx,%rcx
+  441f6c:	je     442039 <maelstrom::simulation::Simulation::step_inner+0x17d9>
+  441f72:	mov    0x28(%rsp),%rcx
+  441f77:	shl    $0x5,%rax
+  441f7b:	mov    %rcx,0x8(%rsp)
+  441f80:	add    %rcx,%rax
+  441f83:	mov    %rax,0x150(%rsp)
+  441f8b:	mov    0x1c8(%r14),%rax
+  441f92:	mov    %rax,0x118(%rsp)
+  441f9a:	shlq   $0x4,0xc8(%rsp)
+  441fa3:	mov    0x8(%rsp),%rcx
+  441fa8:	lea    0x20(%rcx),%rax
+  441fac:	mov    %rax,0x8(%rsp)
+  441fb1:	mov    %rcx,0xd0(%rsp)
+  441fb9:	lea    0x8(%rcx),%r15
+  441fbd:	mov    0xc8(%rsp),%r12
+  441fc5:	xor    %ebp,%ebp
+  441fc7:	mov    0x118(%rsp),%r13
+  441fcf:	mov    0x8(%r15),%eax
+  441fd3:	mov    %eax,0x108(%rsp)
+  441fda:	mov    (%r15),%rax
+  441fdd:	mov    %rax,0x100(%rsp)
+  441fe5:	lea    0x50(%rsp),%rdi
+  441fea:	mov    %r13,%rsi
+  441fed:	lea    0x100(%rsp),%rdx
+  441ff5:	call   44fa60 <maelstrom::boundary::Plane::constraint>
+  441ffa:	mov    0x50(%rsp),%eax
+  441ffe:	cmp    $0x14,%eax
+  442001:	jne    442133 <maelstrom::simulation::Simulation::step_inner+0x18d3>
+  442007:	movss  0x54(%rsp),%xmm0
+  44200d:	xorps  %xmm1,%xmm1
+  442010:	ucomiss %xmm1,%xmm0
+  442013:	jb     442157 <maelstrom::simulation::Simulation::step_inner+0x18f7>
+  442019:	add    $0x10,%r13
+  44201d:	inc    %rbp
+  442020:	add    $0xfffffffffffffff0,%r12
+  442024:	jne    441fcf <maelstrom::simulation::Simulation::step_inner+0x176f>
+  442026:	mov    0x8(%rsp),%rax
+  44202b:	cmp    0x150(%rsp),%rax
+  442033:	jne    441fa3 <maelstrom::simulation::Simulation::step_inner+0x1743>
+  442039:	mov    0x10(%rsp),%rax
+  44203e:	mov    (%rax),%rax
+  442041:	mov    (%rax),%rax
+  442044:	mov    (%rax),%rax
+  442047:	movzbl 0x10(%rax),%eax
+  44204b:	test   %al,%al
+  44204d:	je     4420bb <maelstrom::simulation::Simulation::step_inner+0x185b>
+  44204f:	movb   $0xc,(%rbx)
+  442052:	jmp    44206e <maelstrom::simulation::Simulation::step_inner+0x180e>
+  442054:	movups 0x50(%rsp),%xmm0
+  442059:	movups 0x60(%rsp),%xmm1
+  44205e:	movups 0x70(%rsp),%xmm2
+  442063:	movups %xmm2,0x20(%rbx)
+  442067:	movups %xmm1,0x10(%rbx)
+  44206b:	movups %xmm0,(%rbx)
+  44206e:	mov    0x20(%rsp),%rsi
+  442073:	test   %rsi,%rsi
+  442076:	je     441852 <maelstrom::simulation::Simulation::step_inner+0xff2>
+  44207c:	mov    0x28(%rsp),%rdi
+  442081:	shl    $0x5,%rsi
+  442085:	mov    $0x8,%edx
+  44208a:	call   *0x958170(%rip)        # d9a200 <_DYNAMIC+0x288>
+  442090:	lea    0x130(%rsp),%rdi
+  442098:	call   43dba0 <core::ptr::drop_in_place<maelstrom::fluid::InteractionSets>>
+  44209d:	mov    0xb0(%rsp),%rax
+  4420a5:	test   %rax,%rax
+  4420a8:	je     440caa <maelstrom::simulation::Simulation::step_inner+0x44a>
+  4420ae:	mov    0xb8(%rsp),%rdi
+  4420b6:	jmp    440c65 <maelstrom::simulation::Simulation::step_inner+0x405>
+  4420bb:	mov    0x30(%rsp),%rax
+  4420c0:	mov    %rax,0x60(%rsp)
+  4420c5:	movups 0x20(%rsp),%xmm0
+  4420ca:	movaps %xmm0,0x50(%rsp)
+  4420cf:	lea    0x1d8(%r14),%rax
+  4420d6:	mov    (%rax),%rsi
+  4420d9:	test   %rsi,%rsi
+  4420dc:	je     4420f4 <maelstrom::simulation::Simulation::step_inner+0x1894>
+  4420de:	mov    0x1e0(%r14),%rdi
+  4420e5:	shl    $0x5,%rsi
+  4420e9:	mov    $0x8,%edx
+  4420ee:	call   *0x95810c(%rip)        # d9a200 <_DYNAMIC+0x288>
+  4420f4:	mov    0x60(%rsp),%rax
+  4420f9:	lea    0x1d8(%r14),%rcx
+  442100:	mov    %rax,0x10(%rcx)
+  442104:	movaps 0x50(%rsp),%xmm0
+  442109:	movups %xmm0,(%rcx)
+  44210c:	mov    0x120(%rsp),%rax
+  442114:	mov    %rax,0x1f0(%r14)
+  44211b:	movaps 0x1f0(%rsp),%xmm0
+  442123:	movups %xmm0,0x8(%rbx)
+  442127:	mov    %rax,0x18(%rbx)
+  44212b:	movb   $0xe,(%rbx)
+  44212e:	jmp    442090 <maelstrom::simulation::Simulation::step_inner+0x1830>
+  442133:	mov    0x54(%rsp),%ecx
+  442137:	movups 0x68(%rsp),%xmm0
+  44213c:	movups %xmm0,0x20(%rbx)
+  442140:	movups 0x58(%rsp),%xmm0
+  442145:	movups %xmm0,0x10(%rbx)
+  442149:	movb   $0x9,(%rbx)
+  44214c:	mov    %eax,0x8(%rbx)
+  44214f:	mov    %ecx,0xc(%rbx)
+  442152:	jmp    44206e <maelstrom::simulation::Simulation::step_inner+0x180e>
+  442157:	mov    0xd0(%rsp),%rax
+  44215f:	mov    (%rax),%rax
+  442162:	movb   $0xb,(%rbx)
+  442165:	mov    %rax,0x8(%rbx)
+  442169:	mov    %rbp,0x10(%rbx)
+  44216d:	jmp    44206e <maelstrom::simulation::Simulation::step_inner+0x180e>
+  442172:	jmp    442174 <maelstrom::simulation::Simulation::step_inner+0x1914>
+  442174:	mov    %rax,%rbx
+  442177:	test   %r12,%r12
+  44217a:	je     4422b4 <maelstrom::simulation::Simulation::step_inner+0x1a54>
+  442180:	shl    $0x2,%r12
+  442184:	lea    (%r12,%r12,2),%rsi
+  442188:	mov    $0x4,%edx
+  44218d:	mov    %r15,%rdi
+  442190:	call   *0x95806a(%rip)        # d9a200 <_DYNAMIC+0x288>
+  442196:	jmp    4422b4 <maelstrom::simulation::Simulation::step_inner+0x1a54>
+  44219b:	jmp    4422b1 <maelstrom::simulation::Simulation::step_inner+0x1a51>
+  4421a0:	mov    %rax,%rbx
+  4421a3:	xor    %ebp,%ebp
+  4421a5:	jmp    442215 <maelstrom::simulation::Simulation::step_inner+0x19b5>
+  4421a7:	jmp    4421a9 <maelstrom::simulation::Simulation::step_inner+0x1949>
+  4421a9:	mov    %rax,%rbx
+  4421ac:	jmp    4422d2 <maelstrom::simulation::Simulation::step_inner+0x1a72>
+  4421b1:	mov    %rax,%rbx
+  4421b4:	cmpq   $0x0,0x18(%rsp)
+  4421ba:	jne    4421c7 <maelstrom::simulation::Simulation::step_inner+0x1967>
+  4421bc:	movq   $0x0,0x18(%rsp)
+  4421c5:	jmp    4421f0 <maelstrom::simulation::Simulation::step_inner+0x1990>
+  4421c7:	mov    0x18(%rsp),%rax
+  4421cc:	lea    0x0(,%rax,4),%rax
+  4421d4:	lea    (%rax,%rax,2),%rsi
+  4421d8:	mov    $0x4,%edx
+  4421dd:	mov    0xe0(%rsp),%rdi
+  4421e5:	call   *0x958015(%rip)        # d9a200 <_DYNAMIC+0x288>
+  4421eb:	jmp    4421f0 <maelstrom::simulation::Simulation::step_inner+0x1990>
+  4421ed:	mov    %rax,%rbx
+  4421f0:	mov    0x20(%rsp),%rax
+  4421f5:	mov    $0x1,%bpl
+  4421f8:	test   %rax,%rax
+  4421fb:	je     442215 <maelstrom::simulation::Simulation::step_inner+0x19b5>
+  4421fd:	mov    0x28(%rsp),%rdi
+  442202:	shl    $0x2,%rax
+  442206:	lea    (%rax,%rax,2),%rsi
+  44220a:	mov    $0x4,%edx
+  44220f:	call   *0x957feb(%rip)        # d9a200 <_DYNAMIC+0x288>
+  442215:	cmpq   $0x0,0x110(%rsp)
+  44221e:	jne    44223e <maelstrom::simulation::Simulation::step_inner+0x19de>
+  442220:	cmpq   $0x0,0xd8(%rsp)
+  442229:	jne    442268 <maelstrom::simulation::Simulation::step_inner+0x1a08>
+  44222b:	cmpq   $0x0,0x18(%rsp)
+  442231:	sete   %al
+  442234:	or     %al,%bpl
+  442237:	je     442295 <maelstrom::simulation::Simulation::step_inner+0x1a35>
+  442239:	jmp    4422d2 <maelstrom::simulation::Simulation::step_inner+0x1a72>
+  44223e:	mov    0x110(%rsp),%rsi
+  442246:	shl    $0x2,%rsi
+  44224a:	mov    $0x4,%edx
+  44224f:	mov    0x128(%rsp),%rdi
+  442257:	call   *0x957fa3(%rip)        # d9a200 <_DYNAMIC+0x288>
+  44225d:	cmpq   $0x0,0xd8(%rsp)
+  442266:	je     44222b <maelstrom::simulation::Simulation::step_inner+0x19cb>
+  442268:	mov    0xd8(%rsp),%rsi
+  442270:	shl    $0x2,%rsi
+  442274:	mov    $0x4,%edx
+  442279:	mov    0x148(%rsp),%rdi
+  442281:	call   *0x957f79(%rip)        # d9a200 <_DYNAMIC+0x288>
+  442287:	cmpq   $0x0,0x18(%rsp)
+  44228d:	sete   %al
+  442290:	or     %al,%bpl
+  442293:	jne    4422d2 <maelstrom::simulation::Simulation::step_inner+0x1a72>
+  442295:	mov    0x18(%rsp),%rax
+  44229a:	shl    $0x2,%rax
+  44229e:	lea    (%rax,%rax,2),%rsi
+  4422a2:	mov    $0x4,%edx
+  4422a7:	mov    0xe0(%rsp),%rdi
+  4422af:	jmp    4422cc <maelstrom::simulation::Simulation::step_inner+0x1a6c>
+  4422b1:	mov    %rax,%rbx
+  4422b4:	mov    0x20(%rsp),%rsi
+  4422b9:	test   %rsi,%rsi
+  4422bc:	je     4422d2 <maelstrom::simulation::Simulation::step_inner+0x1a72>
+  4422be:	mov    0x28(%rsp),%rdi
+  4422c3:	shl    $0x5,%rsi
+  4422c7:	mov    $0x8,%edx
+  4422cc:	call   *0x957f2e(%rip)        # d9a200 <_DYNAMIC+0x288>
+  4422d2:	lea    0x130(%rsp),%rdi
+  4422da:	call   43dba0 <core::ptr::drop_in_place<maelstrom::fluid::InteractionSets>>
+  4422df:	jmp    442335 <maelstrom::simulation::Simulation::step_inner+0x1ad5>
+  4422e1:	mov    %rax,%rbx
+  4422e4:	jmp    442335 <maelstrom::simulation::Simulation::step_inner+0x1ad5>
+  4422e6:	jmp    44234c <maelstrom::simulation::Simulation::step_inner+0x1aec>
+  4422e8:	mov    %rax,%rbx
+  4422eb:	test   %r15,%r15
+  4422ee:	je     442377 <maelstrom::simulation::Simulation::step_inner+0x1b17>
+  4422f4:	shl    $0x5,%r15
+  4422f8:	mov    $0x8,%edx
+  4422fd:	mov    0x8(%rsp),%rdi
+  442302:	mov    %r15,%rsi
+  442305:	jmp    442371 <maelstrom::simulation::Simulation::step_inner+0x1b11>
+  442307:	mov    %rax,%rbx
+  44230a:	cmpq   $0x0,0xd0(%rsp)
+  442313:	je     442335 <maelstrom::simulation::Simulation::step_inner+0x1ad5>
+  442315:	mov    0xd0(%rsp),%rax
+  44231d:	shl    $0x2,%rax
+  442321:	lea    (%rax,%rax,2),%rsi
+  442325:	mov    $0x4,%edx
+  44232a:	mov    0x8(%rsp),%rdi
+  44232f:	call   *0x957ecb(%rip)        # d9a200 <_DYNAMIC+0x288>
+  442335:	mov    0xb0(%rsp),%rax
+  44233d:	test   %rax,%rax
+  442340:	je     442377 <maelstrom::simulation::Simulation::step_inner+0x1b17>
+  442342:	mov    0xb8(%rsp),%rdi
+  44234a:	jmp    442364 <maelstrom::simulation::Simulation::step_inner+0x1b04>
+  44234c:	mov    %rax,%rbx
+  44234f:	mov    0xe8(%rsp),%rax
+  442357:	test   %rax,%rax
+  44235a:	je     442377 <maelstrom::simulation::Simulation::step_inner+0x1b17>
+  44235c:	mov    0xf0(%rsp),%rdi
+  442364:	shl    $0x2,%rax
+  442368:	lea    (%rax,%rax,2),%rsi
+  44236c:	mov    $0x4,%edx
+  442371:	call   *0x957e89(%rip)        # d9a200 <_DYNAMIC+0x288>
+  442377:	mov    %rbx,%rdi
+  44237a:	call   d3ebf0 <_Unwind_Resume@plt>

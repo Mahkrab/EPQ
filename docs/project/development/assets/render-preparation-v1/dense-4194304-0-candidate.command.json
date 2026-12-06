@@ -1,0 +1,49 @@
+{
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "/tmp/maelstrom-render-preparation-v1/candidate-target/release/maelstrom",
+    "view",
+    "/tmp/maelstrom-render-preparation-v1/evidence/inputs/dense/dense-4194304.toml",
+    "--backend",
+    "cuda",
+    "--device",
+    "0",
+    "--block-size",
+    "128",
+    "--numerical-mode",
+    "scene",
+    "--steps",
+    "1000000",
+    "--render-config",
+    "/tmp/maelstrom-render-preparation-v1/evidence/inputs/render.toml",
+    "--width",
+    "960",
+    "--height",
+    "540",
+    "--fit-camera"
+  ],
+  "binary_sha256": "aed3f94076a7f3c15b056c59460840ff5bc4c3583f68808f807b19ba91a552b1",
+  "environment_overrides": {
+    "MAELSTROM_WINDOW_BACKEND": "x11",
+    "MAELSTROM_PARTICLE_RENDERER": "impostor",
+    "MAELSTROM_VIEW_PROFILE": "/tmp/maelstrom-render-preparation-v1/evidence/screen/dense-4194304-0-candidate.csv",
+    "MAELSTROM_ACCEPTANCE_PROFILE": "/tmp/maelstrom-render-preparation-v1/evidence/screen/dense-4194304-0-candidate-accepted.csv",
+    "MAELSTROM_PROFILE_SECONDS": "90"
+  },
+  "exit": 0,
+  "window_s": [
+    15,
+    80
+  ],
+  "mode": "screen",
+  "variant": "candidate",
+  "pair": 0,
+  "distribution": "dense",
+  "particles": 4194304,
+  "ordinary_unmodified_source": true,
+  "duration_s": 90.34124613399763,
+  "run_started_mono_s": 51172.768328102,
+  "run_ended_mono_s": 51263.109574897,
+  "run_started_epoch_ns": 1794654248342098180
+}

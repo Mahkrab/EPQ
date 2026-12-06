@@ -1,0 +1,52 @@
+{
+  "gpu_sampler_1hz": false,
+  "minimal_rendering_intervention": true,
+  "mode": "minimal-mechanism",
+  "pair": 1,
+  "condition": "T-cap-no-particles",
+  "variant": "candidate",
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/minimal-candidate-target/release/maelstrom",
+    "view",
+    "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+    "--backend",
+    "cuda",
+    "--device",
+    "0",
+    "--block-size",
+    "128",
+    "--numerical-mode",
+    "scene",
+    "--steps",
+    "1000000",
+    "--render-config",
+    "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+    "--width",
+    "960",
+    "--height",
+    "540",
+    "--fit-camera"
+  ],
+  "binary_sha256": "af20ac86b2a7f6debfa073d863830c2f1466229a096886a70414da3dd2e82d1c",
+  "environment_overrides": {
+    "MAELSTROM_WINDOW_BACKEND": "x11",
+    "MAELSTROM_PARTICLE_RENDERER": "impostor",
+    "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-mechanism/1-T-cap-no-particles-accepted.csv",
+    "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-mechanism/1-T-cap-no-particles.csv",
+    "MAELSTROM_DIAG_CAP_US": "22000",
+    "MAELSTROM_DIAG_OMIT_PARTICLES": "1"
+  },
+  "exit": 0,
+  "measurement_window_s": [
+    10,
+    40
+  ],
+  "run_started_mono_s": 2803.267039985,
+  "run_ended_mono_s": 2850.048087584,
+  "run_started_epoch_ns": 1794743758508945310,
+  "window_observed_after_s": 1.5498425040000257,
+  "window_geometry": "window 4194306 drawable 960 540\n",
+  "ordinary_unmodified_executable": false
+}

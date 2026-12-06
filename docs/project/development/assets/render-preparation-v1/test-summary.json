@@ -1,0 +1,211 @@
+{
+  "rust_executions": [
+    {
+      "log": "local-cpu-viewer-tests.log",
+      "passed": 393,
+      "failed": 0,
+      "ignored": 26,
+      "filtered": 0,
+      "suites": 41,
+      "all_ok": true
+    },
+    {
+      "log": "logs/full.log",
+      "passed": 398,
+      "failed": 0,
+      "ignored": 83,
+      "filtered": 0,
+      "suites": 41,
+      "all_ok": true
+    },
+    {
+      "log": "logs/cuda-grid.log",
+      "passed": 50,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 33,
+      "suites": 1,
+      "all_ok": true
+    },
+    {
+      "log": "logs/cuda-sort.log",
+      "passed": 50,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 33,
+      "suites": 1,
+      "all_ok": true
+    },
+    {
+      "log": "logs/public-grid.log",
+      "passed": 10,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "suites": 2,
+      "all_ok": true
+    },
+    {
+      "log": "logs/public-sort.log",
+      "passed": 10,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "suites": 2,
+      "all_ok": true
+    },
+    {
+      "log": "logs/graphics.log",
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "suites": 1,
+      "all_ok": true
+    },
+    {
+      "log": "logs/particle-analytic.log",
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 1,
+      "suites": 1,
+      "all_ok": true
+    },
+    {
+      "log": "logs/export.log",
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "suites": 1,
+      "all_ok": true
+    },
+    {
+      "log": "logs/cache-consumers.log",
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "suites": 1,
+      "all_ok": true
+    },
+    {
+      "log": "logs/control-exact-graphics.log",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "suites": 1,
+      "all_ok": true
+    },
+    {
+      "log": "logs/candidate-exact-graphics.log",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "suites": 1,
+      "all_ok": true
+    },
+    {
+      "log": "logs/fine-attribution.log",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 139,
+      "suites": 1,
+      "all_ok": true
+    },
+    {
+      "log": "recovery/logs/control-exact-graphics.log",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "suites": 1,
+      "all_ok": true
+    },
+    {
+      "log": "recovery/logs/candidate-exact-graphics.log",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "suites": 1,
+      "all_ok": true
+    },
+    {
+      "log": "recovery/logs/vertex-byte-test.log",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 139,
+      "suites": 1,
+      "all_ok": true
+    },
+    {
+      "log": "recovery/legacy-pixels/viewer_pixels-control.log",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "suites": 1,
+      "all_ok": true
+    },
+    {
+      "log": "recovery/legacy-pixels/viewer_pixels-candidate.log",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "suites": 1,
+      "all_ok": true
+    },
+    {
+      "log": "recovery/legacy-pixels/particle_rendering-control.log",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 2,
+      "suites": 1,
+      "all_ok": true
+    },
+    {
+      "log": "recovery/legacy-pixels/particle_rendering-candidate.log",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 2,
+      "suites": 1,
+      "all_ok": true
+    }
+  ],
+  "other_checks": [
+    {
+      "check": "format",
+      "exit": 0
+    },
+    {
+      "check": "clippy",
+      "exit": 0
+    },
+    {
+      "check": "native",
+      "exit": 0
+    },
+    {
+      "check": "native-run",
+      "exit": 0
+    },
+    {
+      "check": "native-sanitizer-build",
+      "exit": 0
+    },
+    {
+      "check": "native-sanitizer-run",
+      "exit": 0
+    }
+  ],
+  "scope_note": "Counts are executed test instances, including repeated policies and repeated exactness checks, not unique tests. Filtered tests are not executed. Ignored suite entries are not passes even if separately selected elsewhere. No Compute Sanitizer, physical device-loss or cross-GPU campaign."
+}

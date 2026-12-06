@@ -1,0 +1,17 @@
+--- a/src/cli/cache.rs
++++ b/src/cli/cache.rs
+@@ -76,7 +76,13 @@
+             let opened = Cache::open_with_cancellation(cache, *allow_partial, || {
+                 cancel.load(Ordering::Relaxed)
+             })
+-            .map_err(|e| CliError::input(e.to_string()))?;
++            .map_err(|e| {
++                if cancel.load(Ordering::Relaxed) {
++                    failure(e, &cancel)
++                } else {
++                    CliError::input(e.to_string())
++                }
++            })?;
+             if let CacheCommand::Validate { full, .. } = command {
+                 if *full {
+                     opened

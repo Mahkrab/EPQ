@@ -1,0 +1,15 @@
+rate 0 order 0 [('A', 14.8271, 49.892), ('B', 15.7301, 23.719)]
+rate 1 order 1 [('A', 14.7823, 50.208), ('B', 15.7533, 23.706)]
+rate 2 order 1 [('A', 14.7712, 49.825), ('B', 15.855, 23.725)]
+rate 3 order 0 [('A', 14.6169, 49.789), ('B', 15.709, 23.738)]
+draw 0 order 0 [('A', 14.1447, 44.797), ('B', 15.2952, 44.958)]
+draw 1 order 1 [('A', 14.9147, 44.692), ('B', 15.2524, 45.057)]
+draw 2 order 1 [('A', 15.005, 44.993), ('B', 15.3154, 44.995)]
+draw 3 order 0 [('A', 14.2854, 44.977), ('B', 14.515, 44.928)]
+lifetime 0 order 0 [('A', 15.278, 23.718), ('B', 15.7119, 23.727)]
+lifetime 1 order 1 [('A', 15.1877, 23.722), ('B', 15.6569, 23.737)]
+lifetime 2 order 1 [('A', 15.3144, 23.734), ('B', 15.8124, 23.724)]
+lifetime 3 order 0 [('A', 15.2122, 23.739), ('B', 15.4814, 23.71)]
+CONTRAST {'mode': 'rate', 'processes': 4, 'paired_same_step_contrasts': [{'runs': [0, 1], 'B_minus_A_cycle_ms': -4.020720688888879, 'same_step_intervals': 270}, {'runs': [2, 3], 'B_minus_A_cycle_ms': -4.691745588888906, 'same_step_intervals': 270}], 'mean_within_process_B_minus_A_ms': -4.3562331388888875, 'per_process_B_over_A_accepted_rates': [1.0608987673244032, 1.0656907105518294, 1.073370790609943, 1.0747100975981916], 'all_state_hashes_exact': True}
+CONTRAST {'mode': 'draw', 'processes': 4, 'paired_same_step_contrasts': [{'runs': [0, 1], 'B_minus_A_cycle_ms': -3.4011564666666576, 'same_step_intervals': 270}, {'runs': [2, 3], 'B_minus_A_cycle_ms': -1.2289879037037164, 'same_step_intervals': 270}], 'mean_within_process_B_minus_A_ms': -2.315072185185187, 'per_process_B_over_A_accepted_rates': [1.0813350400241806, 1.0226439834982946, 1.0206895445201845, 1.0160692378154246], 'all_state_hashes_exact': True}
+CONTRAST {'mode': 'lifetime', 'processes': 4, 'paired_same_step_contrasts': [{'runs': [0, 1], 'B_minus_A_cycle_ms': -1.8906324962963088, 'same_step_intervals': 270}, {'runs': [2, 3], 'B_minus_A_cycle_ms': -1.5999067814814807, 'same_step_intervals': 270}], 'mean_within_process_B_minus_A_ms': -1.7452696388888942, 'per_process_B_over_A_accepted_rates': [1.0284059513680617, 1.0308965133178531, 1.0325183547938823, 1.0176999739062746], 'all_state_hashes_exact': True}

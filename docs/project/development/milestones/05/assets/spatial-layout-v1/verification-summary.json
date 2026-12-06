@@ -1,0 +1,93 @@
+{
+  "production_source_sha256": "sha256:e18cd2a8559df4fc97fa0f23503da8114edbe6922f3e2c0525e012d251163345",
+  "cuda_library_passed": 56,
+  "cuda_public_passed": 10,
+  "corrected_layout_tests_passed": 5,
+  "native_asan_ubsan_passed": true,
+  "strict_cuda_clippy_passed": true,
+  "compute_sanitizer_version": "NVIDIA (R) Compute Sanitizer\nCopyright (c) 2020-2026 NVIDIA Corporation\nVersion 2026.2.1.0 (build 38334959) (public-release)",
+  "memcheck_errors": 0,
+  "racecheck_errors": 0,
+  "racecheck_warnings": 0,
+  "synccheck_errors": 0,
+  "initcheck_oracle_errors": 0,
+  "initcheck_full_effects_steps_errors": 0,
+  "sanitizer_identity": {
+    "test_sha256": "d32b43e3866febfcc51b3e700197bb4bebe1fb0951b152ed527318c893dbaa62",
+    "commands": [
+      [
+        "/usr/local/cuda/bin/compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "$WORK/delivered-target/release/deps/maelstrom-13d7f2152309ef5d",
+        "cuda::solver::layout_tests::",
+        "--include-ignored",
+        "--test-threads=1"
+      ],
+      [
+        "/usr/local/cuda/bin/compute-sanitizer",
+        "--tool",
+        "racecheck",
+        "--error-exitcode",
+        "99",
+        "$WORK/delivered-target/release/deps/maelstrom-13d7f2152309ef5d",
+        "hardware_spatial_members_and_self_slots_match_independent_complete_rows",
+        "--include-ignored",
+        "--test-threads=1"
+      ],
+      [
+        "/usr/local/cuda/bin/compute-sanitizer",
+        "--tool",
+        "synccheck",
+        "--error-exitcode",
+        "99",
+        "$WORK/delivered-target/release/deps/maelstrom-13d7f2152309ef5d",
+        "hardware_spatial_members_and_self_slots_match_independent_complete_rows",
+        "--include-ignored",
+        "--test-threads=1"
+      ],
+      [
+        "/usr/local/cuda/bin/compute-sanitizer",
+        "--tool",
+        "initcheck",
+        "--error-exitcode",
+        "99",
+        "$WORK/delivered-target/release/deps/maelstrom-13d7f2152309ef5d",
+        "hardware_spatial_members_and_self_slots_match_independent_complete_rows",
+        "--include-ignored",
+        "--test-threads=1"
+      ],
+      [
+        "/usr/local/cuda/bin/compute-sanitizer",
+        "--tool",
+        "initcheck",
+        "--error-exitcode",
+        "99",
+        "$WORK/delivered-target/release/deps/maelstrom-13d7f2152309ef5d",
+        "hardware_spatial_layout_matches_identity_with_effects_indices_and_tail_rows",
+        "--include-ignored",
+        "--test-threads=1"
+      ]
+    ]
+  },
+  "original_log_sha256": {
+    "cuda-library-delivered.log": "c3fcbd24cacdf535b7808b5d400a6f95644e87ac4eaf139211dc0996f2eabc3f",
+    "cuda-public-delivered.log": "7fa480d455c3637c4395cd56c9afe56e1c4bb0ff082ccc66706c97d80abb3186",
+    "native-delivered.log": "4981e9847e5f4117eb4b74cdd24f6e5a26940554828567effad6ba78e53e9bd4",
+    "clippy-delivered.log": "c160978eef2388fbff33bfe08bfe5384686aae1faaadac39550c936ac34aa014",
+    "layout-tests-padding-fixed.log": "418b129c2cf06b950f28e1eb081dfd4fe53a90b589bb8dd0d1bfdc0a3908b597",
+    "memcheck-fixed.log": "d66fbc2cc1b664d37a1300a66a71409b45e89e5b86aef2838b3baebc87c3849f",
+    "racecheck-fixed.log": "db7c36b8321d5e80473ab8ee4cf8a795c189006e77ec16f80cde735cee8d5b19",
+    "synccheck-fixed.log": "c50f2d590a6a674a1d1c849a43338fd0080f6712c4d5b0d100602b154cb7a8dd",
+    "initcheck-fixed.log": "d24d257cc2f6ea65b4318f89abcb4f518be349f607b46e25973522bbb7518615",
+    "initcheck-effects-fixed.log": "67cfcbc976bed37ba5462b6154f3eed9cf377efd67adc311fd6530944848f595",
+    "clippy-fixture-fixed.log": "cda3823749a64bd6b67f06c87bfaa58b9e735ddd705a836d1bd0c56b27293cc8",
+    "local-viewer-release.log": "63b0b6495912dd3448ac7ad3ad0ace1c7b4b9350d1123ef0a3f19fab8a52b21f",
+    "parent-evidence-tests.log": "2e710650c4b6b2789e3eaabd453e5405d4c7772a6805f103b0d0848b40f8ac45"
+  },
+  "local_viewer_release_passed": 392,
+  "local_viewer_release_ignored": 25,
+  "parent_evidence_reader_tests_passed": 3
+}

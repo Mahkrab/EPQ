@@ -1,0 +1,47 @@
+{
+  "mode": "ordinary",
+  "pair": 1,
+  "condition": "C",
+  "variant": "control",
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/control-target/release/maelstrom",
+    "view",
+    "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+    "--backend",
+    "cuda",
+    "--device",
+    "0",
+    "--block-size",
+    "128",
+    "--numerical-mode",
+    "scene",
+    "--steps",
+    "1000000",
+    "--render-config",
+    "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+    "--width",
+    "960",
+    "--height",
+    "540",
+    "--fit-camera"
+  ],
+  "binary_sha256": "a9929cdb881b98c416a65f75f5c8cefdfd577c420dc7083fd64f53d521918d01",
+  "environment_overrides": {
+    "MAELSTROM_WINDOW_BACKEND": "x11",
+    "MAELSTROM_PARTICLE_RENDERER": "impostor",
+    "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/ordinary/1-C-accepted.csv"
+  },
+  "exit": 0,
+  "measurement_window_s": [
+    10,
+    40
+  ],
+  "run_started_mono_s": 415.671441069,
+  "run_ended_mono_s": 462.211772572,
+  "run_started_epoch_ns": 1794741370913346665,
+  "window_observed_after_s": 1.3108021809999855,
+  "window_geometry": "window 4194306 drawable 960 540\n",
+  "ordinary_unmodified_executable": true
+}

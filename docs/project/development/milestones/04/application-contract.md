@@ -1,5 +1,9 @@
 # Application, observation and frame contract
 
+The later [scalability revision](/docs/project/development/scalability-resource-limits.md) supersedes
+the one-million-frame application cap in this contract. Endpoint inclusion, exact accepted-step
+mapping, integrity checks and numerical behaviour remain in force.
+
 This record owns the application behaviour agreed before graphics integration. The
 [numerical contract](/docs/project/development/milestones/00/phases/phase-00-design-contract.md),
 [comparison policy](/docs/project/development/milestones/00/reference-verification.md) and

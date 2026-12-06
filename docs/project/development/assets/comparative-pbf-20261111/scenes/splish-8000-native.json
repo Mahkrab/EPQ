@@ -1,0 +1,54 @@
+{
+  "Configuration": {
+    "particleRadius": 0.02,
+    "simulationMethod": 2,
+    "gravitation": [
+      0,
+      -9.81,
+      0
+    ],
+    "stopAt": 2.0,
+    "boundaryHandlingMethod": 0,
+    "enablePartioExport": false
+  },
+  "Materials": [
+    {
+      "id": "Fluid",
+      "density0": 1000,
+      "viscosityMethod": 0
+    }
+  ],
+  "RigidBodies": [
+    {
+      "geometryFile": "/home/oliver/benchmark-results/comparative-pbf-20261111/vendor/SPlisHSPlasH/data/models/UnitBox.obj",
+      "translation": [
+        1.2,
+        0.9,
+        0.5
+      ],
+      "scale": [
+        2.4,
+        1.8,
+        1.0
+      ],
+      "isDynamic": false,
+      "isWall": true,
+      "mapInvert": true
+    }
+  ],
+  "FluidBlocks": [
+    {
+      "denseMode": 0,
+      "start": [
+        0.04,
+        0.0,
+        0.04
+      ],
+      "end": [
+        0.88,
+        0.84,
+        0.88
+      ]
+    }
+  ]
+}

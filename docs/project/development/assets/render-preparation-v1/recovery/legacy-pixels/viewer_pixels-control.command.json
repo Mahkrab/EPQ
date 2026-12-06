@@ -1,0 +1,30 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--release",
+    "--features",
+    "cuda,viewer",
+    "--test",
+    "viewer_pixels",
+    "hardware_images_and_accepted_states_for_matched_viewer_inputs",
+    "--",
+    "--exact",
+    "--ignored",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "cwd": "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/control",
+  "environment_overrides": {
+    "MAELSTROM_WINDOW_BACKEND": "x11",
+    "MAELSTROM_MIRROR_ACK": "1",
+    "CUDA_HOME": "/usr/local/cuda",
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_TARGET_DIR": "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/control-target",
+    "MAELSTROM_PIXEL_INPUTS": "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/evidence/legacy-inputs",
+    "MAELSTROM_PIXEL_OUTPUT": "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/evidence/legacy-pixels/viewer_pixels-control"
+  },
+  "exit": 0
+}

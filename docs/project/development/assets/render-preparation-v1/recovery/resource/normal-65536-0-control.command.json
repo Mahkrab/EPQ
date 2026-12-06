@@ -1,0 +1,49 @@
+{
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/control-resource-target/release/maelstrom",
+    "view",
+    "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/evidence/inputs/normal/normal-65536.toml",
+    "--backend",
+    "cuda",
+    "--device",
+    "0",
+    "--block-size",
+    "128",
+    "--numerical-mode",
+    "scene",
+    "--steps",
+    "1000000",
+    "--render-config",
+    "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/evidence/inputs/render.toml",
+    "--width",
+    "960",
+    "--height",
+    "540",
+    "--fit-camera"
+  ],
+  "binary_sha256": "dcba1c9beee0061e621efafb22359ae1df716fc3223d602e850688618ae99f29",
+  "environment_overrides": {
+    "MAELSTROM_WINDOW_BACKEND": "x11",
+    "MAELSTROM_PARTICLE_RENDERER": "impostor",
+    "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/evidence/resource/normal-65536-0-control.csv",
+    "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/evidence/resource/normal-65536-0-control-accepted.csv",
+    "MAELSTROM_PROFILE_SECONDS": "30"
+  },
+  "exit": 0,
+  "window_s": [
+    5,
+    25
+  ],
+  "mode": "resource",
+  "variant": "control",
+  "pair": 0,
+  "distribution": "normal",
+  "particles": 65536,
+  "ordinary_unmodified_source": false,
+  "duration_s": 30.267184860998896,
+  "run_started_mono_s": 12767.397315357,
+  "run_ended_mono_s": 12797.664500829,
+  "run_started_epoch_ns": 1794680274976364913
+}

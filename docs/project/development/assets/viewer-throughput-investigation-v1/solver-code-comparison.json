@@ -1,0 +1,69 @@
+{
+  "comparisons": [
+    {
+      "function": "maelstrom::simulation::Simulation::step_inner",
+      "bytes": 6943,
+      "control_address": "0x440860",
+      "candidate_address": "0x440840",
+      "decoded_relocation_normalised_instructions_equal": true,
+      "instruction_count": 1416
+    },
+    {
+      "function": "maelstrom::application::worker::ActiveRun::step",
+      "bytes": 1745,
+      "control_address": "0x5dd780",
+      "candidate_address": "0x5dd760",
+      "decoded_relocation_normalised_instructions_equal": true,
+      "instruction_count": 355
+    },
+    {
+      "function": "maelstrom::cuda::solver::CudaSolver::step",
+      "bytes": 4754,
+      "control_address": "0x3e60a0",
+      "candidate_address": "0x3e6080",
+      "decoded_relocation_normalised_instructions_equal": true,
+      "instruction_count": 1044
+    },
+    {
+      "function": "maelstrom::cuda::solver::CudaSolver::step",
+      "bytes": 4754,
+      "control_address": "0x3e7340",
+      "candidate_address": "0x3e7320",
+      "decoded_relocation_normalised_instructions_equal": true,
+      "instruction_count": 1044
+    },
+    {
+      "function": "maelstrom::cuda::solver::CudaSolver::step",
+      "bytes": 4852,
+      "control_address": "0x3e85e0",
+      "candidate_address": "0x3e85c0",
+      "decoded_relocation_normalised_instructions_equal": true,
+      "instruction_count": 1061
+    },
+    {
+      "function": "maelstrom::cuda::solver::CudaSolver::step",
+      "bytes": 4754,
+      "control_address": "0x3e98e0",
+      "candidate_address": "0x3e98c0",
+      "decoded_relocation_normalised_instructions_equal": true,
+      "instruction_count": 1044
+    },
+    {
+      "function": "maelstrom::cuda::solver::CudaSolver::step",
+      "bytes": 4754,
+      "control_address": "0x3eab80",
+      "candidate_address": "0x3eab60",
+      "decoded_relocation_normalised_instructions_equal": true,
+      "instruction_count": 1044
+    },
+    {
+      "function": "maelstrom::cuda::solver::CudaSolver::step",
+      "bytes": 4754,
+      "control_address": "0x3ebe20",
+      "candidate_address": "0x3ebe00",
+      "decoded_relocation_normalised_instructions_equal": true,
+      "instruction_count": 1044
+    }
+  ],
+  "limits": "Normalises RIP-relative addresses/GOT slots and external direct-call target addresses. This is structural disassembly evidence, not proof of identical relocations, runtime data or instruction-cache behaviour."
+}

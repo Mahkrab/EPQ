@@ -1,0 +1,40 @@
+{
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "/home/oliver/.local/share/maelstrom-experiments/simulation-presentation-v1/viewer-control-v3-target/release/maelstrom",
+    "view",
+    "/home/oliver/.local/share/maelstrom-experiments/simulation-presentation-v1/viewer-wayland/normal-4194304.toml",
+    "--backend",
+    "cuda",
+    "--device",
+    "0",
+    "--block-size",
+    "128",
+    "--numerical-mode",
+    "scene",
+    "--steps",
+    "1000000",
+    "--render-config",
+    "/home/oliver/.local/share/maelstrom-experiments/simulation-presentation-v1/viewer-render-v3.toml",
+    "--width",
+    "960",
+    "--height",
+    "540",
+    "--fit-camera"
+  ],
+  "binary_sha256": "f49fc7475b7dcc978a738ef7bddd06568bdbcadbace6986f41fe2e6c16c99fb6",
+  "environment_overrides": {
+    "MAELSTROM_WINDOW_BACKEND": "x11",
+    "MAELSTROM_PARTICLE_RENDERER": "impostor",
+    "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/simulation-presentation-v1/viewer-v3-comparison/normal-4194304-control.csv",
+    "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/simulation-presentation-v1/viewer-v3-comparison/normal-4194304-control-accepted.csv",
+    "MAELSTROM_PROFILE_SECONDS": "90"
+  },
+  "exit": 0,
+  "window_s": [
+    15,
+    80
+  ],
+  "mode": "comparison"
+}

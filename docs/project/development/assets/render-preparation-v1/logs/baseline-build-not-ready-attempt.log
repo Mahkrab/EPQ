@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/maelstrom-render-preparation-v1/evidence/collect.py", line 37, in <module>
+    meta={'command':cmd,'binary_sha256':hashlib.sha256(binary.read_bytes()).hexdigest(),'environment_overrides':{k:v for k,v in env.items() if k.startswith('MAELSTROM_')},'exit':code,'window_s':([15,80] if seconds==90 else ([10,40] if seconds==45 else [5,25])),'mode':a.mode,'variant':v,'pair':pair,'distribution':d,'particles':n,'ordinary_unmodified_source':ordinary,'duration_s':time.monotonic()-start}
+                                                       ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/maelstrom-render-preparation-v1/attribution-target/release/maelstrom'

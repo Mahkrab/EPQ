@@ -1,0 +1,154 @@
+{
+  "normal": {
+    "acceptance_s": {
+      "median_fraction": 0.17897895563731114,
+      "median_removal_speedup_ceiling": 1.2179955983244888,
+      "observations": 12
+    },
+    "jacobi_s": {
+      "median_fraction": 0.39150696393156004,
+      "median_removal_speedup_ceiling": 1.643404399754286,
+      "observations": 12
+    },
+    "neighbour_search_s": {
+      "median_fraction": 0.3599024768714475,
+      "median_removal_speedup_ceiling": 1.5622619717394435,
+      "observations": 12
+    },
+    "prediction_s": {
+      "median_fraction": 0.0025307941218596784,
+      "median_removal_speedup_ceiling": 1.0025372153003889,
+      "observations": 12
+    },
+    "projection_s": {
+      "median_fraction": 0.033028631079053364,
+      "median_removal_speedup_ceiling": 1.03415678412955,
+      "observations": 12
+    },
+    "validation_and_acceleration_s": {
+      "median_fraction": 0.03363194641030873,
+      "median_removal_speedup_ceiling": 1.034802424976665,
+      "observations": 12
+    },
+    "count": {
+      "median_fraction": 0.08157193921780341,
+      "median_removal_speedup_ceiling": 1.0888169131599394,
+      "observations": 12
+    },
+    "fill": {
+      "median_fraction": 0.19899061118161693,
+      "median_removal_speedup_ceiling": 1.24842499265938,
+      "observations": 12
+    },
+    "row_sort": {
+      "median_fraction": 0.060923831584206306,
+      "median_removal_speedup_ceiling": 1.0648765631787511,
+      "observations": 12
+    },
+    "compact_grid": {
+      "median_fraction": 0.006294834889733331,
+      "median_removal_speedup_ceiling": 1.0063347108855711,
+      "observations": 12
+    },
+    "prefix_and_tile": {
+      "median_fraction": 0.013596173829892956,
+      "median_removal_speedup_ceiling": 1.0137835781627595,
+      "observations": 12
+    }
+  },
+  "dense": {
+    "acceptance_s": {
+      "median_fraction": 0.0855126279109773,
+      "median_removal_speedup_ceiling": 1.0935093954555062,
+      "observations": 12
+    },
+    "jacobi_s": {
+      "median_fraction": 0.49502094694281257,
+      "median_removal_speedup_ceiling": 1.9802807791796833,
+      "observations": 12
+    },
+    "neighbour_search_s": {
+      "median_fraction": 0.3839433183380956,
+      "median_removal_speedup_ceiling": 1.6232361526592705,
+      "observations": 12
+    },
+    "prediction_s": {
+      "median_fraction": 0.0012776624897658953,
+      "median_removal_speedup_ceiling": 1.0012792971446935,
+      "observations": 12
+    },
+    "projection_s": {
+      "median_fraction": 0.016883305247989665,
+      "median_removal_speedup_ceiling": 1.0171732580164887,
+      "observations": 12
+    },
+    "validation_and_acceleration_s": {
+      "median_fraction": 0.017054024457167076,
+      "median_removal_speedup_ceiling": 1.0173499104261798,
+      "observations": 12
+    },
+    "count": {
+      "median_fraction": 0.08334451931921802,
+      "median_removal_speedup_ceiling": 1.0909224171880803,
+      "observations": 12
+    },
+    "fill": {
+      "median_fraction": 0.23291759480091534,
+      "median_removal_speedup_ceiling": 1.3036425827908698,
+      "observations": 12
+    },
+    "row_sort": {
+      "median_fraction": 0.05763505565528329,
+      "median_removal_speedup_ceiling": 1.061160131363351,
+      "observations": 12
+    },
+    "compact_grid": {
+      "median_fraction": 0.0031066775760918994,
+      "median_removal_speedup_ceiling": 1.003116360383849,
+      "observations": 12
+    },
+    "prefix_and_tile": {
+      "median_fraction": 0.006937088122133786,
+      "median_removal_speedup_ceiling": 1.0069855566037573,
+      "observations": 12
+    }
+  },
+  "normal-4M-viewer-host-interval-bounds": {
+    "centres_s": {
+      "median_fraction": 0.48531703762999684,
+      "median_removal_speedup_ceiling": 1.9429436629357526,
+      "observations": 422
+    },
+    "encoding_s": {
+      "median_fraction": 0.2595326776662101,
+      "median_removal_speedup_ceiling": 1.3504985355793169,
+      "observations": 422
+    },
+    "buffer_api_s": {
+      "median_fraction": 0.04371198803714269,
+      "median_removal_speedup_ceiling": 1.0457100660065537,
+      "observations": 422
+    },
+    "present_s": {
+      "median_fraction": 0.014942656021119553,
+      "median_removal_speedup_ceiling": 1.01516932619258,
+      "observations": 422
+    },
+    "acquire_s": {
+      "median_fraction": 3.0123345967170574e-05,
+      "median_removal_speedup_ceiling": 1.0000301242534104,
+      "observations": 422
+    },
+    "overlay_s": {
+      "median_fraction": 0.0034561506895693424,
+      "median_removal_speedup_ceiling": 1.0034681370958376,
+      "observations": 422
+    },
+    "worker_clone_in_step_start_to_publication": {
+      "median_fraction": 0.28207453143667477,
+      "median_removal_speedup_ceiling": 1.3929022493116834,
+      "observations": 275
+    }
+  },
+  "limitations": "Same-observation perfect removal bounds only; no dependency, overlap or workload changes assumed. Viewer thread/worker bounds do not establish a combined FPS bound; visible scanout remains unmeasured."
+}

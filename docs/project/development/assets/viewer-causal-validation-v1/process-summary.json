@@ -1,0 +1,5832 @@
+[
+  {
+    "mode": "ordinary",
+    "pair": 0,
+    "condition": "C",
+    "variant": "control",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/control-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "a9929cdb881b98c416a65f75f5c8cefdfd577c420dc7083fd64f53d521918d01",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/ordinary/0-C-accepted.csv"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 270.752669177,
+    "run_ended_mono_s": 318.967438295,
+    "run_started_epoch_ns": 1794741225994574893,
+    "window_observed_after_s": 1.6794833890000405,
+    "window_geometry": "window 6291458 drawable 960 540\n",
+    "ordinary_unmodified_executable": true,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 16.65793833360817,
+    "worker_clock_accepted_steps_per_s": 16.59430439988573,
+    "accepted_steps_per_s": 16.59430439988573,
+    "exact_steps_200_600_per_s": 16.59959123414458,
+    "window_clock": "worker acceptance trace origin",
+    "host_present_calls_per_s": null
+  },
+  {
+    "mode": "ordinary",
+    "pair": 0,
+    "condition": "T",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "4b5bcf2310d1143a68572c5132be7f5c54cb6949cfa14e94b7e2267e188b2d8c",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/ordinary/0-T-accepted.csv"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 320.124388546,
+    "run_ended_mono_s": 366.674766373,
+    "run_started_epoch_ns": 1794741275366294061,
+    "window_observed_after_s": 1.3143775290000121,
+    "window_geometry": "window 6291458 drawable 960 540\n",
+    "ordinary_unmodified_executable": true,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 15.555950576335507,
+    "worker_clock_accepted_steps_per_s": 15.526826053454432,
+    "accepted_steps_per_s": 15.526826053454432,
+    "exact_steps_200_600_per_s": 15.512747849583171,
+    "window_clock": "worker acceptance trace origin",
+    "host_present_calls_per_s": null
+  },
+  {
+    "mode": "ordinary",
+    "pair": 1,
+    "condition": "C",
+    "variant": "control",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/control-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "a9929cdb881b98c416a65f75f5c8cefdfd577c420dc7083fd64f53d521918d01",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/ordinary/1-C-accepted.csv"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 415.671441069,
+    "run_ended_mono_s": 462.211772572,
+    "run_started_epoch_ns": 1794741370913346665,
+    "window_observed_after_s": 1.3108021809999855,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": true,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 16.552223206866774,
+    "worker_clock_accepted_steps_per_s": 16.5661944779127,
+    "accepted_steps_per_s": 16.5661944779127,
+    "exact_steps_200_600_per_s": 16.55490911954243,
+    "window_clock": "worker acceptance trace origin",
+    "host_present_calls_per_s": null
+  },
+  {
+    "mode": "ordinary",
+    "pair": 1,
+    "condition": "T",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "4b5bcf2310d1143a68572c5132be7f5c54cb6949cfa14e94b7e2267e188b2d8c",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/ordinary/1-T-accepted.csv"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 368.094751629,
+    "run_ended_mono_s": 414.653957224,
+    "run_started_epoch_ns": 1794741323336656823,
+    "window_observed_after_s": 1.3284935470000505,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": true,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 15.660409823613403,
+    "worker_clock_accepted_steps_per_s": 15.678114887053352,
+    "accepted_steps_per_s": 15.678114887053352,
+    "exact_steps_200_600_per_s": 15.65154403128473,
+    "window_clock": "worker acceptance trace origin",
+    "host_present_calls_per_s": null
+  },
+  {
+    "mode": "ordinary",
+    "pair": 2,
+    "condition": "C",
+    "variant": "control",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/control-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "a9929cdb881b98c416a65f75f5c8cefdfd577c420dc7083fd64f53d521918d01",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/ordinary/2-C-accepted.csv"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 464.229600898,
+    "run_ended_mono_s": 510.779160695,
+    "run_started_epoch_ns": 1794741419471506012,
+    "window_observed_after_s": 1.3149546939999937,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": true,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 16.46467979881544,
+    "worker_clock_accepted_steps_per_s": 16.459916119263838,
+    "accepted_steps_per_s": 16.459916119263838,
+    "exact_steps_200_600_per_s": 16.4718587603386,
+    "window_clock": "worker acceptance trace origin",
+    "host_present_calls_per_s": null
+  },
+  {
+    "mode": "ordinary",
+    "pair": 2,
+    "condition": "T",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "4b5bcf2310d1143a68572c5132be7f5c54cb6949cfa14e94b7e2267e188b2d8c",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/ordinary/2-T-accepted.csv"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 512.794860126,
+    "run_ended_mono_s": 559.559329563,
+    "run_started_epoch_ns": 1794741468036765471,
+    "window_observed_after_s": 1.532219347000023,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": true,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 15.497985276895388,
+    "worker_clock_accepted_steps_per_s": 15.509228050821925,
+    "accepted_steps_per_s": 15.509228050821925,
+    "exact_steps_200_600_per_s": 15.49339373510658,
+    "window_clock": "worker acceptance trace origin",
+    "host_present_calls_per_s": null
+  },
+  {
+    "mode": "ordinary",
+    "pair": 3,
+    "condition": "C",
+    "variant": "control",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/control-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "a9929cdb881b98c416a65f75f5c8cefdfd577c420dc7083fd64f53d521918d01",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/ordinary/3-C-accepted.csv"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 1744.418379628,
+    "run_ended_mono_s": 1791.182740332,
+    "run_started_epoch_ns": 1794742699660285243,
+    "window_observed_after_s": 1.5330586520001361,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": true,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 16.435364089690527,
+    "worker_clock_accepted_steps_per_s": 16.406544106138742,
+    "accepted_steps_per_s": 16.406544106138742,
+    "exact_steps_200_600_per_s": 16.41593677560857,
+    "window_clock": "worker acceptance trace origin",
+    "host_present_calls_per_s": null
+  },
+  {
+    "mode": "ordinary",
+    "pair": 3,
+    "condition": "T",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "4b5bcf2310d1143a68572c5132be7f5c54cb6949cfa14e94b7e2267e188b2d8c",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/ordinary/3-T-accepted.csv"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 1696.226281712,
+    "run_ended_mono_s": 1742.997987752,
+    "run_started_epoch_ns": 1794742651468187237,
+    "window_observed_after_s": 1.5384365760000946,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": true,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 12.486155528157838,
+    "worker_clock_accepted_steps_per_s": 12.555044189952472,
+    "accepted_steps_per_s": 12.555044189952472,
+    "exact_steps_200_600_per_s": null,
+    "window_clock": "worker acceptance trace origin",
+    "host_present_calls_per_s": null
+  },
+  {
+    "mode": "screen",
+    "pair": 0,
+    "condition": "C-double-scene",
+    "variant": "control",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/control-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "a6efdbf8ab7134e9c230ad9b01d422308fbacd27e64d422ef82755de4396207b",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/0-C-double-scene-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/0-C-double-scene.csv",
+      "MAELSTROM_DIAG_WORKER": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/0-C-double-scene-worker.csv",
+      "MAELSTROM_PROFILE_SECONDS": "45",
+      "MAELSTROM_DIAG_SCENE_REPEATS": "2"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 1112.642147835,
+    "run_ended_mono_s": 1159.198627447,
+    "run_started_epoch_ns": 1794742067884053180,
+    "window_observed_after_s": 1.525448163999954,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 16.233751296606762,
+    "worker_clock_accepted_steps_per_s": 16.2740987551111,
+    "accepted_steps_per_s": 16.27537578842994,
+    "produced_observations_per_s": 16.27537578842994,
+    "accepted_age_ms": {
+      "mean": 82.52549645721925,
+      "p50": 81.3042995,
+      "p95": 107.70571415,
+      "p99": 114.42727421999999,
+      "worst": 121.783941,
+      "samples": 748
+    },
+    "step_start_to_present_ms": {
+      "mean": 127.36719768181818,
+      "p50": 125.202615,
+      "p95": 153.85172365,
+      "p99": 157.19652566,
+      "worst": 163.920847,
+      "samples": 748
+    },
+    "exact_steps_200_600_per_s": 16.265502509236658,
+    "indexed_fallback_frames": 0,
+    "payload_bytes_per_s": 473690223.1998999,
+    "host_present_calls_per_s": 24.913331381059763,
+    "frame_interval_ms": {
+      "mean": 40.13915227576975,
+      "p50": 40.756416000000684,
+      "p95": 42.18559200000236,
+      "p99": 44.39036213999827,
+      "worst": 52.870980999998096,
+      "samples": 747
+    },
+    "redraw_ms": {
+      "mean": 38.06973278609626,
+      "p50": 37.8669775,
+      "p95": 40.1402101,
+      "p99": 44.20694848,
+      "worst": 49.677313,
+      "samples": 748
+    },
+    "consumed_observations_per_s": 16.27537578842994,
+    "reused_frames": 259,
+    "coalesced_observations": 0,
+    "worker_equal_steps_200_500": {
+      "solver_wall": {
+        "mean": 44.84317657475083,
+        "p50": 45.446817,
+        "p95": 46.674425,
+        "p99": 47.403615,
+        "worst": 48.087697999999996,
+        "samples": 301
+      },
+      "solver_cpu": {
+        "mean": 44.841900754152825,
+        "p50": 45.445971,
+        "p95": 46.673021,
+        "p99": 47.402662,
+        "worst": 48.086776,
+        "samples": 301
+      },
+      "clone_wall": {
+        "mean": 16.610269478405314,
+        "p50": 16.419798,
+        "p95": 18.064937999999998,
+        "p99": 19.510292,
+        "worst": 20.000759,
+        "samples": 301
+      },
+      "clone_cpu": {
+        "mean": 16.39928857142857,
+        "p50": 16.327116,
+        "p95": 16.962207,
+        "p99": 18.207531,
+        "worst": 19.741563,
+        "samples": 301
+      },
+      "publication_wall": {
+        "mean": 0.1355463754152824,
+        "p50": 0.0025849999999999996,
+        "p95": 0.012704,
+        "p99": 3.083341,
+        "worst": 3.115711,
+        "samples": 301
+      },
+      "lock_wait": {
+        "mean": 0.00034099003322259134,
+        "p50": 0.000321,
+        "p95": 0.000561,
+        "p99": 0.0007120000000000001,
+        "worst": 0.002725,
+        "samples": 301
+      },
+      "publication_body": {
+        "mean": 0.13273992358803988,
+        "p50": 0.00048100000000000004,
+        "p95": 0.001312,
+        "p99": 3.068743,
+        "worst": 3.101294,
+        "samples": 301
+      },
+      "old_arc_count": {
+        "mean": 1.956810631229236,
+        "p50": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "worst": 2.0,
+        "samples": 301
+      },
+      "validation": {
+        "mean": 1.6250554551495016,
+        "p50": 1.5588030000000002,
+        "p95": 2.1295569999999997,
+        "p99": 2.605977,
+        "worst": 2.8820289999999997,
+        "samples": 301
+      },
+      "prediction": {
+        "mean": 0.14464884053156146,
+        "p50": 0.104077,
+        "p95": 0.237189,
+        "p99": 1.1681389999999998,
+        "worst": 1.1739000000000002,
+        "samples": 301
+      },
+      "neighbours": {
+        "mean": 11.697234677740864,
+        "p50": 11.005369,
+        "p95": 14.872993,
+        "p99": 15.048073,
+        "worst": 15.2264,
+        "samples": 301
+      },
+      "jacobi": {
+        "mean": 22.427106136212625,
+        "p50": 22.809891,
+        "p95": 24.603181,
+        "p99": 24.677833,
+        "worst": 24.966489000000003,
+        "samples": 301
+      },
+      "projection": {
+        "mean": 1.3592578637873753,
+        "p50": 1.18514,
+        "p95": 2.351145,
+        "p99": 2.388095,
+        "worst": 2.920461,
+        "samples": 301
+      },
+      "acceptance": {
+        "mean": 7.58569580730897,
+        "p50": 7.390766,
+        "p95": 8.319099999999999,
+        "p99": 8.594781,
+        "worst": 9.716613,
+        "samples": 301
+      },
+      "sync_wall": {
+        "mean": 35.557345863787376,
+        "p50": 36.451854,
+        "p95": 36.975708000000004,
+        "p99": 37.350702,
+        "worst": 37.474108,
+        "samples": 301
+      },
+      "download_wall": {
+        "mean": 2.8544002491694354,
+        "p50": 2.7166360000000003,
+        "p95": 3.354934,
+        "p99": 3.4396240000000002,
+        "worst": 3.5408560000000002,
+        "samples": 301
+      },
+      "launch_wall": {
+        "mean": 0.19729361129568107,
+        "p50": 0.195599,
+        "p95": 0.224006,
+        "p99": 0.23475500000000002,
+        "worst": 0.27652299999999996,
+        "samples": 301
+      },
+      "reserve_wall": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      },
+      "sync_calls": {
+        "mean": 21.0,
+        "p50": 21.0,
+        "p95": 21.0,
+        "p99": 21.0,
+        "worst": 21.0,
+        "samples": 301
+      },
+      "download_calls": {
+        "mean": 5.0,
+        "p50": 5.0,
+        "p95": 5.0,
+        "p99": 5.0,
+        "worst": 5.0,
+        "samples": 301
+      },
+      "launch_calls": {
+        "mean": 64.0,
+        "p50": 64.0,
+        "p95": 64.0,
+        "p99": 64.0,
+        "worst": 64.0,
+        "samples": 301
+      },
+      "reserve_calls": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      }
+    },
+    "worker_owner_counts": {
+      "1": 13,
+      "2": 288,
+      "3": 0,
+      "4": 0
+    }
+  },
+  {
+    "mode": "screen",
+    "pair": 0,
+    "condition": "C",
+    "variant": "control",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/control-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "a6efdbf8ab7134e9c230ad9b01d422308fbacd27e64d422ef82755de4396207b",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/0-C-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/0-C.csv",
+      "MAELSTROM_DIAG_WORKER": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/0-C-worker.csv",
+      "MAELSTROM_PROFILE_SECONDS": "45"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 921.946286269,
+    "run_ended_mono_s": 968.520821258,
+    "run_started_epoch_ns": 1794741877188191464,
+    "window_observed_after_s": 1.5434145469999976,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 16.386990045931775,
+    "worker_clock_accepted_steps_per_s": 16.40187635923573,
+    "accepted_steps_per_s": 16.41223172720926,
+    "produced_observations_per_s": 16.41223172720926,
+    "accepted_age_ms": {
+      "mean": 83.99060108333333,
+      "p50": 83.4252965,
+      "p95": 108.78110674999999,
+      "p99": 113.50661608000004,
+      "worst": 119.747503,
+      "samples": 744
+    },
+    "step_start_to_present_ms": {
+      "mean": 127.9820667701613,
+      "p50": 127.5496095,
+      "p95": 153.672716,
+      "p99": 157.46019393,
+      "worst": 164.281295,
+      "samples": 744
+    },
+    "exact_steps_200_600_per_s": 16.400807327510186,
+    "indexed_fallback_frames": 0,
+    "payload_bytes_per_s": 471250133.8495472,
+    "host_present_calls_per_s": 24.78513856365138,
+    "frame_interval_ms": {
+      "mean": 40.346758458950205,
+      "p50": 40.662612999998515,
+      "p95": 44.28522409999882,
+      "p99": 46.71437403999948,
+      "worst": 52.03369299999849,
+      "samples": 743
+    },
+    "redraw_ms": {
+      "mean": 38.22496188844086,
+      "p50": 37.8425195,
+      "p95": 41.374338,
+      "p99": 44.823698960000016,
+      "worst": 48.710239,
+      "samples": 744
+    },
+    "consumed_observations_per_s": 16.41223172720926,
+    "reused_frames": 251,
+    "coalesced_observations": 0,
+    "worker_equal_steps_200_500": {
+      "solver_wall": {
+        "mean": 44.02749502990033,
+        "p50": 44.052844,
+        "p95": 45.651926,
+        "p99": 46.433815,
+        "worst": 47.961292,
+        "samples": 301
+      },
+      "solver_cpu": {
+        "mean": 44.025423976744186,
+        "p50": 44.043229000000004,
+        "p95": 45.651258999999996,
+        "p99": 46.433108000000004,
+        "worst": 47.960406,
+        "samples": 301
+      },
+      "clone_wall": {
+        "mean": 16.906977983388703,
+        "p50": 16.636174999999998,
+        "p95": 19.137634000000002,
+        "p99": 20.366111999999998,
+        "worst": 21.381207,
+        "samples": 301
+      },
+      "clone_cpu": {
+        "mean": 16.644648325581397,
+        "p50": 16.500944999999998,
+        "p95": 17.617125,
+        "p99": 20.367776,
+        "worst": 21.383277,
+        "samples": 301
+      },
+      "publication_wall": {
+        "mean": 0.07830225581395349,
+        "p50": 0.0025849999999999996,
+        "p95": 0.003737,
+        "p99": 3.1548950000000002,
+        "worst": 6.157533,
+        "samples": 301
+      },
+      "lock_wait": {
+        "mean": 0.0003433488372093023,
+        "p50": 0.00029,
+        "p95": 0.0006309999999999999,
+        "p99": 0.000751,
+        "worst": 0.000821,
+        "samples": 301
+      },
+      "publication_body": {
+        "mean": 0.07585363455149502,
+        "p50": 0.000521,
+        "p95": 0.0008619999999999999,
+        "p99": 3.139537,
+        "worst": 6.136123,
+        "samples": 301
+      },
+      "old_arc_count": {
+        "mean": 1.9800664451827243,
+        "p50": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "worst": 2.0,
+        "samples": 301
+      },
+      "validation": {
+        "mean": 1.5897321627906977,
+        "p50": 1.543088,
+        "p95": 2.05737,
+        "p99": 2.250114,
+        "worst": 2.7706779999999998,
+        "samples": 301
+      },
+      "prediction": {
+        "mean": 0.11690250166112957,
+        "p50": 0.09647199999999999,
+        "p95": 0.126559,
+        "p99": 0.6982499999999999,
+        "worst": 1.205298,
+        "samples": 301
+      },
+      "neighbours": {
+        "mean": 11.557293049833888,
+        "p50": 11.024584,
+        "p95": 13.617557000000001,
+        "p99": 13.818908,
+        "worst": 13.950296,
+        "samples": 301
+      },
+      "jacobi": {
+        "mean": 21.72127725913621,
+        "p50": 21.775526,
+        "p95": 23.390263,
+        "p99": 23.606354,
+        "worst": 23.853981,
+        "samples": 301
+      },
+      "projection": {
+        "mean": 1.2817057475083056,
+        "p50": 1.175413,
+        "p95": 2.005321,
+        "p99": 2.3631149999999996,
+        "worst": 2.38024,
+        "samples": 301
+      },
+      "acceptance": {
+        "mean": 7.756415631229236,
+        "p50": 7.454576,
+        "p95": 8.675135000000001,
+        "p99": 9.569033,
+        "worst": 10.933221999999999,
+        "samples": 301
+      },
+      "sync_wall": {
+        "mean": 34.59253592026578,
+        "p50": 35.022856,
+        "p95": 35.703006,
+        "p99": 36.033840999999995,
+        "worst": 36.311402,
+        "samples": 301
+      },
+      "download_wall": {
+        "mean": 2.834169760797342,
+        "p50": 2.740012,
+        "p95": 3.3750009999999997,
+        "p99": 3.521958,
+        "worst": 3.791178,
+        "samples": 301
+      },
+      "launch_wall": {
+        "mean": 0.19854342857142857,
+        "p50": 0.194055,
+        "p95": 0.23213899999999998,
+        "p99": 0.27651200000000004,
+        "worst": 0.30789,
+        "samples": 301
+      },
+      "reserve_wall": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      },
+      "sync_calls": {
+        "mean": 21.0,
+        "p50": 21.0,
+        "p95": 21.0,
+        "p99": 21.0,
+        "worst": 21.0,
+        "samples": 301
+      },
+      "download_calls": {
+        "mean": 5.0,
+        "p50": 5.0,
+        "p95": 5.0,
+        "p99": 5.0,
+        "worst": 5.0,
+        "samples": 301
+      },
+      "launch_calls": {
+        "mean": 64.0,
+        "p50": 64.0,
+        "p95": 64.0,
+        "p99": 64.0,
+        "worst": 64.0,
+        "samples": 301
+      },
+      "reserve_calls": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      }
+    },
+    "worker_owner_counts": {
+      "1": 6,
+      "2": 295,
+      "3": 0,
+      "4": 0
+    }
+  },
+  {
+    "mode": "screen",
+    "pair": 0,
+    "condition": "T-cap",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "7515fd08666aaf4b9a52ea9de554f6d17003de7277a03643d6b25adf864d0db4",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/0-T-cap-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/0-T-cap.csv",
+      "MAELSTROM_DIAG_WORKER": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/0-T-cap-worker.csv",
+      "MAELSTROM_PROFILE_SECONDS": "45",
+      "MAELSTROM_DIAG_CAP_US": "42000"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 1017.335451725,
+    "run_ended_mono_s": 1063.894275449,
+    "run_started_epoch_ns": 1794741972577357551,
+    "window_observed_after_s": 1.5285962660000223,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 16.141314874463532,
+    "worker_clock_accepted_steps_per_s": 16.152025660114404,
+    "accepted_steps_per_s": 16.153134820029756,
+    "produced_observations_per_s": 16.153134820029756,
+    "accepted_age_ms": {
+      "mean": 65.36890378653295,
+      "p50": 63.604209499999996,
+      "p95": 94.7180994,
+      "p99": 96.14590163999999,
+      "worst": 103.475133,
+      "samples": 698
+    },
+    "step_start_to_present_ms": {
+      "mean": 108.88950957593123,
+      "p50": 107.4142665,
+      "p95": 139.6832941,
+      "p99": 141.57963452,
+      "worst": 148.914345,
+      "samples": 698
+    },
+    "exact_steps_200_600_per_s": 16.147532575338175,
+    "indexed_fallback_frames": 0,
+    "payload_bytes_per_s": 442315294.0924441,
+    "host_present_calls_per_s": 23.261849110662688,
+    "frame_interval_ms": {
+      "mean": 42.988844133428984,
+      "p50": 42.65357499999922,
+      "p95": 45.550492399995335,
+      "p99": 46.073052679997204,
+      "worst": 51.147575000001666,
+      "samples": 697
+    },
+    "redraw_ms": {
+      "mean": 17.430304979942694,
+      "p50": 17.261049,
+      "p95": 19.40643895,
+      "p99": 20.88242347,
+      "worst": 26.45272,
+      "samples": 698
+    },
+    "consumed_observations_per_s": 16.186509065525687,
+    "reused_frames": 212,
+    "coalesced_observations": 0,
+    "worker_equal_steps_200_500": {
+      "solver_wall": {
+        "mean": 43.687340737541525,
+        "p50": 43.832875,
+        "p95": 45.341285,
+        "p99": 45.444862,
+        "worst": 46.065216,
+        "samples": 301
+      },
+      "solver_cpu": {
+        "mean": 43.68614626910299,
+        "p50": 43.832370000000004,
+        "p95": 45.340371999999995,
+        "p99": 45.443847000000005,
+        "worst": 46.064692,
+        "samples": 301
+      },
+      "clone_wall": {
+        "mean": 16.243949006644517,
+        "p50": 16.229588,
+        "p95": 17.052566000000002,
+        "p99": 17.539915999999998,
+        "worst": 20.081793,
+        "samples": 301
+      },
+      "clone_cpu": {
+        "mean": 16.24542561461794,
+        "p50": 16.231966,
+        "p95": 17.054602,
+        "p99": 17.541853,
+        "worst": 20.08374,
+        "samples": 301
+      },
+      "publication_wall": {
+        "mean": 2.010523162790698,
+        "p50": 3.041401,
+        "p95": 3.116192,
+        "p99": 3.170726,
+        "worst": 3.9584859999999997,
+        "samples": 301
+      },
+      "lock_wait": {
+        "mean": 0.0002743255813953488,
+        "p50": 0.00025,
+        "p95": 0.00048100000000000004,
+        "p99": 0.0006010000000000001,
+        "worst": 0.000722,
+        "samples": 301
+      },
+      "publication_body": {
+        "mean": 2.0065536777408637,
+        "p50": 3.035379,
+        "p95": 3.113848,
+        "p99": 3.168351,
+        "worst": 3.9558199999999997,
+        "samples": 301
+      },
+      "old_arc_count": {
+        "mean": 1.345514950166113,
+        "p50": 1.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "worst": 2.0,
+        "samples": 301
+      },
+      "validation": {
+        "mean": 1.5652410797342193,
+        "p50": 1.496459,
+        "p95": 1.910433,
+        "p99": 2.195632,
+        "worst": 2.602811,
+        "samples": 301
+      },
+      "prediction": {
+        "mean": 0.11556519601328903,
+        "p50": 0.101352,
+        "p95": 0.12743100000000002,
+        "p99": 0.7086399999999999,
+        "worst": 0.72408,
+        "samples": 301
+      },
+      "neighbours": {
+        "mean": 11.351958707641195,
+        "p50": 10.970073000000001,
+        "p95": 13.483395,
+        "p99": 13.615656,
+        "worst": 13.625563999999999,
+        "samples": 301
+      },
+      "jacobi": {
+        "mean": 22.033069358803985,
+        "p50": 22.704234,
+        "p95": 23.355695,
+        "p99": 23.697598,
+        "worst": 24.008185,
+        "samples": 301
+      },
+      "projection": {
+        "mean": 1.2465147109634551,
+        "p50": 1.1740920000000001,
+        "p95": 1.8830609999999999,
+        "p99": 2.332681,
+        "worst": 2.365873,
+        "samples": 301
+      },
+      "acceptance": {
+        "mean": 7.370448465116279,
+        "p50": 7.190246,
+        "p95": 8.164859,
+        "p99": 8.343547999999998,
+        "worst": 8.455509,
+        "samples": 301
+      },
+      "sync_wall": {
+        "mean": 34.66584133887043,
+        "p50": 35.155986,
+        "p95": 35.599607999999996,
+        "p99": 36.185113,
+        "worst": 36.553518,
+        "samples": 301
+      },
+      "download_wall": {
+        "mean": 2.719486006644518,
+        "p50": 2.636546,
+        "p95": 3.293416,
+        "p99": 3.402553,
+        "worst": 3.574189,
+        "samples": 301
+      },
+      "launch_wall": {
+        "mean": 0.18765611627906978,
+        "p50": 0.185818,
+        "p95": 0.208404,
+        "p99": 0.231211,
+        "worst": 0.25254200000000004,
+        "samples": 301
+      },
+      "reserve_wall": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      },
+      "sync_calls": {
+        "mean": 21.0,
+        "p50": 21.0,
+        "p95": 21.0,
+        "p99": 21.0,
+        "worst": 21.0,
+        "samples": 301
+      },
+      "download_calls": {
+        "mean": 5.0,
+        "p50": 5.0,
+        "p95": 5.0,
+        "p99": 5.0,
+        "worst": 5.0,
+        "samples": 301
+      },
+      "launch_calls": {
+        "mean": 64.0,
+        "p50": 64.0,
+        "p95": 64.0,
+        "p99": 64.0,
+        "worst": 64.0,
+        "samples": 301
+      },
+      "reserve_calls": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      }
+    },
+    "worker_owner_counts": {
+      "1": 197,
+      "2": 104,
+      "3": 0,
+      "4": 0
+    }
+  },
+  {
+    "mode": "screen",
+    "pair": 0,
+    "condition": "T-no-particles",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "7515fd08666aaf4b9a52ea9de554f6d17003de7277a03643d6b25adf864d0db4",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/0-T-no-particles-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/0-T-no-particles.csv",
+      "MAELSTROM_DIAG_WORKER": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/0-T-no-particles-worker.csv",
+      "MAELSTROM_PROFILE_SECONDS": "45",
+      "MAELSTROM_DIAG_OMIT_PARTICLES": "1"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 1064.913311514,
+    "run_ended_mono_s": 1111.424346431,
+    "run_started_epoch_ns": 1794742020155216759,
+    "window_observed_after_s": 1.5269120539999221,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 15.752643965310735,
+    "worker_clock_accepted_steps_per_s": 15.82975673555413,
+    "accepted_steps_per_s": 15.840280513400012,
+    "produced_observations_per_s": 15.840280513400012,
+    "accepted_age_ms": {
+      "mean": 65.90679050176263,
+      "p50": 65.54119449999999,
+      "p95": 93.2395726,
+      "p99": 96.65097789000001,
+      "worst": 106.257356,
+      "samples": 1702
+    },
+    "step_start_to_present_ms": {
+      "mean": 111.38388732549942,
+      "p50": 111.25079550000001,
+      "p95": 138.52429399999997,
+      "p99": 142.52549153,
+      "worst": 153.699683,
+      "samples": 1702
+    },
+    "exact_steps_200_600_per_s": 15.805203874091472,
+    "indexed_fallback_frames": 0,
+    "payload_bytes_per_s": 1077694918.6914058,
+    "host_present_calls_per_s": 56.72487821745983,
+    "frame_interval_ms": {
+      "mean": 17.628949273956493,
+      "p50": 17.032496000000563,
+      "p95": 20.140182999998757,
+      "p99": 22.073417000001427,
+      "worst": 27.407654000001003,
+      "samples": 1701
+    },
+    "redraw_ms": {
+      "mean": 16.60873089189189,
+      "p50": 16.433663499999998,
+      "p95": 18.527203699999998,
+      "p99": 21.51300575,
+      "worst": 27.250708,
+      "samples": 1702
+    },
+    "consumed_observations_per_s": 15.840280513400012,
+    "reused_frames": 1226,
+    "coalesced_observations": 0,
+    "worker_equal_steps_200_500": {
+      "solver_wall": {
+        "mean": 45.698007936877076,
+        "p50": 45.600462,
+        "p95": 47.435794,
+        "p99": 48.919311,
+        "worst": 50.589006,
+        "samples": 301
+      },
+      "solver_cpu": {
+        "mean": 45.696515292358804,
+        "p50": 45.600032999999996,
+        "p95": 47.426792,
+        "p99": 48.917907,
+        "worst": 50.586852,
+        "samples": 301
+      },
+      "clone_wall": {
+        "mean": 17.461482435215945,
+        "p50": 17.342922,
+        "p95": 18.437092,
+        "p99": 20.113562,
+        "worst": 22.186702,
+        "samples": 301
+      },
+      "clone_cpu": {
+        "mean": 17.463463083056478,
+        "p50": 17.34469,
+        "p95": 18.439339999999998,
+        "p99": 20.11601,
+        "worst": 22.189983,
+        "samples": 301
+      },
+      "publication_wall": {
+        "mean": 0.3037485581395349,
+        "p50": 0.002816,
+        "p95": 3.194711,
+        "p99": 3.3072340000000002,
+        "worst": 3.840933,
+        "samples": 301
+      },
+      "lock_wait": {
+        "mean": 0.0003760564784053156,
+        "p50": 0.00033099999999999997,
+        "p95": 0.000782,
+        "p99": 0.001062,
+        "worst": 0.0012920000000000002,
+        "samples": 301
+      },
+      "publication_body": {
+        "mean": 0.29995045514950164,
+        "p50": 0.000581,
+        "p95": 3.17855,
+        "p99": 3.2923649999999998,
+        "worst": 3.820424,
+        "samples": 301
+      },
+      "old_arc_count": {
+        "mean": 1.9069767441860466,
+        "p50": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "worst": 2.0,
+        "samples": 301
+      },
+      "validation": {
+        "mean": 1.782522780730897,
+        "p50": 1.677071,
+        "p95": 2.377796,
+        "p99": 2.844207,
+        "worst": 3.021954,
+        "samples": 301
+      },
+      "prediction": {
+        "mean": 0.11953733222591362,
+        "p50": 0.101742,
+        "p95": 0.163209,
+        "p99": 0.78843,
+        "worst": 0.9891699999999999,
+        "samples": 301
+      },
+      "neighbours": {
+        "mean": 11.757161936877077,
+        "p50": 12.145175,
+        "p95": 12.461613,
+        "p99": 12.618149,
+        "worst": 12.746288999999999,
+        "samples": 301
+      },
+      "jacobi": {
+        "mean": 22.252031524916944,
+        "p50": 22.144759999999998,
+        "p95": 23.571452,
+        "p99": 23.861579000000003,
+        "worst": 24.060957000000002,
+        "samples": 301
+      },
+      "projection": {
+        "mean": 1.3403497906976745,
+        "p50": 1.217863,
+        "p95": 2.0451390000000003,
+        "p99": 2.16521,
+        "worst": 2.393606,
+        "samples": 301
+      },
+      "acceptance": {
+        "mean": 8.441435272425249,
+        "p50": 8.408850000000001,
+        "p95": 9.334850000000001,
+        "p99": 10.793149,
+        "worst": 12.541303000000001,
+        "samples": 301
+      },
+      "sync_wall": {
+        "mean": 35.39073027242525,
+        "p50": 35.533417,
+        "p95": 36.240373999999996,
+        "p99": 36.603074,
+        "worst": 36.817084,
+        "samples": 301
+      },
+      "download_wall": {
+        "mean": 3.037902023255814,
+        "p50": 2.972189,
+        "p95": 3.6080219999999996,
+        "p99": 3.906196,
+        "worst": 4.424855999999999,
+        "samples": 301
+      },
+      "launch_wall": {
+        "mean": 0.20658423588039868,
+        "p50": 0.199605,
+        "p95": 0.26149700000000003,
+        "p99": 0.325305,
+        "worst": 0.357606,
+        "samples": 301
+      },
+      "reserve_wall": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      },
+      "sync_calls": {
+        "mean": 21.0,
+        "p50": 21.0,
+        "p95": 21.0,
+        "p99": 21.0,
+        "worst": 21.0,
+        "samples": 301
+      },
+      "download_calls": {
+        "mean": 5.0,
+        "p50": 5.0,
+        "p95": 5.0,
+        "p99": 5.0,
+        "worst": 5.0,
+        "samples": 301
+      },
+      "launch_calls": {
+        "mean": 64.0,
+        "p50": 64.0,
+        "p95": 64.0,
+        "p99": 64.0,
+        "worst": 64.0,
+        "samples": 301
+      },
+      "reserve_calls": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      }
+    },
+    "worker_owner_counts": {
+      "1": 28,
+      "2": 273,
+      "3": 0,
+      "4": 0
+    }
+  },
+  {
+    "mode": "screen",
+    "pair": 0,
+    "condition": "T",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "7515fd08666aaf4b9a52ea9de554f6d17003de7277a03643d6b25adf864d0db4",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/0-T-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/0-T.csv",
+      "MAELSTROM_DIAG_WORKER": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/0-T-worker.csv",
+      "MAELSTROM_PROFILE_SECONDS": "45"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 969.541318888,
+    "run_ended_mono_s": 1016.114874811,
+    "run_started_epoch_ns": 1794741924783224202,
+    "window_observed_after_s": 1.5375574629999846,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 15.38447183013637,
+    "worker_clock_accepted_steps_per_s": 15.39480086692286,
+    "accepted_steps_per_s": 15.403741361853202,
+    "produced_observations_per_s": 15.403741361853202,
+    "accepted_age_ms": {
+      "mean": 67.97719816439206,
+      "p50": 68.0792055,
+      "p95": 96.6955871,
+      "p99": 99.76137114999999,
+      "worst": 109.389407,
+      "samples": 1612
+    },
+    "step_start_to_present_ms": {
+      "mean": 115.37419176550868,
+      "p50": 116.028375,
+      "p95": 143.77039415,
+      "p99": 147.52983246999995,
+      "worst": 159.574673,
+      "samples": 1612
+    },
+    "exact_steps_200_600_per_s": 15.364029525055999,
+    "indexed_fallback_frames": 0,
+    "payload_bytes_per_s": 1020526950.9539747,
+    "host_present_calls_per_s": 53.71304617737123,
+    "frame_interval_ms": {
+      "mean": 18.61745094599628,
+      "p50": 18.039819999998485,
+      "p95": 21.146009999998938,
+      "p99": 23.51721719999775,
+      "worst": 28.120722999997128,
+      "samples": 1611
+    },
+    "redraw_ms": {
+      "mean": 17.706925494416872,
+      "p50": 17.470575500000002,
+      "p95": 19.973888249999998,
+      "p99": 23.07634687999997,
+      "worst": 26.662546,
+      "samples": 1612
+    },
+    "consumed_observations_per_s": 15.437082793372365,
+    "reused_frames": 1148,
+    "coalesced_observations": 0,
+    "worker_equal_steps_200_500": {
+      "solver_wall": {
+        "mean": 47.56514436212625,
+        "p50": 47.513093999999995,
+        "p95": 49.065118,
+        "p99": 50.662745,
+        "worst": 54.541243,
+        "samples": 301
+      },
+      "solver_cpu": {
+        "mean": 47.56392368770764,
+        "p50": 47.512709,
+        "p95": 49.063793000000004,
+        "p99": 50.662025,
+        "worst": 54.521904000000006,
+        "samples": 301
+      },
+      "clone_wall": {
+        "mean": 17.167159933554817,
+        "p50": 16.985477,
+        "p95": 18.61936,
+        "p99": 20.481068,
+        "worst": 20.976054,
+        "samples": 301
+      },
+      "clone_cpu": {
+        "mean": 17.169003860465118,
+        "p50": 16.987304,
+        "p95": 18.621254,
+        "p99": 20.483235,
+        "worst": 20.978762000000003,
+        "samples": 301
+      },
+      "publication_wall": {
+        "mean": 0.2556320265780731,
+        "p50": 0.002735,
+        "p95": 3.155537,
+        "p99": 3.210852,
+        "worst": 3.249435,
+        "samples": 301
+      },
+      "lock_wait": {
+        "mean": 0.00020250166112956812,
+        "p50": 0.000161,
+        "p95": 0.00044,
+        "p99": 0.000581,
+        "worst": 0.000692,
+        "samples": 301
+      },
+      "publication_body": {
+        "mean": 0.2521918803986711,
+        "p50": 0.00048100000000000004,
+        "p95": 3.1394270000000004,
+        "p99": 3.196545,
+        "worst": 3.233966,
+        "samples": 301
+      },
+      "old_arc_count": {
+        "mean": 1.920265780730897,
+        "p50": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "worst": 2.0,
+        "samples": 301
+      },
+      "validation": {
+        "mean": 1.7827148770764119,
+        "p50": 1.653517,
+        "p95": 2.366925,
+        "p99": 2.732717,
+        "worst": 2.966599,
+        "samples": 301
+      },
+      "prediction": {
+        "mean": 0.178766,
+        "p50": 0.100961,
+        "p95": 0.70358,
+        "p99": 1.201332,
+        "worst": 1.264591,
+        "samples": 301
+      },
+      "neighbours": {
+        "mean": 12.450116760797343,
+        "p50": 13.198758,
+        "p95": 13.518813,
+        "p99": 13.641084,
+        "worst": 13.693573,
+        "samples": 301
+      },
+      "jacobi": {
+        "mean": 23.475255126245848,
+        "p50": 23.153199,
+        "p95": 25.613482,
+        "p99": 25.749823000000003,
+        "worst": 25.912569,
+        "samples": 301
+      },
+      "projection": {
+        "mean": 1.4182615946843853,
+        "p50": 1.220706,
+        "p95": 2.338714,
+        "p99": 2.385262,
+        "worst": 2.441957,
+        "samples": 301
+      },
+      "acceptance": {
+        "mean": 8.255410521594685,
+        "p50": 8.231967,
+        "p95": 9.125517,
+        "p99": 11.583344,
+        "worst": 14.259592999999999,
+        "samples": 301
+      },
+      "sync_wall": {
+        "mean": 37.51959717940199,
+        "p50": 37.65978,
+        "p95": 38.543361999999995,
+        "p99": 39.336822,
+        "worst": 40.159797999999995,
+        "samples": 301
+      },
+      "download_wall": {
+        "mean": 2.9515951129568108,
+        "p50": 2.897681,
+        "p95": 3.4156590000000002,
+        "p99": 3.823611,
+        "worst": 4.366007,
+        "samples": 301
+      },
+      "launch_wall": {
+        "mean": 0.20451614950166114,
+        "p50": 0.19917900000000002,
+        "p95": 0.24430200000000002,
+        "p99": 0.285361,
+        "worst": 0.318782,
+        "samples": 301
+      },
+      "reserve_wall": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      },
+      "sync_calls": {
+        "mean": 21.0,
+        "p50": 21.0,
+        "p95": 21.0,
+        "p99": 21.0,
+        "worst": 21.0,
+        "samples": 301
+      },
+      "download_calls": {
+        "mean": 5.0,
+        "p50": 5.0,
+        "p95": 5.0,
+        "p99": 5.0,
+        "worst": 5.0,
+        "samples": 301
+      },
+      "launch_calls": {
+        "mean": 64.0,
+        "p50": 64.0,
+        "p95": 64.0,
+        "p99": 64.0,
+        "worst": 64.0,
+        "samples": 301
+      },
+      "reserve_calls": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      }
+    },
+    "worker_owner_counts": {
+      "1": 24,
+      "2": 277,
+      "3": 0,
+      "4": 0
+    }
+  },
+  {
+    "mode": "screen",
+    "pair": 1,
+    "condition": "C-double-scene",
+    "variant": "control",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/control-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "a6efdbf8ab7134e9c230ad9b01d422308fbacd27e64d422ef82755de4396207b",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/1-C-double-scene-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/1-C-double-scene.csv",
+      "MAELSTROM_DIAG_WORKER": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/1-C-double-scene-worker.csv",
+      "MAELSTROM_PROFILE_SECONDS": "45",
+      "MAELSTROM_DIAG_SCENE_REPEATS": "2"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 1160.409757799,
+    "run_ended_mono_s": 1206.965545385,
+    "run_started_epoch_ns": 1794742115651662943,
+    "window_observed_after_s": 1.5245794630000091,
+    "window_geometry": "window 6291458 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 15.907313648807204,
+    "worker_clock_accepted_steps_per_s": 15.57978784818265,
+    "accepted_steps_per_s": 15.601654540857968,
+    "produced_observations_per_s": 15.601654540857968,
+    "accepted_age_ms": {
+      "mean": 90.07935473802817,
+      "p50": 84.7217945,
+      "p95": 110.98823409999999,
+      "p99": 120.42070732999991,
+      "worst": 823.051397,
+      "samples": 710
+    },
+    "step_start_to_present_ms": {
+      "mean": 136.75235780985915,
+      "p50": 130.504926,
+      "p95": 157.3089687,
+      "p99": 359.7908863899986,
+      "worst": 868.629751,
+      "samples": 710
+    },
+    "exact_steps_200_600_per_s": 15.506953610634605,
+    "indexed_fallback_frames": 0,
+    "payload_bytes_per_s": 450388459.0517359,
+    "host_present_calls_per_s": 23.68645196888287,
+    "frame_interval_ms": {
+      "mean": 42.218226715091674,
+      "p50": 40.91895299999848,
+      "p95": 44.73050259999951,
+      "p99": 50.98557064000245,
+      "worst": 625.9827549999954,
+      "samples": 709
+    },
+    "redraw_ms": {
+      "mean": 40.06687237183099,
+      "p50": 38.145459,
+      "p95": 42.349993749999996,
+      "p99": 48.28011533999999,
+      "worst": 622.672927,
+      "samples": 710
+    },
+    "consumed_observations_per_s": 15.601654540857968,
+    "reused_frames": 242,
+    "coalesced_observations": 0,
+    "worker_equal_steps_200_500": {
+      "solver_wall": {
+        "mean": 46.03290254152824,
+        "p50": 45.427017,
+        "p95": 46.970867,
+        "p99": 48.659551,
+        "worst": 286.506643,
+        "samples": 301
+      },
+      "solver_cpu": {
+        "mean": 46.03043007641196,
+        "p50": 45.426154000000004,
+        "p95": 46.969602,
+        "p99": 48.658505999999996,
+        "worst": 286.505801,
+        "samples": 301
+      },
+      "clone_wall": {
+        "mean": 16.689649056478405,
+        "p50": 16.494498999999998,
+        "p95": 18.608217,
+        "p99": 19.869511,
+        "worst": 21.297241000000003,
+        "samples": 301
+      },
+      "clone_cpu": {
+        "mean": 16.527360232558138,
+        "p50": 16.463714,
+        "p95": 17.422186,
+        "p99": 19.22214,
+        "worst": 19.871578,
+        "samples": 301
+      },
+      "publication_wall": {
+        "mean": 0.1153292757475083,
+        "p50": 0.002706,
+        "p95": 0.00513,
+        "p99": 5.596272,
+        "worst": 7.048343,
+        "samples": 301
+      },
+      "lock_wait": {
+        "mean": 0.0004608172757475083,
+        "p50": 0.00041,
+        "p95": 0.000782,
+        "p99": 0.001122,
+        "worst": 0.0050490000000000005,
+        "samples": 301
+      },
+      "publication_body": {
+        "mean": 0.11266118272425249,
+        "p50": 0.000501,
+        "p95": 0.001092,
+        "p99": 5.580723,
+        "worst": 7.030269,
+        "samples": 301
+      },
+      "old_arc_count": {
+        "mean": 1.9800664451827243,
+        "p50": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "worst": 2.0,
+        "samples": 301
+      },
+      "validation": {
+        "mean": 1.6609103355481727,
+        "p50": 1.5749279999999999,
+        "p95": 2.236148,
+        "p99": 2.498104,
+        "worst": 2.814081,
+        "samples": 301
+      },
+      "prediction": {
+        "mean": 0.16407458139534883,
+        "p50": 0.099138,
+        "p95": 0.549308,
+        "p99": 1.1638110000000002,
+        "worst": 1.259892,
+        "samples": 301
+      },
+      "neighbours": {
+        "mean": 11.89074562126246,
+        "p50": 11.063369,
+        "p95": 14.710737,
+        "p99": 14.781721,
+        "worst": 24.544741,
+        "samples": 301
+      },
+      "jacobi": {
+        "mean": 22.453658946843856,
+        "p50": 22.821952,
+        "p95": 24.526297999999997,
+        "p99": 24.826343,
+        "worst": 32.883729,
+        "samples": 301
+      },
+      "projection": {
+        "mean": 2.0579232358803985,
+        "p50": 1.184019,
+        "p95": 2.335165,
+        "p99": 2.413915,
+        "worst": 229.675441,
+        "samples": 301
+      },
+      "acceptance": {
+        "mean": 7.801173056478405,
+        "p50": 7.6433029999999995,
+        "p95": 8.703947999999999,
+        "p99": 9.145744,
+        "worst": 9.505875,
+        "samples": 301
+      },
+      "sync_wall": {
+        "mean": 36.478972946843854,
+        "p50": 36.27418,
+        "p95": 36.932517999999995,
+        "p99": 37.541315999999995,
+        "worst": 276.794579,
+        "samples": 301
+      },
+      "download_wall": {
+        "mean": 2.9074403322259137,
+        "p50": 2.77098,
+        "p95": 3.399338,
+        "p99": 3.6465579999999997,
+        "worst": 15.270393,
+        "samples": 301
+      },
+      "launch_wall": {
+        "mean": 0.19617399335548172,
+        "p50": 0.193391,
+        "p95": 0.228792,
+        "p99": 0.24738800000000002,
+        "worst": 0.276613,
+        "samples": 301
+      },
+      "reserve_wall": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      },
+      "sync_calls": {
+        "mean": 21.0,
+        "p50": 21.0,
+        "p95": 21.0,
+        "p99": 21.0,
+        "worst": 21.0,
+        "samples": 301
+      },
+      "download_calls": {
+        "mean": 5.0,
+        "p50": 5.0,
+        "p95": 5.0,
+        "p99": 5.0,
+        "worst": 5.0,
+        "samples": 301
+      },
+      "launch_calls": {
+        "mean": 64.0,
+        "p50": 64.0,
+        "p95": 64.0,
+        "p99": 64.0,
+        "worst": 64.0,
+        "samples": 301
+      },
+      "reserve_calls": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      }
+    },
+    "worker_owner_counts": {
+      "1": 6,
+      "2": 295,
+      "3": 0,
+      "4": 0
+    }
+  },
+  {
+    "mode": "screen",
+    "pair": 1,
+    "condition": "C",
+    "variant": "control",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/control-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "a6efdbf8ab7134e9c230ad9b01d422308fbacd27e64d422ef82755de4396207b",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/1-C-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/1-C.csv",
+      "MAELSTROM_DIAG_WORKER": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/1-C-worker.csv",
+      "MAELSTROM_PROFILE_SECONDS": "45"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 1353.607288814,
+    "run_ended_mono_s": 1400.39337321,
+    "run_started_epoch_ns": 1794742308849194319,
+    "window_observed_after_s": 1.7541993570000614,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 13.312836552327163,
+    "worker_clock_accepted_steps_per_s": 13.369374935473756,
+    "accepted_steps_per_s": 13.381647337002118,
+    "produced_observations_per_s": 13.381647337002118,
+    "accepted_age_ms": {
+      "mean": 92.10307544959129,
+      "p50": 92.616924,
+      "p95": 123.76076635,
+      "p99": 127.74028904,
+      "worst": 151.812561,
+      "samples": 734
+    },
+    "step_start_to_present_ms": {
+      "mean": 149.85762813896457,
+      "p50": 149.315638,
+      "p95": 181.92549715,
+      "p99": 187.54976166,
+      "worst": 214.624207,
+      "samples": 734
+    },
+    "exact_steps_200_600_per_s": 13.308049762620401,
+    "indexed_fallback_frames": 0,
+    "payload_bytes_per_s": 465088905.4484257,
+    "host_present_calls_per_s": 24.460716952674694,
+    "frame_interval_ms": {
+      "mean": 40.881876136425646,
+      "p50": 40.715477999999194,
+      "p95": 45.19997019999664,
+      "p99": 49.11464535999726,
+      "worst": 66.8298990000018,
+      "samples": 733
+    },
+    "redraw_ms": {
+      "mean": 39.1247902493188,
+      "p50": 38.5478605,
+      "p95": 43.61183235000001,
+      "p99": 48.93639036999999,
+      "worst": 66.775005,
+      "samples": 734
+    },
+    "consumed_observations_per_s": 13.381647337002118,
+    "reused_frames": 332,
+    "coalesced_observations": 0,
+    "worker_equal_steps_200_500": {
+      "solver_wall": {
+        "mean": 58.09921917940199,
+        "p50": 57.712578,
+        "p95": 61.516422,
+        "p99": 63.470344999999995,
+        "worst": 89.198955,
+        "samples": 301
+      },
+      "solver_cpu": {
+        "mean": 58.09628013953488,
+        "p50": 57.698131,
+        "p95": 61.515921,
+        "p99": 63.468633,
+        "worst": 89.19816999999999,
+        "samples": 301
+      },
+      "clone_wall": {
+        "mean": 16.76115795348837,
+        "p50": 16.642309,
+        "p95": 18.133318,
+        "p99": 19.828823,
+        "worst": 20.471009,
+        "samples": 301
+      },
+      "clone_cpu": {
+        "mean": 16.66607834219269,
+        "p50": 16.62035,
+        "p95": 17.288323000000002,
+        "p99": 19.091403,
+        "worst": 20.473596999999998,
+        "samples": 301
+      },
+      "publication_wall": {
+        "mean": 0.23255108637873753,
+        "p50": 0.0029960000000000004,
+        "p95": 3.212103,
+        "p99": 5.632530999999999,
+        "worst": 6.579691,
+        "samples": 301
+      },
+      "lock_wait": {
+        "mean": 0.00044034551495016614,
+        "p50": 0.000401,
+        "p95": 0.000752,
+        "p99": 0.000892,
+        "worst": 0.0013629999999999998,
+        "samples": 301
+      },
+      "publication_body": {
+        "mean": 0.22940491029900334,
+        "p50": 0.000592,
+        "p95": 3.1922970000000004,
+        "p99": 5.616229000000001,
+        "worst": 6.564883,
+        "samples": 301
+      },
+      "old_arc_count": {
+        "mean": 1.946843853820598,
+        "p50": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "worst": 2.0,
+        "samples": 301
+      },
+      "validation": {
+        "mean": 1.6696338970099667,
+        "p50": 1.5764010000000002,
+        "p95": 2.202635,
+        "p99": 2.677082,
+        "worst": 3.048254,
+        "samples": 301
+      },
+      "prediction": {
+        "mean": 0.15466437541528238,
+        "p50": 0.104307,
+        "p95": 0.292153,
+        "p99": 0.7798940000000001,
+        "worst": 0.803138,
+        "samples": 301
+      },
+      "neighbours": {
+        "mean": 15.835505179401993,
+        "p50": 15.523723,
+        "p95": 18.420281,
+        "p99": 18.605506000000002,
+        "worst": 18.637862000000002,
+        "samples": 301
+      },
+      "jacobi": {
+        "mean": 30.415080681063124,
+        "p50": 30.362503999999998,
+        "p95": 32.484706,
+        "p99": 34.494256,
+        "worst": 63.840554999999995,
+        "samples": 301
+      },
+      "projection": {
+        "mean": 1.7782920365448505,
+        "p50": 1.670087,
+        "p95": 2.4154269999999998,
+        "p99": 2.8946929999999997,
+        "worst": 12.645271,
+        "samples": 301
+      },
+      "acceptance": {
+        "mean": 8.240907292358804,
+        "p50": 8.021227000000001,
+        "p95": 9.144672,
+        "p99": 10.577962,
+        "worst": 11.351715,
+        "samples": 301
+      },
+      "sync_wall": {
+        "mean": 48.16516101328904,
+        "p50": 47.904964,
+        "p95": 51.56736600000001,
+        "p99": 52.831992,
+        "worst": 79.33182900000001,
+        "samples": 301
+      },
+      "download_wall": {
+        "mean": 3.196238518272425,
+        "p50": 3.1208630000000004,
+        "p95": 3.832235,
+        "p99": 4.1920079999999995,
+        "worst": 4.874287,
+        "samples": 301
+      },
+      "launch_wall": {
+        "mean": 0.2110640465116279,
+        "p50": 0.20761,
+        "p95": 0.236596,
+        "p99": 0.271123,
+        "worst": 0.292675,
+        "samples": 301
+      },
+      "reserve_wall": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      },
+      "sync_calls": {
+        "mean": 21.0,
+        "p50": 21.0,
+        "p95": 21.0,
+        "p99": 21.0,
+        "worst": 21.0,
+        "samples": 301
+      },
+      "download_calls": {
+        "mean": 5.0,
+        "p50": 5.0,
+        "p95": 5.0,
+        "p99": 5.0,
+        "worst": 5.0,
+        "samples": 301
+      },
+      "launch_calls": {
+        "mean": 64.0,
+        "p50": 64.0,
+        "p95": 64.0,
+        "p99": 64.0,
+        "worst": 64.0,
+        "samples": 301
+      },
+      "reserve_calls": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      }
+    },
+    "worker_owner_counts": {
+      "1": 16,
+      "2": 285,
+      "3": 0,
+      "4": 0
+    }
+  },
+  {
+    "mode": "screen",
+    "pair": 1,
+    "condition": "T-cap",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "7515fd08666aaf4b9a52ea9de554f6d17003de7277a03643d6b25adf864d0db4",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/1-T-cap-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/1-T-cap.csv",
+      "MAELSTROM_DIAG_WORKER": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/1-T-cap-worker.csv",
+      "MAELSTROM_PROFILE_SECONDS": "45",
+      "MAELSTROM_DIAG_CAP_US": "42000"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 1257.108628495,
+    "run_ended_mono_s": 1303.666757317,
+    "run_started_epoch_ns": 1794742212350533780,
+    "window_observed_after_s": 1.528688418999991,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 16.049948120781668,
+    "worker_clock_accepted_steps_per_s": 16.14876846457289,
+    "accepted_steps_per_s": 16.15862932713651,
+    "produced_observations_per_s": 16.15862932713651,
+    "accepted_age_ms": {
+      "mean": 65.48305793113343,
+      "p50": 63.27181,
+      "p95": 94.95620319999999,
+      "p99": 97.06363184,
+      "worst": 100.154039,
+      "samples": 697
+    },
+    "step_start_to_present_ms": {
+      "mean": 109.18544353084648,
+      "p50": 107.112709,
+      "p95": 140.0186108,
+      "p99": 142.34940831999995,
+      "worst": 147.453789,
+      "samples": 697
+    },
+    "exact_steps_200_600_per_s": 16.111686770804045,
+    "indexed_fallback_frames": 0,
+    "payload_bytes_per_s": 441835296.5153646,
+    "host_present_calls_per_s": 23.236376057204566,
+    "frame_interval_ms": {
+      "mean": 43.035970590517245,
+      "p50": 42.75727249999939,
+      "p95": 45.710870250000646,
+      "p99": 46.494840149999376,
+      "worst": 53.32908000000103,
+      "samples": 696
+    },
+    "redraw_ms": {
+      "mean": 17.537504522238162,
+      "p50": 17.276408,
+      "p95": 20.022782799999995,
+      "p99": 21.39649316,
+      "worst": 28.577657,
+      "samples": 697
+    },
+    "consumed_observations_per_s": 16.15862932713651,
+    "reused_frames": 212,
+    "coalesced_observations": 0,
+    "worker_equal_steps_200_500": {
+      "solver_wall": {
+        "mean": 43.952123355481724,
+        "p50": 43.854102999999995,
+        "p95": 45.608071,
+        "p99": 46.921914,
+        "worst": 47.299769999999995,
+        "samples": 301
+      },
+      "solver_cpu": {
+        "mean": 43.95094188039867,
+        "p50": 43.851898,
+        "p95": 45.607836999999996,
+        "p99": 46.919969,
+        "worst": 47.297523,
+        "samples": 301
+      },
+      "clone_wall": {
+        "mean": 16.185304887043188,
+        "p50": 16.218377999999998,
+        "p95": 17.021697,
+        "p99": 17.40972,
+        "worst": 18.927701000000003,
+        "samples": 301
+      },
+      "clone_cpu": {
+        "mean": 16.186737870431894,
+        "p50": 16.220023,
+        "p95": 17.023913,
+        "p99": 17.412027,
+        "worst": 18.929667000000002,
+        "samples": 301
+      },
+      "publication_wall": {
+        "mean": 2.1548914219269104,
+        "p50": 3.079463,
+        "p95": 3.213046,
+        "p99": 3.300741,
+        "worst": 3.815284,
+        "samples": 301
+      },
+      "lock_wait": {
+        "mean": 0.0002887076411960133,
+        "p50": 0.000271,
+        "p95": 0.000521,
+        "p99": 0.0006309999999999999,
+        "worst": 0.000792,
+        "samples": 301
+      },
+      "publication_body": {
+        "mean": 2.150396950166113,
+        "p50": 3.0729300000000004,
+        "p95": 3.210671,
+        "p99": 3.298127,
+        "worst": 3.81302,
+        "samples": 301
+      },
+      "old_arc_count": {
+        "mean": 1.308970099667774,
+        "p50": 1.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "worst": 2.0,
+        "samples": 301
+      },
+      "validation": {
+        "mean": 1.5535380265780732,
+        "p50": 1.500036,
+        "p95": 1.844678,
+        "p99": 2.029137,
+        "worst": 2.262458,
+        "samples": 301
+      },
+      "prediction": {
+        "mean": 0.11086473421926911,
+        "p50": 0.10047,
+        "p95": 0.130677,
+        "p99": 0.694994,
+        "worst": 0.725632,
+        "samples": 301
+      },
+      "neighbours": {
+        "mean": 11.3518259269103,
+        "p50": 10.997275,
+        "p95": 13.501038999999999,
+        "p99": 13.742686,
+        "worst": 13.798883,
+        "samples": 301
+      },
+      "jacobi": {
+        "mean": 22.261634401993355,
+        "p50": 22.92548,
+        "p95": 23.467935999999998,
+        "p99": 23.722347000000003,
+        "worst": 24.069513,
+        "samples": 301
+      },
+      "projection": {
+        "mean": 1.2429141760797342,
+        "p50": 1.15791,
+        "p95": 2.279471,
+        "p99": 2.333002,
+        "worst": 2.34881,
+        "samples": 301
+      },
+      "acceptance": {
+        "mean": 7.4272316710963455,
+        "p50": 7.3528839999999995,
+        "p95": 8.331233000000001,
+        "p99": 9.31801,
+        "worst": 9.760135,
+        "samples": 301
+      },
+      "sync_wall": {
+        "mean": 34.89170506312292,
+        "p50": 35.271968,
+        "p95": 35.809103,
+        "p99": 36.208875,
+        "worst": 36.682654,
+        "samples": 301
+      },
+      "download_wall": {
+        "mean": 2.638840588039867,
+        "p50": 2.569569,
+        "p95": 3.138424,
+        "p99": 3.315391,
+        "worst": 3.676121,
+        "samples": 301
+      },
+      "launch_wall": {
+        "mean": 0.18384806644518273,
+        "p50": 0.18011000000000002,
+        "p95": 0.211509,
+        "p99": 0.24551599999999998,
+        "worst": 0.35355899999999996,
+        "samples": 301
+      },
+      "reserve_wall": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      },
+      "sync_calls": {
+        "mean": 21.0,
+        "p50": 21.0,
+        "p95": 21.0,
+        "p99": 21.0,
+        "worst": 21.0,
+        "samples": 301
+      },
+      "download_calls": {
+        "mean": 5.0,
+        "p50": 5.0,
+        "p95": 5.0,
+        "p99": 5.0,
+        "worst": 5.0,
+        "samples": 301
+      },
+      "launch_calls": {
+        "mean": 64.0,
+        "p50": 64.0,
+        "p95": 64.0,
+        "p99": 64.0,
+        "worst": 64.0,
+        "samples": 301
+      },
+      "reserve_calls": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      }
+    },
+    "worker_owner_counts": {
+      "1": 208,
+      "2": 93,
+      "3": 0,
+      "4": 0
+    }
+  },
+  {
+    "mode": "screen",
+    "pair": 1,
+    "condition": "T-no-particles",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "7515fd08666aaf4b9a52ea9de554f6d17003de7277a03643d6b25adf864d0db4",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/1-T-no-particles-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/1-T-no-particles.csv",
+      "MAELSTROM_DIAG_WORKER": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/1-T-no-particles-worker.csv",
+      "MAELSTROM_PROFILE_SECONDS": "45",
+      "MAELSTROM_DIAG_OMIT_PARTICLES": "1"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 1208.778435045,
+    "run_ended_mono_s": 1255.290448406,
+    "run_started_epoch_ns": 1794742164020340861,
+    "window_observed_after_s": 1.528804503000174,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 15.874661951150687,
+    "worker_clock_accepted_steps_per_s": 15.882528575645377,
+    "accepted_steps_per_s": 15.914676292732668,
+    "produced_observations_per_s": 15.881312191490043,
+    "accepted_age_ms": {
+      "mean": 65.78890974770115,
+      "p50": 65.390567,
+      "p95": 93.59749145,
+      "p99": 95.35594352999999,
+      "worst": 97.375738,
+      "samples": 1740
+    },
+    "step_start_to_present_ms": {
+      "mean": 111.29311478793103,
+      "p50": 111.5721965,
+      "p95": 138.85835344999998,
+      "p99": 141.54560496,
+      "worst": 144.24845,
+      "samples": 1740
+    },
+    "exact_steps_200_600_per_s": 15.872370525105138,
+    "indexed_fallback_frames": 0,
+    "payload_bytes_per_s": 1102303605.0257912,
+    "host_present_calls_per_s": 58.02017206092686,
+    "frame_interval_ms": {
+      "mean": 17.235385053479014,
+      "p50": 16.725745999998765,
+      "p95": 19.271458199999714,
+      "p99": 20.161507159999914,
+      "worst": 27.174353999999568,
+      "samples": 1739
+    },
+    "redraw_ms": {
+      "mean": 16.139605698850573,
+      "p50": 15.9879265,
+      "p95": 17.00693465,
+      "p99": 19.820400639999992,
+      "worst": 23.563466000000002,
+      "samples": 1740
+    },
+    "consumed_observations_per_s": 15.881312191490043,
+    "reused_frames": 1263,
+    "coalesced_observations": 0,
+    "worker_equal_steps_200_500": {
+      "solver_wall": {
+        "mean": 45.63915464451827,
+        "p50": 45.673342999999996,
+        "p95": 46.743116,
+        "p99": 47.250546,
+        "worst": 47.560162000000005,
+        "samples": 301
+      },
+      "solver_cpu": {
+        "mean": 45.63741081063123,
+        "p50": 45.672740000000005,
+        "p95": 46.742613000000006,
+        "p99": 47.250083,
+        "worst": 47.559408,
+        "samples": 301
+      },
+      "clone_wall": {
+        "mean": 17.221564132890364,
+        "p50": 17.172251,
+        "p95": 17.621971,
+        "p99": 18.078044000000002,
+        "worst": 18.488149,
+        "samples": 301
+      },
+      "clone_cpu": {
+        "mean": 17.223392106312293,
+        "p50": 17.173896000000003,
+        "p95": 17.623928,
+        "p99": 18.07994,
+        "worst": 18.490106,
+        "samples": 301
+      },
+      "publication_wall": {
+        "mean": 0.13074686046511627,
+        "p50": 0.002504,
+        "p95": 0.00547,
+        "p99": 3.2341349999999998,
+        "worst": 3.252099,
+        "samples": 301
+      },
+      "lock_wait": {
+        "mean": 0.00021819933554817275,
+        "p50": 0.000211,
+        "p95": 0.000401,
+        "p99": 0.000541,
+        "worst": 0.001283,
+        "samples": 301
+      },
+      "publication_body": {
+        "mean": 0.1279646877076412,
+        "p50": 0.000381,
+        "p95": 0.001352,
+        "p99": 3.2193270000000003,
+        "worst": 3.2361899999999997,
+        "samples": 301
+      },
+      "old_arc_count": {
+        "mean": 1.9601328903654485,
+        "p50": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "worst": 2.0,
+        "samples": 301
+      },
+      "validation": {
+        "mean": 1.6855060697674418,
+        "p50": 1.599504,
+        "p95": 2.220228,
+        "p99": 2.4200060000000003,
+        "worst": 2.575149,
+        "samples": 301
+      },
+      "prediction": {
+        "mean": 0.11886732225913621,
+        "p50": 0.10046,
+        "p95": 0.165012,
+        "p99": 0.840018,
+        "worst": 0.9910030000000001,
+        "samples": 301
+      },
+      "neighbours": {
+        "mean": 11.869667850498338,
+        "p50": 12.212562,
+        "p95": 12.528951,
+        "p99": 12.690487000000001,
+        "worst": 12.724922,
+        "samples": 301
+      },
+      "jacobi": {
+        "mean": 22.35684085049834,
+        "p50": 22.210447000000002,
+        "p95": 23.661832,
+        "p99": 23.760528,
+        "worst": 23.945708,
+        "samples": 301
+      },
+      "projection": {
+        "mean": 1.309137122923588,
+        "p50": 1.187224,
+        "p95": 2.026392,
+        "p99": 2.074773,
+        "worst": 2.888643,
+        "samples": 301
+      },
+      "acceptance": {
+        "mean": 8.294317471760797,
+        "p50": 8.286458,
+        "p95": 8.964481,
+        "p99": 9.07505,
+        "worst": 9.176261,
+        "samples": 301
+      },
+      "sync_wall": {
+        "mean": 35.5865096910299,
+        "p50": 35.632940000000005,
+        "p95": 36.509434,
+        "p99": 37.04529,
+        "worst": 37.126131,
+        "samples": 301
+      },
+      "download_wall": {
+        "mean": 3.0175370598006643,
+        "p50": 3.006875,
+        "p95": 3.5432710000000003,
+        "p99": 3.63313,
+        "worst": 3.918764,
+        "samples": 301
+      },
+      "launch_wall": {
+        "mean": 0.19861598338870431,
+        "p50": 0.194258,
+        "p95": 0.227419,
+        "p99": 0.26072999999999996,
+        "worst": 0.329667,
+        "samples": 301
+      },
+      "reserve_wall": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      },
+      "sync_calls": {
+        "mean": 21.0,
+        "p50": 21.0,
+        "p95": 21.0,
+        "p99": 21.0,
+        "worst": 21.0,
+        "samples": 301
+      },
+      "download_calls": {
+        "mean": 5.0,
+        "p50": 5.0,
+        "p95": 5.0,
+        "p99": 5.0,
+        "worst": 5.0,
+        "samples": 301
+      },
+      "launch_calls": {
+        "mean": 64.0,
+        "p50": 64.0,
+        "p95": 64.0,
+        "p99": 64.0,
+        "worst": 64.0,
+        "samples": 301
+      },
+      "reserve_calls": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      }
+    },
+    "worker_owner_counts": {
+      "1": 12,
+      "2": 289,
+      "3": 0,
+      "4": 0
+    }
+  },
+  {
+    "mode": "screen",
+    "pair": 1,
+    "condition": "T",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "7515fd08666aaf4b9a52ea9de554f6d17003de7277a03643d6b25adf864d0db4",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/1-T-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/1-T.csv",
+      "MAELSTROM_DIAG_WORKER": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/1-T-worker.csv",
+      "MAELSTROM_PROFILE_SECONDS": "45"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 1305.478422428,
+    "run_ended_mono_s": 1351.989094845,
+    "run_started_epoch_ns": 1794742260720327852,
+    "window_observed_after_s": 1.5292941350001001,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 15.365334160373743,
+    "worker_clock_accepted_steps_per_s": 15.361626852857247,
+    "accepted_steps_per_s": 15.376330613062779,
+    "produced_observations_per_s": 15.376330613062779,
+    "accepted_age_ms": {
+      "mean": 68.3388343551575,
+      "p50": 68.322631,
+      "p95": 96.9903317,
+      "p99": 98.98603226,
+      "worst": 113.345454,
+      "samples": 1619
+    },
+    "step_start_to_present_ms": {
+      "mean": 116.00166309388511,
+      "p50": 116.232765,
+      "p95": 144.0505926,
+      "p99": 146.38959922,
+      "worst": 170.90823,
+      "samples": 1619
+    },
+    "exact_steps_200_600_per_s": 15.373286840880194,
+    "indexed_fallback_frames": 0,
+    "payload_bytes_per_s": 1025351027.2930535,
+    "host_present_calls_per_s": 53.96725147925288,
+    "frame_interval_ms": {
+      "mean": 18.52975602039555,
+      "p50": 18.039646500000117,
+      "p95": 20.854369100002046,
+      "p99": 22.120544549998513,
+      "worst": 28.13810599999833,
+      "samples": 1618
+    },
+    "redraw_ms": {
+      "mean": 17.585571252625076,
+      "p50": 17.422155,
+      "p95": 18.644524399999998,
+      "p99": 21.59593828,
+      "worst": 27.068896,
+      "samples": 1619
+    },
+    "consumed_observations_per_s": 15.40968490940348,
+    "reused_frames": 1156,
+    "coalesced_observations": 0,
+    "worker_equal_steps_200_500": {
+      "solver_wall": {
+        "mean": 47.77193948172757,
+        "p50": 47.926715,
+        "p95": 48.878524999999996,
+        "p99": 49.900367,
+        "worst": 50.42577,
+        "samples": 301
+      },
+      "solver_cpu": {
+        "mean": 47.76994000332226,
+        "p50": 47.925931,
+        "p95": 48.877711,
+        "p99": 49.891186999999995,
+        "worst": 50.425276999999994,
+        "samples": 301
+      },
+      "clone_wall": {
+        "mean": 17.13477427242525,
+        "p50": 17.079816,
+        "p95": 17.484500999999998,
+        "p99": 17.84898,
+        "worst": 20.322367,
+        "samples": 301
+      },
+      "clone_cpu": {
+        "mean": 17.136406365448504,
+        "p50": 17.081492,
+        "p95": 17.486307999999998,
+        "p99": 17.850777,
+        "worst": 20.324495000000002,
+        "samples": 301
+      },
+      "publication_wall": {
+        "mean": 0.1644349534883721,
+        "p50": 0.0025050000000000003,
+        "p95": 0.012433,
+        "p99": 3.253402,
+        "worst": 3.5024729999999997,
+        "samples": 301
+      },
+      "lock_wait": {
+        "mean": 0.00024776411960132893,
+        "p50": 0.00023999999999999998,
+        "p95": 0.00046100000000000004,
+        "p99": 0.0006209999999999999,
+        "worst": 0.001313,
+        "samples": 301
+      },
+      "publication_body": {
+        "mean": 0.16151148837209303,
+        "p50": 0.00038,
+        "p95": 0.001983,
+        "p99": 3.238524,
+        "worst": 3.4870140000000003,
+        "samples": 301
+      },
+      "old_arc_count": {
+        "mean": 1.9501661129568106,
+        "p50": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "worst": 2.0,
+        "samples": 301
+      },
+      "validation": {
+        "mean": 1.74316853820598,
+        "p50": 1.6118180000000002,
+        "p95": 2.283859,
+        "p99": 2.6804680000000003,
+        "worst": 2.828047,
+        "samples": 301
+      },
+      "prediction": {
+        "mean": 0.1560889634551495,
+        "p50": 0.102073,
+        "p95": 0.694313,
+        "p99": 0.711686,
+        "worst": 1.292925,
+        "samples": 301
+      },
+      "neighbours": {
+        "mean": 12.588742372093023,
+        "p50": 13.253231000000001,
+        "p95": 13.635843999999999,
+        "p99": 13.734049,
+        "worst": 13.851802999999999,
+        "samples": 301
+      },
+      "jacobi": {
+        "mean": 23.5367519269103,
+        "p50": 23.218103,
+        "p95": 25.801291,
+        "p99": 25.912718,
+        "worst": 26.147402,
+        "samples": 301
+      },
+      "projection": {
+        "mean": 1.4525368172757476,
+        "p50": 1.2220630000000001,
+        "p95": 2.346906,
+        "p99": 2.392823,
+        "worst": 3.080126,
+        "samples": 301
+      },
+      "acceptance": {
+        "mean": 8.290196405315614,
+        "p50": 8.409612000000001,
+        "p95": 8.867237,
+        "p99": 8.976965,
+        "worst": 9.394624,
+        "samples": 301
+      },
+      "sync_wall": {
+        "mean": 37.72968094019934,
+        "p50": 37.824760999999995,
+        "p95": 38.681391000000005,
+        "p99": 39.700337000000005,
+        "worst": 40.175028000000005,
+        "samples": 301
+      },
+      "download_wall": {
+        "mean": 2.9988222325581395,
+        "p50": 2.954859,
+        "p95": 3.485982,
+        "p99": 3.599466,
+        "worst": 3.756332,
+        "samples": 301
+      },
+      "launch_wall": {
+        "mean": 0.20415009634551495,
+        "p50": 0.20092,
+        "p95": 0.235636,
+        "p99": 0.26532,
+        "worst": 0.27573400000000003,
+        "samples": 301
+      },
+      "reserve_wall": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      },
+      "sync_calls": {
+        "mean": 21.0,
+        "p50": 21.0,
+        "p95": 21.0,
+        "p99": 21.0,
+        "worst": 21.0,
+        "samples": 301
+      },
+      "download_calls": {
+        "mean": 5.0,
+        "p50": 5.0,
+        "p95": 5.0,
+        "p99": 5.0,
+        "worst": 5.0,
+        "samples": 301
+      },
+      "launch_calls": {
+        "mean": 64.0,
+        "p50": 64.0,
+        "p95": 64.0,
+        "p99": 64.0,
+        "worst": 64.0,
+        "samples": 301
+      },
+      "reserve_calls": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      }
+    },
+    "worker_owner_counts": {
+      "1": 15,
+      "2": 286,
+      "3": 0,
+      "4": 0
+    }
+  },
+  {
+    "mode": "screen",
+    "pair": 2,
+    "condition": "C-double-scene",
+    "variant": "control",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/control-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "a6efdbf8ab7134e9c230ad9b01d422308fbacd27e64d422ef82755de4396207b",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/2-C-double-scene-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/2-C-double-scene.csv",
+      "MAELSTROM_DIAG_WORKER": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/2-C-double-scene-worker.csv",
+      "MAELSTROM_PROFILE_SECONDS": "45",
+      "MAELSTROM_DIAG_SCENE_REPEATS": "2"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 1596.488218661,
+    "run_ended_mono_s": 1643.438083616,
+    "run_started_epoch_ns": 1794742551730123975,
+    "window_observed_after_s": 1.920755773999872,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 14.882477310741866,
+    "worker_clock_accepted_steps_per_s": 14.450617135574385,
+    "accepted_steps_per_s": 14.520556919417222,
+    "produced_observations_per_s": 14.520556919417222,
+    "accepted_age_ms": {
+      "mean": 87.80444714152203,
+      "p50": 86.667029,
+      "p95": 120.3417812,
+      "p99": 127.82308512,
+      "worst": 133.15989,
+      "samples": 749
+    },
+    "step_start_to_present_ms": {
+      "mean": 140.90232572363152,
+      "p50": 139.650135,
+      "p95": 179.0346948,
+      "p99": 186.92046775999998,
+      "worst": 193.55388,
+      "samples": 749
+    },
+    "exact_steps_200_600_per_s": 14.366126884156339,
+    "indexed_fallback_frames": 0,
+    "payload_bytes_per_s": 474737887.219756,
+    "host_present_calls_per_s": 24.968681783273755,
+    "frame_interval_ms": {
+      "mean": 40.05017217245989,
+      "p50": 40.29778300000153,
+      "p95": 42.55926924999924,
+      "p99": 47.002977329998636,
+      "worst": 50.697984999999335,
+      "samples": 748
+    },
+    "redraw_ms": {
+      "mean": 38.16570997863818,
+      "p50": 37.795698,
+      "p95": 40.786260199999994,
+      "p99": 44.45432371999999,
+      "worst": 49.956613,
+      "samples": 749
+    },
+    "consumed_observations_per_s": 14.520556919417222,
+    "reused_frames": 313,
+    "coalesced_observations": 0,
+    "worker_equal_steps_200_500": {
+      "solver_wall": {
+        "mean": 50.515215910299005,
+        "p50": 46.234114,
+        "p95": 62.94903,
+        "p99": 63.815447999999996,
+        "worst": 71.28769799999999,
+        "samples": 301
+      },
+      "solver_cpu": {
+        "mean": 50.51363246179402,
+        "p50": 46.23353,
+        "p95": 62.94777799999999,
+        "p99": 63.815008000000006,
+        "worst": 71.286658,
+        "samples": 301
+      },
+      "clone_wall": {
+        "mean": 16.540203601328905,
+        "p50": 16.25699,
+        "p95": 18.768259,
+        "p99": 19.394213,
+        "worst": 19.87407,
+        "samples": 301
+      },
+      "clone_cpu": {
+        "mean": 16.309940289036543,
+        "p50": 16.218821000000002,
+        "p95": 17.115667000000002,
+        "p99": 19.146037,
+        "worst": 19.702247999999997,
+        "samples": 301
+      },
+      "publication_wall": {
+        "mean": 0.10834812624584718,
+        "p50": 0.002936,
+        "p95": 0.005511,
+        "p99": 3.1447670000000003,
+        "worst": 3.427501,
+        "samples": 301
+      },
+      "lock_wait": {
+        "mean": 0.0004199335548172758,
+        "p50": 0.000401,
+        "p95": 0.000671,
+        "p99": 0.0008420000000000001,
+        "worst": 0.001222,
+        "samples": 301
+      },
+      "publication_body": {
+        "mean": 0.10549610299003323,
+        "p50": 0.000591,
+        "p95": 0.0013030000000000001,
+        "p99": 3.129528,
+        "worst": 3.41128,
+        "samples": 301
+      },
+      "old_arc_count": {
+        "mean": 1.9667774086378738,
+        "p50": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "worst": 2.0,
+        "samples": 301
+      },
+      "validation": {
+        "mean": 1.673840049833887,
+        "p50": 1.572513,
+        "p95": 2.24756,
+        "p99": 2.748888,
+        "worst": 2.924809,
+        "samples": 301
+      },
+      "prediction": {
+        "mean": 0.1826276245847176,
+        "p50": 0.09983900000000001,
+        "p95": 1.137521,
+        "p99": 1.228693,
+        "worst": 1.359631,
+        "samples": 301
+      },
+      "neighbours": {
+        "mean": 13.594362066445182,
+        "p50": 11.843064,
+        "p95": 19.251762,
+        "p99": 19.849854,
+        "worst": 20.3185,
+        "samples": 301
+      },
+      "jacobi": {
+        "mean": 25.651669910299002,
+        "p50": 24.328834,
+        "p95": 33.303814,
+        "p99": 34.564839,
+        "worst": 38.115343,
+        "samples": 301
+      },
+      "projection": {
+        "mean": 1.502633122923588,
+        "p50": 1.2984870000000002,
+        "p95": 2.402543,
+        "p99": 2.802549,
+        "worst": 4.905225,
+        "samples": 301
+      },
+      "acceptance": {
+        "mean": 7.905658764119601,
+        "p50": 7.740677,
+        "p95": 8.863078999999999,
+        "p99": 9.455478999999999,
+        "worst": 16.416733,
+        "samples": 301
+      },
+      "sync_wall": {
+        "mean": 40.89283487043189,
+        "p50": 36.820094,
+        "p95": 53.187270000000005,
+        "p99": 53.93134,
+        "worst": 59.334272,
+        "samples": 301
+      },
+      "download_wall": {
+        "mean": 3.030442707641196,
+        "p50": 2.90353,
+        "p95": 3.5278620000000003,
+        "p99": 3.769558,
+        "worst": 11.827394,
+        "samples": 301
+      },
+      "launch_wall": {
+        "mean": 0.2050644485049834,
+        "p50": 0.20081100000000002,
+        "p95": 0.238421,
+        "p99": 0.26953099999999997,
+        "worst": 0.34354999999999997,
+        "samples": 301
+      },
+      "reserve_wall": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      },
+      "sync_calls": {
+        "mean": 21.0,
+        "p50": 21.0,
+        "p95": 21.0,
+        "p99": 21.0,
+        "worst": 21.0,
+        "samples": 301
+      },
+      "download_calls": {
+        "mean": 5.0,
+        "p50": 5.0,
+        "p95": 5.0,
+        "p99": 5.0,
+        "worst": 5.0,
+        "samples": 301
+      },
+      "launch_calls": {
+        "mean": 64.0,
+        "p50": 64.0,
+        "p95": 64.0,
+        "p99": 64.0,
+        "worst": 64.0,
+        "samples": 301
+      },
+      "reserve_calls": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      }
+    },
+    "worker_owner_counts": {
+      "1": 10,
+      "2": 291,
+      "3": 0,
+      "4": 0
+    }
+  },
+  {
+    "mode": "screen",
+    "pair": 2,
+    "condition": "C",
+    "variant": "control",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/control-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "a6efdbf8ab7134e9c230ad9b01d422308fbacd27e64d422ef82755de4396207b",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/2-C-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/2-C.csv",
+      "MAELSTROM_DIAG_WORKER": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/2-C-worker.csv",
+      "MAELSTROM_PROFILE_SECONDS": "45"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 1402.412807158,
+    "run_ended_mono_s": 1449.029241403,
+    "run_started_epoch_ns": 1794742357654712222,
+    "window_observed_after_s": 1.5340365380000094,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 13.389328492328069,
+    "worker_clock_accepted_steps_per_s": 13.47002707023995,
+    "accepted_steps_per_s": 13.455373032530021,
+    "produced_observations_per_s": 13.488761054943248,
+    "accepted_age_ms": {
+      "mean": 93.41454328065394,
+      "p50": 93.0794775,
+      "p95": 124.3755986,
+      "p99": 127.63455839,
+      "worst": 154.404892,
+      "samples": 734
+    },
+    "step_start_to_present_ms": {
+      "mean": 150.81022451498637,
+      "p50": 149.35624,
+      "p95": 182.51200025,
+      "p99": 186.26224527999997,
+      "worst": 220.432837,
+      "samples": 734
+    },
+    "exact_steps_200_600_per_s": 13.38171243411545,
+    "indexed_fallback_frames": 0,
+    "payload_bytes_per_s": 465329151.5035589,
+    "host_present_calls_per_s": 24.473420428894556,
+    "frame_interval_ms": {
+      "mean": 40.860655402455656,
+      "p50": 41.01289100000116,
+      "p95": 43.311648399999925,
+      "p99": 46.589804200003705,
+      "worst": 67.86266299999966,
+      "samples": 733
+    },
+    "redraw_ms": {
+      "mean": 39.01387252588556,
+      "p50": 38.721689,
+      "p95": 41.413466850000006,
+      "p99": 44.82252666999999,
+      "worst": 64.216224,
+      "samples": 734
+    },
+    "consumed_observations_per_s": 13.488761054943248,
+    "reused_frames": 329,
+    "coalesced_observations": 0,
+    "worker_equal_steps_200_500": {
+      "solver_wall": {
+        "mean": 57.77888235548173,
+        "p50": 57.12179,
+        "p95": 61.106537,
+        "p99": 66.333589,
+        "worst": 100.683515,
+        "samples": 301
+      },
+      "solver_cpu": {
+        "mean": 57.775963318936874,
+        "p50": 57.121089,
+        "p95": 61.105364,
+        "p99": 66.332459,
+        "worst": 100.68215,
+        "samples": 301
+      },
+      "clone_wall": {
+        "mean": 16.791954438538205,
+        "p50": 16.623253000000002,
+        "p95": 18.610660000000003,
+        "p99": 19.618485,
+        "worst": 21.05931,
+        "samples": 301
+      },
+      "clone_cpu": {
+        "mean": 16.605268624584717,
+        "p50": 16.568672,
+        "p95": 17.245423,
+        "p99": 17.696966,
+        "worst": 19.620473,
+        "samples": 301
+      },
+      "publication_wall": {
+        "mean": 0.10036428239202658,
+        "p50": 0.0030359999999999996,
+        "p95": 0.00535,
+        "p99": 3.2278239999999996,
+        "worst": 3.568057,
+        "samples": 301
+      },
+      "lock_wait": {
+        "mean": 0.0004046079734219269,
+        "p50": 0.00037099999999999996,
+        "p95": 0.0006309999999999999,
+        "p99": 0.000791,
+        "worst": 0.004228,
+        "samples": 301
+      },
+      "publication_body": {
+        "mean": 0.09738684053156146,
+        "p50": 0.000721,
+        "p95": 0.0012929999999999999,
+        "p99": 3.2103800000000002,
+        "worst": 3.545655,
+        "samples": 301
+      },
+      "old_arc_count": {
+        "mean": 1.9700996677740863,
+        "p50": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "worst": 2.0,
+        "samples": 301
+      },
+      "validation": {
+        "mean": 1.7408701395348838,
+        "p50": 1.591529,
+        "p95": 2.15257,
+        "p99": 2.833057,
+        "worst": 24.387114,
+        "samples": 301
+      },
+      "prediction": {
+        "mean": 0.15688436212624585,
+        "p50": 0.101412,
+        "p95": 0.27973899999999996,
+        "p99": 0.7842520000000001,
+        "worst": 1.360512,
+        "samples": 301
+      },
+      "neighbours": {
+        "mean": 15.78753311627907,
+        "p50": 15.464409999999999,
+        "p95": 18.295485,
+        "p99": 18.777375999999997,
+        "worst": 20.269817999999997,
+        "samples": 301
+      },
+      "jacobi": {
+        "mean": 30.10849746179402,
+        "p50": 30.120585,
+        "p95": 31.957251,
+        "p99": 33.806207,
+        "worst": 71.51352399999999,
+        "samples": 301
+      },
+      "projection": {
+        "mean": 1.7346513787375415,
+        "p50": 1.673274,
+        "p95": 2.348562,
+        "p99": 2.7762770000000003,
+        "worst": 2.9817289999999996,
+        "samples": 301
+      },
+      "acceptance": {
+        "mean": 8.245578411960134,
+        "p50": 8.029121,
+        "p95": 9.136355,
+        "p99": 9.883779,
+        "worst": 18.475535,
+        "samples": 301
+      },
+      "sync_wall": {
+        "mean": 47.822048053156145,
+        "p50": 47.379616999999996,
+        "p95": 50.956604000000006,
+        "p99": 55.451673,
+        "worst": 90.579926,
+        "samples": 301
+      },
+      "download_wall": {
+        "mean": 3.0984175946843853,
+        "p50": 3.0335750000000004,
+        "p95": 3.5464849999999997,
+        "p99": 4.016856,
+        "worst": 12.940769,
+        "samples": 301
+      },
+      "launch_wall": {
+        "mean": 0.21342675083056478,
+        "p50": 0.210168,
+        "p95": 0.243014,
+        "p99": 0.278965,
+        "worst": 0.314176,
+        "samples": 301
+      },
+      "reserve_wall": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      },
+      "sync_calls": {
+        "mean": 21.0,
+        "p50": 21.0,
+        "p95": 21.0,
+        "p99": 21.0,
+        "worst": 21.0,
+        "samples": 301
+      },
+      "download_calls": {
+        "mean": 5.0,
+        "p50": 5.0,
+        "p95": 5.0,
+        "p99": 5.0,
+        "worst": 5.0,
+        "samples": 301
+      },
+      "launch_calls": {
+        "mean": 64.0,
+        "p50": 64.0,
+        "p95": 64.0,
+        "p99": 64.0,
+        "worst": 64.0,
+        "samples": 301
+      },
+      "reserve_calls": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      }
+    },
+    "worker_owner_counts": {
+      "1": 9,
+      "2": 292,
+      "3": 0,
+      "4": 0
+    }
+  },
+  {
+    "mode": "screen",
+    "pair": 2,
+    "condition": "T-cap",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "7515fd08666aaf4b9a52ea9de554f6d17003de7277a03643d6b25adf864d0db4",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/2-T-cap-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/2-T-cap.csv",
+      "MAELSTROM_DIAG_WORKER": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/2-T-cap-worker.csv",
+      "MAELSTROM_PROFILE_SECONDS": "45",
+      "MAELSTROM_DIAG_CAP_US": "42000"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 1499.885667833,
+    "run_ended_mono_s": 1546.496700566,
+    "run_started_epoch_ns": 1794742455127573278,
+    "window_observed_after_s": 1.5328736310000295,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 16.069890234124088,
+    "worker_clock_accepted_steps_per_s": 16.125701570494147,
+    "accepted_steps_per_s": 16.153186932711556,
+    "produced_observations_per_s": 16.153186932711556,
+    "accepted_age_ms": {
+      "mean": 65.25731172779369,
+      "p50": 63.531045500000005,
+      "p95": 94.56304784999999,
+      "p99": 96.46266521000001,
+      "worst": 97.005247,
+      "samples": 698
+    },
+    "step_start_to_present_ms": {
+      "mean": 108.96529968481376,
+      "p50": 107.3369065,
+      "p95": 139.5964308,
+      "p99": 141.57182204999998,
+      "worst": 142.282751,
+      "samples": 698
+    },
+    "exact_steps_200_600_per_s": 16.065867662961224,
+    "indexed_fallback_frames": 0,
+    "payload_bytes_per_s": 442315888.05080855,
+    "host_present_calls_per_s": 23.261924157231313,
+    "frame_interval_ms": {
+      "mean": 42.98870529985653,
+      "p50": 42.72449800000189,
+      "p95": 45.60139760000368,
+      "p99": 46.969077080000254,
+      "worst": 51.69074200000523,
+      "samples": 697
+    },
+    "redraw_ms": {
+      "mean": 17.278005723495703,
+      "p50": 17.020564,
+      "p95": 19.2730006,
+      "p99": 21.706692529999998,
+      "worst": 25.773404,
+      "samples": 698
+    },
+    "consumed_observations_per_s": 16.1198125795448,
+    "reused_frames": 214,
+    "coalesced_observations": 0,
+    "worker_equal_steps_200_500": {
+      "solver_wall": {
+        "mean": 43.951602867109635,
+        "p50": 44.055073,
+        "p95": 45.255764,
+        "p99": 45.678493,
+        "worst": 46.506239,
+        "samples": 301
+      },
+      "solver_cpu": {
+        "mean": 43.949870215946845,
+        "p50": 44.054099,
+        "p95": 45.251103,
+        "p99": 45.67837,
+        "worst": 46.506055999999994,
+        "samples": 301
+      },
+      "clone_wall": {
+        "mean": 16.20568268770764,
+        "p50": 16.127505,
+        "p95": 16.884507,
+        "p99": 17.068906,
+        "worst": 20.245222000000002,
+        "samples": 301
+      },
+      "clone_cpu": {
+        "mean": 16.20679522591362,
+        "p50": 16.128830999999998,
+        "p95": 16.886113,
+        "p99": 17.070261,
+        "worst": 20.247179,
+        "samples": 301
+      },
+      "publication_wall": {
+        "mean": 2.053464634551495,
+        "p50": 3.106774,
+        "p95": 3.176076,
+        "p99": 3.259243,
+        "worst": 3.957103,
+        "samples": 301
+      },
+      "lock_wait": {
+        "mean": 0.00024172757475083057,
+        "p50": 0.00023099999999999998,
+        "p95": 0.00043099999999999996,
+        "p99": 0.000571,
+        "worst": 0.0006010000000000001,
+        "samples": 301
+      },
+      "publication_body": {
+        "mean": 2.04943538538206,
+        "p50": 3.100012,
+        "p95": 3.172088,
+        "p99": 3.238123,
+        "worst": 3.9550080000000003,
+        "samples": 301
+      },
+      "old_arc_count": {
+        "mean": 1.345514950166113,
+        "p50": 1.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "worst": 2.0,
+        "samples": 301
+      },
+      "validation": {
+        "mean": 1.5145281495016611,
+        "p50": 1.473967,
+        "p95": 1.6766109999999999,
+        "p99": 1.931252,
+        "worst": 2.139756,
+        "samples": 301
+      },
+      "prediction": {
+        "mean": 0.1042774584717608,
+        "p50": 0.097835,
+        "p95": 0.12358399999999999,
+        "p99": 0.166625,
+        "worst": 1.155384,
+        "samples": 301
+      },
+      "neighbours": {
+        "mean": 11.38362442524917,
+        "p50": 10.999469,
+        "p95": 13.511459,
+        "p99": 13.569338,
+        "worst": 13.799923,
+        "samples": 301
+      },
+      "jacobi": {
+        "mean": 22.193633518272424,
+        "p50": 22.901754999999998,
+        "p95": 23.424,
+        "p99": 23.738516,
+        "worst": 23.805103000000003,
+        "samples": 301
+      },
+      "projection": {
+        "mean": 1.2346844086378737,
+        "p50": 1.168458,
+        "p95": 1.8667410000000002,
+        "p99": 2.3374810000000004,
+        "worst": 2.347359,
+        "samples": 301
+      },
+      "acceptance": {
+        "mean": 7.517282063122924,
+        "p50": 7.2798359999999995,
+        "p95": 8.474294,
+        "p99": 8.98288,
+        "worst": 9.417137,
+        "samples": 301
+      },
+      "sync_wall": {
+        "mean": 34.829148328903656,
+        "p50": 35.271306,
+        "p95": 35.758514999999996,
+        "p99": 36.299898999999996,
+        "worst": 36.339416,
+        "samples": 301
+      },
+      "download_wall": {
+        "mean": 2.6670402591362126,
+        "p50": 2.586339,
+        "p95": 3.107548,
+        "p99": 3.321671,
+        "worst": 3.655963,
+        "samples": 301
+      },
+      "launch_wall": {
+        "mean": 0.18110301328903655,
+        "p50": 0.17910600000000002,
+        "p95": 0.20450000000000002,
+        "p99": 0.218482,
+        "worst": 0.238745,
+        "samples": 301
+      },
+      "reserve_wall": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      },
+      "sync_calls": {
+        "mean": 21.0,
+        "p50": 21.0,
+        "p95": 21.0,
+        "p99": 21.0,
+        "worst": 21.0,
+        "samples": 301
+      },
+      "download_calls": {
+        "mean": 5.0,
+        "p50": 5.0,
+        "p95": 5.0,
+        "p99": 5.0,
+        "worst": 5.0,
+        "samples": 301
+      },
+      "launch_calls": {
+        "mean": 64.0,
+        "p50": 64.0,
+        "p95": 64.0,
+        "p99": 64.0,
+        "worst": 64.0,
+        "samples": 301
+      },
+      "reserve_calls": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      }
+    },
+    "worker_owner_counts": {
+      "1": 197,
+      "2": 104,
+      "3": 0,
+      "4": 0
+    }
+  },
+  {
+    "mode": "screen",
+    "pair": 2,
+    "condition": "T-no-particles",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "7515fd08666aaf4b9a52ea9de554f6d17003de7277a03643d6b25adf864d0db4",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/2-T-no-particles-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/2-T-no-particles.csv",
+      "MAELSTROM_DIAG_WORKER": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/2-T-no-particles-worker.csv",
+      "MAELSTROM_PROFILE_SECONDS": "45",
+      "MAELSTROM_DIAG_OMIT_PARTICLES": "1"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 1548.112587825,
+    "run_ended_mono_s": 1594.675906912,
+    "run_started_epoch_ns": 1794742503354493450,
+    "window_observed_after_s": 1.528996386000017,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 15.654170824140706,
+    "worker_clock_accepted_steps_per_s": 15.673279826328681,
+    "accepted_steps_per_s": 15.648185805239134,
+    "produced_observations_per_s": 15.68155080695606,
+    "accepted_age_ms": {
+      "mean": 66.38834592882563,
+      "p50": 66.0079595,
+      "p95": 94.39720175,
+      "p99": 97.20226335,
+      "worst": 100.156827,
+      "samples": 1686
+    },
+    "step_start_to_present_ms": {
+      "mean": 112.31799905219454,
+      "p50": 112.443815,
+      "p95": 139.58913175,
+      "p99": 143.22959905000002,
+      "worst": 146.32677,
+      "samples": 1686
+    },
+    "exact_steps_200_600_per_s": 15.653546959627331,
+    "indexed_fallback_frames": 0,
+    "payload_bytes_per_s": 1068121174.9639888,
+    "host_present_calls_per_s": 56.22002789302333,
+    "frame_interval_ms": {
+      "mean": 17.787255546587534,
+      "p50": 17.21985100000012,
+      "p95": 19.937163799998814,
+      "p99": 21.711272440000187,
+      "worst": 26.005243000000178,
+      "samples": 1685
+    },
+    "redraw_ms": {
+      "mean": 16.839301017200473,
+      "p50": 16.7046565,
+      "p95": 17.944118250000002,
+      "p99": 20.698745300000002,
+      "worst": 24.452978,
+      "samples": 1686
+    },
+    "consumed_observations_per_s": 15.68155080695606,
+    "reused_frames": 1215,
+    "coalesced_observations": 0,
+    "worker_equal_steps_200_500": {
+      "solver_wall": {
+        "mean": 46.05011025913621,
+        "p50": 46.116463,
+        "p95": 47.246908999999995,
+        "p99": 47.576212999999996,
+        "worst": 48.252370000000006,
+        "samples": 301
+      },
+      "solver_cpu": {
+        "mean": 46.0479593986711,
+        "p50": 46.116089,
+        "p95": 47.245915,
+        "p99": 47.564457999999995,
+        "worst": 48.251727,
+        "samples": 301
+      },
+      "clone_wall": {
+        "mean": 17.540092963455148,
+        "p50": 17.439988,
+        "p95": 18.178133,
+        "p99": 19.231354,
+        "worst": 20.911731,
+        "samples": 301
+      },
+      "clone_cpu": {
+        "mean": 17.541923322259137,
+        "p50": 17.442034,
+        "p95": 18.18016,
+        "p99": 19.233552,
+        "worst": 20.922716,
+        "samples": 301
+      },
+      "publication_wall": {
+        "mean": 0.27786209634551495,
+        "p50": 0.002955,
+        "p95": 3.2858129999999997,
+        "p99": 3.362848,
+        "worst": 3.4231230000000004,
+        "samples": 301
+      },
+      "lock_wait": {
+        "mean": 0.0003355614617940199,
+        "p50": 0.000271,
+        "p95": 0.0006309999999999999,
+        "p99": 0.000851,
+        "worst": 0.003567,
+        "samples": 301
+      },
+      "publication_body": {
+        "mean": 0.27364271096345516,
+        "p50": 0.000561,
+        "p95": 3.269663,
+        "p99": 3.3475699999999997,
+        "worst": 3.407854,
+        "samples": 301
+      },
+      "old_arc_count": {
+        "mean": 1.9169435215946844,
+        "p50": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "worst": 2.0,
+        "samples": 301
+      },
+      "validation": {
+        "mean": 1.7664514285714286,
+        "p50": 1.6761,
+        "p95": 2.267818,
+        "p99": 2.447959,
+        "worst": 2.646384,
+        "samples": 301
+      },
+      "prediction": {
+        "mean": 0.1294578604651163,
+        "p50": 0.10161200000000001,
+        "p95": 0.16913,
+        "p99": 0.849947,
+        "worst": 0.915501,
+        "samples": 301
+      },
+      "neighbours": {
+        "mean": 11.79692330564784,
+        "p50": 12.142079,
+        "p95": 12.512781,
+        "p99": 12.6552,
+        "worst": 12.827315,
+        "samples": 301
+      },
+      "jacobi": {
+        "mean": 22.34138126578073,
+        "p50": 22.229193000000002,
+        "p95": 23.662803999999998,
+        "p99": 23.775869,
+        "worst": 24.030952000000003,
+        "samples": 301
+      },
+      "projection": {
+        "mean": 1.3485129767441861,
+        "p50": 1.232801,
+        "p95": 2.06295,
+        "p99": 2.118806,
+        "worst": 2.1750599999999998,
+        "samples": 301
+      },
+      "acceptance": {
+        "mean": 8.662667707641196,
+        "p50": 8.703005999999998,
+        "p95": 9.277112,
+        "p99": 9.642543,
+        "worst": 10.182004,
+        "samples": 301
+      },
+      "sync_wall": {
+        "mean": 35.54137473089701,
+        "p50": 35.737798,
+        "p95": 36.104731,
+        "p99": 36.645534,
+        "worst": 36.798373000000005,
+        "samples": 301
+      },
+      "download_wall": {
+        "mean": 3.1371932790697676,
+        "p50": 3.07215,
+        "p95": 3.5353250000000003,
+        "p99": 3.651114,
+        "worst": 3.825092,
+        "samples": 301
+      },
+      "launch_wall": {
+        "mean": 0.20920756478405317,
+        "p50": 0.20447400000000002,
+        "p95": 0.25019,
+        "p99": 0.27582,
+        "worst": 0.332749,
+        "samples": 301
+      },
+      "reserve_wall": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      },
+      "sync_calls": {
+        "mean": 21.0,
+        "p50": 21.0,
+        "p95": 21.0,
+        "p99": 21.0,
+        "worst": 21.0,
+        "samples": 301
+      },
+      "download_calls": {
+        "mean": 5.0,
+        "p50": 5.0,
+        "p95": 5.0,
+        "p99": 5.0,
+        "worst": 5.0,
+        "samples": 301
+      },
+      "launch_calls": {
+        "mean": 64.0,
+        "p50": 64.0,
+        "p95": 64.0,
+        "p99": 64.0,
+        "worst": 64.0,
+        "samples": 301
+      },
+      "reserve_calls": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      }
+    },
+    "worker_owner_counts": {
+      "1": 25,
+      "2": 276,
+      "3": 0,
+      "4": 0
+    }
+  },
+  {
+    "mode": "screen",
+    "pair": 2,
+    "condition": "T",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "7515fd08666aaf4b9a52ea9de554f6d17003de7277a03643d6b25adf864d0db4",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/2-T-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/2-T.csv",
+      "MAELSTROM_DIAG_WORKER": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/screen/2-T-worker.csv",
+      "MAELSTROM_PROFILE_SECONDS": "45"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 1451.048302464,
+    "run_ended_mono_s": 1497.666072274,
+    "run_started_epoch_ns": 1794742406290207759,
+    "window_observed_after_s": 1.5319045270000515,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 12.45690013919862,
+    "worker_clock_accepted_steps_per_s": 12.51820203450181,
+    "accepted_steps_per_s": 12.540468210148655,
+    "produced_observations_per_s": 12.540468210148655,
+    "accepted_age_ms": {
+      "mean": 74.83574577196383,
+      "p50": 75.8993825,
+      "p95": 112.24176649999997,
+      "p99": 115.01977839,
+      "worst": 130.612823,
+      "samples": 1548
+    },
+    "step_start_to_present_ms": {
+      "mean": 136.723785373385,
+      "p50": 136.72662400000002,
+      "p95": 173.35788979999998,
+      "p99": 179.50473999,
+      "worst": 207.215432,
+      "samples": 1548
+    },
+    "exact_steps_200_600_per_s": null,
+    "indexed_fallback_frames": 0,
+    "payload_bytes_per_s": 980298407.0141336,
+    "host_present_calls_per_s": 51.59602213058502,
+    "frame_interval_ms": {
+      "mean": 19.381339038784745,
+      "p50": 18.744213999999815,
+      "p95": 22.019162900000563,
+      "p99": 24.069775199999874,
+      "worst": 37.806847999998894,
+      "samples": 1547
+    },
+    "redraw_ms": {
+      "mean": 18.59216637984496,
+      "p50": 18.360177500000002,
+      "p95": 20.10633924999999,
+      "p99": 23.53156589999999,
+      "worst": 37.754248,
+      "samples": 1548
+    },
+    "consumed_observations_per_s": 12.50711590107911,
+    "reused_frames": 1172,
+    "coalesced_observations": 0,
+    "worker_equal_steps_200_500": {
+      "solver_wall": {
+        "mean": 62.354717016611296,
+        "p50": 62.191528000000005,
+        "p95": 65.00101,
+        "p99": 71.576364,
+        "worst": 94.36256,
+        "samples": 301
+      },
+      "solver_cpu": {
+        "mean": 62.35224135880399,
+        "p50": 62.190897,
+        "p95": 64.98179499999999,
+        "p99": 71.575825,
+        "worst": 94.36154400000001,
+        "samples": 301
+      },
+      "clone_wall": {
+        "mean": 17.509533036544852,
+        "p50": 17.370224999999998,
+        "p95": 18.653031000000002,
+        "p99": 19.415503,
+        "worst": 19.782673,
+        "samples": 301
+      },
+      "clone_cpu": {
+        "mean": 17.51140735215947,
+        "p50": 17.373464000000002,
+        "p95": 18.655037,
+        "p99": 19.41764,
+        "worst": 19.784468999999998,
+        "samples": 301
+      },
+      "publication_wall": {
+        "mean": 0.395198707641196,
+        "p50": 0.0030960000000000002,
+        "p95": 3.274471,
+        "p99": 3.333744,
+        "worst": 3.350505,
+        "samples": 301
+      },
+      "lock_wait": {
+        "mean": 0.0003560963455149502,
+        "p50": 0.000301,
+        "p95": 0.0006010000000000001,
+        "p99": 0.000802,
+        "worst": 0.002926,
+        "samples": 301
+      },
+      "publication_body": {
+        "mean": 0.3907011661129568,
+        "p50": 0.000541,
+        "p95": 3.2586619999999997,
+        "p99": 3.315419,
+        "worst": 3.3319,
+        "samples": 301
+      },
+      "old_arc_count": {
+        "mean": 1.8803986710963456,
+        "p50": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "worst": 2.0,
+        "samples": 301
+      },
+      "validation": {
+        "mean": 1.9024740897009966,
+        "p50": 1.702159,
+        "p95": 2.3180129999999997,
+        "p99": 2.7942430000000003,
+        "worst": 32.441904,
+        "samples": 301
+      },
+      "prediction": {
+        "mean": 0.17956958471760798,
+        "p50": 0.10716200000000001,
+        "p95": 0.6881809999999999,
+        "p99": 0.7920069999999999,
+        "worst": 1.4160380000000001,
+        "samples": 301
+      },
+      "neighbours": {
+        "mean": 16.482298970099666,
+        "p50": 16.69051,
+        "p95": 18.268975,
+        "p99": 18.500563,
+        "worst": 18.897834,
+        "samples": 301
+      },
+      "jacobi": {
+        "mean": 32.93357846843854,
+        "p50": 33.111669000000006,
+        "p95": 34.496148999999996,
+        "p99": 34.905242,
+        "worst": 40.809408,
+        "samples": 301
+      },
+      "projection": {
+        "mean": 1.975208611295681,
+        "p50": 1.770638,
+        "p95": 2.927804,
+        "p99": 3.510417,
+        "worst": 3.830261,
+        "samples": 301
+      },
+      "acceptance": {
+        "mean": 8.876935255813953,
+        "p50": 8.806752,
+        "p95": 9.44532,
+        "p99": 10.381921,
+        "worst": 23.247259,
+        "samples": 301
+      },
+      "sync_wall": {
+        "mean": 51.674092212624586,
+        "p50": 51.702143,
+        "p95": 54.125261,
+        "p99": 54.84088,
+        "worst": 83.583899,
+        "samples": 301
+      },
+      "download_wall": {
+        "mean": 3.36104073089701,
+        "p50": 3.258331,
+        "p95": 3.748046,
+        "p99": 3.9963359999999994,
+        "worst": 17.776393000000002,
+        "samples": 301
+      },
+      "launch_wall": {
+        "mean": 0.22298586710963456,
+        "p50": 0.22062500000000002,
+        "p95": 0.256496,
+        "p99": 0.28167200000000003,
+        "worst": 0.351352,
+        "samples": 301
+      },
+      "reserve_wall": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      },
+      "sync_calls": {
+        "mean": 21.0,
+        "p50": 21.0,
+        "p95": 21.0,
+        "p99": 21.0,
+        "worst": 21.0,
+        "samples": 301
+      },
+      "download_calls": {
+        "mean": 5.0,
+        "p50": 5.0,
+        "p95": 5.0,
+        "p99": 5.0,
+        "worst": 5.0,
+        "samples": 301
+      },
+      "launch_calls": {
+        "mean": 64.0,
+        "p50": 64.0,
+        "p95": 64.0,
+        "p99": 64.0,
+        "worst": 64.0,
+        "samples": 301
+      },
+      "reserve_calls": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "worst": 0.0,
+        "samples": 301
+      }
+    },
+    "worker_owner_counts": {
+      "1": 36,
+      "2": 265,
+      "3": 0,
+      "4": 0
+    }
+  },
+  {
+    "gpu_sampler_1hz": false,
+    "minimal_rendering_intervention": true,
+    "mode": "minimal-confirm",
+    "pair": 0,
+    "condition": "C-cap",
+    "variant": "control",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/minimal-control-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "40fb46449c0456e2ad62b47505dc6fbdcf1310810c9a5d173394ec1833c5f82f",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/0-C-cap-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/0-C-cap.csv",
+      "MAELSTROM_DIAG_CAP_US": "42000"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 2147.523998429,
+    "run_ended_mono_s": 2194.301261013,
+    "run_started_epoch_ns": 1794743102765903343,
+    "window_observed_after_s": 1.5459268489998976,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 16.265375830898257,
+    "worker_clock_accepted_steps_per_s": 16.257742371736917,
+    "accepted_steps_per_s": 16.291969709616833,
+    "exact_steps_200_600_per_s": 16.244517232375486,
+    "host_present_calls_per_s": 23.703480520139244,
+    "frame_interval_ms": {
+      "mean": 42.18789722253521,
+      "p50": 42.1878729999996,
+      "p95": 44.21644220000056,
+      "p99": 46.72884794000059,
+      "worst": 53.24458999999848,
+      "samples": 710
+    },
+    "redraw_ms": {
+      "mean": 36.91741804219409,
+      "p50": 36.697889999999994,
+      "p95": 39.1068815,
+      "p99": 41.489777,
+      "worst": 48.335257,
+      "samples": 711
+    },
+    "consumed_observations_per_s": 16.291969709616833,
+    "reused_frames": 222,
+    "coalesced_observations": 0
+  },
+  {
+    "gpu_sampler_1hz": false,
+    "minimal_rendering_intervention": true,
+    "mode": "minimal-confirm",
+    "pair": 0,
+    "condition": "T-cap",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/minimal-candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "af20ac86b2a7f6debfa073d863830c2f1466229a096886a70414da3dd2e82d1c",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/0-T-cap-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/0-T-cap.csv",
+      "MAELSTROM_DIAG_CAP_US": "42000"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 2196.123300626,
+    "run_ended_mono_s": 2242.892203179,
+    "run_started_epoch_ns": 1794743151365206101,
+    "window_observed_after_s": 1.5372242700000243,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 16.02260875634888,
+    "worker_clock_accepted_steps_per_s": 15.940796999608994,
+    "accepted_steps_per_s": 15.939132086678171,
+    "exact_steps_200_600_per_s": 15.909046692065042,
+    "host_present_calls_per_s": 23.72491358813732,
+    "frame_interval_ms": {
+      "mean": 42.149784709859155,
+      "p50": 41.8402320000002,
+      "p95": 45.609792900000734,
+      "p99": 48.83762538999949,
+      "worst": 52.63277599999583,
+      "samples": 710
+    },
+    "redraw_ms": {
+      "mean": 18.291035558368495,
+      "p50": 17.842118,
+      "p95": 21.014301500000002,
+      "p99": 24.76435739999999,
+      "worst": 27.812612,
+      "samples": 711
+    },
+    "consumed_observations_per_s": 15.939132086678171,
+    "reused_frames": 233,
+    "coalesced_observations": 0
+  },
+  {
+    "gpu_sampler_1hz": false,
+    "minimal_rendering_intervention": true,
+    "mode": "minimal-confirm",
+    "pair": 1,
+    "condition": "C-cap",
+    "variant": "control",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/minimal-control-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "40fb46449c0456e2ad62b47505dc6fbdcf1310810c9a5d173394ec1833c5f82f",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/1-C-cap-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/1-C-cap.csv",
+      "MAELSTROM_DIAG_CAP_US": "42000"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 2293.503057107,
+    "run_ended_mono_s": 2340.264681912,
+    "run_started_epoch_ns": 1794743248744962411,
+    "window_observed_after_s": 1.5295581299997139,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 16.237445268073834,
+    "worker_clock_accepted_steps_per_s": 16.23075319581266,
+    "accepted_steps_per_s": 16.2325255914693,
+    "exact_steps_200_600_per_s": 16.233629708545088,
+    "host_present_calls_per_s": 23.647382960412067,
+    "frame_interval_ms": {
+      "mean": 42.28797756073446,
+      "p50": 42.209640999999465,
+      "p95": 44.45414980000013,
+      "p99": 49.496338039994114,
+      "worst": 54.141858000001264,
+      "samples": 708
+    },
+    "redraw_ms": {
+      "mean": 37.40314327503526,
+      "p50": 37.120513,
+      "p95": 39.4394772,
+      "p99": 44.15830103999996,
+      "worst": 50.413247,
+      "samples": 709
+    },
+    "consumed_observations_per_s": 16.2325255914693,
+    "reused_frames": 222,
+    "coalesced_observations": 0
+  },
+  {
+    "gpu_sampler_1hz": false,
+    "minimal_rendering_intervention": true,
+    "mode": "minimal-confirm",
+    "pair": 1,
+    "condition": "T-cap",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/minimal-candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "af20ac86b2a7f6debfa073d863830c2f1466229a096886a70414da3dd2e82d1c",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/1-T-cap-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/1-T-cap.csv",
+      "MAELSTROM_DIAG_CAP_US": "42000"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 2244.912658117,
+    "run_ended_mono_s": 2291.684489766,
+    "run_started_epoch_ns": 1794743200154563542,
+    "window_observed_after_s": 1.5396244420003313,
+    "window_geometry": "window 6291458 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 16.00739367939782,
+    "worker_clock_accepted_steps_per_s": 15.971122001392414,
+    "accepted_steps_per_s": 15.954048255719119,
+    "exact_steps_200_600_per_s": 15.95959897486395,
+    "host_present_calls_per_s": 23.730812363632413,
+    "frame_interval_ms": {
+      "mean": 42.13930752461322,
+      "p50": 41.97299700000201,
+      "p95": 45.64576199999948,
+      "p99": 47.42403939999971,
+      "worst": 52.35932700000134,
+      "samples": 711
+    },
+    "redraw_ms": {
+      "mean": 18.203247122191012,
+      "p50": 17.701593,
+      "p95": 20.882984999999998,
+      "p99": 22.91832202999999,
+      "worst": 27.68991,
+      "samples": 712
+    },
+    "consumed_observations_per_s": 15.954048255719119,
+    "reused_frames": 233,
+    "coalesced_observations": 0
+  },
+  {
+    "gpu_sampler_1hz": false,
+    "minimal_rendering_intervention": true,
+    "mode": "minimal-confirm",
+    "pair": 2,
+    "condition": "C-cap",
+    "variant": "control",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/minimal-control-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "40fb46449c0456e2ad62b47505dc6fbdcf1310810c9a5d173394ec1833c5f82f",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/2-C-cap-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/2-C-cap.csv",
+      "MAELSTROM_DIAG_CAP_US": "42000"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 2342.282825716,
+    "run_ended_mono_s": 2389.043466456,
+    "run_started_epoch_ns": 1794743297524730960,
+    "window_observed_after_s": 1.5298423740000544,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 16.243537355229478,
+    "worker_clock_accepted_steps_per_s": 16.244119064198365,
+    "accepted_steps_per_s": 16.2522151997499,
+    "exact_steps_200_600_per_s": 16.243576337991623,
+    "host_present_calls_per_s": 23.59407832900037,
+    "frame_interval_ms": {
+      "mean": 42.38351615417256,
+      "p50": 42.170450000000415,
+      "p95": 44.93743030000203,
+      "p99": 52.94359959999907,
+      "worst": 71.89362400000121,
+      "samples": 707
+    },
+    "redraw_ms": {
+      "mean": 37.52422549293785,
+      "p50": 37.086286,
+      "p95": 39.932371,
+      "p99": 47.96523412999999,
+      "worst": 67.11629199999999,
+      "samples": 708
+    },
+    "consumed_observations_per_s": 16.2522151997499,
+    "reused_frames": 220,
+    "coalesced_observations": 0
+  },
+  {
+    "gpu_sampler_1hz": false,
+    "minimal_rendering_intervention": true,
+    "mode": "minimal-confirm",
+    "pair": 2,
+    "condition": "T-cap",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/minimal-candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "af20ac86b2a7f6debfa073d863830c2f1466229a096886a70414da3dd2e82d1c",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/2-T-cap-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/2-T-cap.csv",
+      "MAELSTROM_DIAG_CAP_US": "42000"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 2391.055201299,
+    "run_ended_mono_s": 2437.817790437,
+    "run_started_epoch_ns": 1794743346297106503,
+    "window_observed_after_s": 1.5303902209998341,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 15.31151512867272,
+    "worker_clock_accepted_steps_per_s": 15.522163053534785,
+    "accepted_steps_per_s": 15.519436217562658,
+    "exact_steps_200_600_per_s": 15.436826096890607,
+    "host_present_calls_per_s": 23.729718603628065,
+    "frame_interval_ms": {
+      "mean": 42.14124982700422,
+      "p50": 42.08666199999911,
+      "p95": 45.550721499999725,
+      "p99": 46.892194600000884,
+      "worst": 55.45270600000052,
+      "samples": 711
+    },
+    "redraw_ms": {
+      "mean": 18.25657476264045,
+      "p50": 17.8400385,
+      "p95": 20.948763349999997,
+      "p99": 22.98601045999999,
+      "worst": 31.000659,
+      "samples": 712
+    },
+    "consumed_observations_per_s": 15.519436217562658,
+    "reused_frames": 246,
+    "coalesced_observations": 0
+  },
+  {
+    "gpu_sampler_1hz": false,
+    "minimal_rendering_intervention": true,
+    "mode": "minimal-confirm",
+    "pair": 3,
+    "condition": "C-cap",
+    "variant": "control",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/minimal-control-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "40fb46449c0456e2ad62b47505dc6fbdcf1310810c9a5d173394ec1833c5f82f",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/3-C-cap-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/3-C-cap.csv",
+      "MAELSTROM_DIAG_CAP_US": "42000"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 2488.366092969,
+    "run_ended_mono_s": 2535.128480549,
+    "run_started_epoch_ns": 1794743443607998574,
+    "window_observed_after_s": 1.5304304900000716,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 16.109188238543148,
+    "worker_clock_accepted_steps_per_s": 16.112746182858924,
+    "accepted_steps_per_s": 16.09559998951606,
+    "exact_steps_200_600_per_s": 16.098568319904594,
+    "host_present_calls_per_s": 23.642499569662597,
+    "frame_interval_ms": {
+      "mean": 42.296712200564976,
+      "p50": 42.163376500003125,
+      "p95": 44.62887704999847,
+      "p99": 51.70508624000107,
+      "worst": 55.92774400000167,
+      "samples": 708
+    },
+    "redraw_ms": {
+      "mean": 37.62982220169253,
+      "p50": 37.338994,
+      "p95": 39.794177,
+      "p99": 47.43676823999988,
+      "worst": 51.077783000000004,
+      "samples": 709
+    },
+    "consumed_observations_per_s": 16.09559998951606,
+    "reused_frames": 226,
+    "coalesced_observations": 0
+  },
+  {
+    "gpu_sampler_1hz": false,
+    "minimal_rendering_intervention": true,
+    "mode": "minimal-confirm",
+    "pair": 3,
+    "condition": "T-cap",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/minimal-candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "af20ac86b2a7f6debfa073d863830c2f1466229a096886a70414da3dd2e82d1c",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/3-T-cap-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/3-T-cap.csv",
+      "MAELSTROM_DIAG_CAP_US": "42000"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 2439.63394156,
+    "run_ended_mono_s": 2486.34718404,
+    "run_started_epoch_ns": 1794743394875847266,
+    "window_observed_after_s": 1.5320515959997465,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 13.400646491775179,
+    "worker_clock_accepted_steps_per_s": 13.649784987845981,
+    "accepted_steps_per_s": 13.649594669656242,
+    "exact_steps_200_600_per_s": 13.839899762541329,
+    "host_present_calls_per_s": 23.72826848441464,
+    "frame_interval_ms": {
+      "mean": 42.143825229254574,
+      "p50": 42.16124199999882,
+      "p95": 45.06230900000041,
+      "p99": 47.18338340000033,
+      "worst": 55.25452200000558,
+      "samples": 711
+    },
+    "redraw_ms": {
+      "mean": 18.35318697752809,
+      "p50": 18.0858335,
+      "p95": 20.722502549999998,
+      "p99": 23.75833782,
+      "worst": 31.354989,
+      "samples": 712
+    },
+    "consumed_observations_per_s": 13.649594669656242,
+    "reused_frames": 302,
+    "coalesced_observations": 0
+  },
+  {
+    "gpu_sampler_1hz": false,
+    "minimal_rendering_intervention": true,
+    "mode": "minimal-confirm",
+    "pair": 4,
+    "condition": "C-cap",
+    "variant": "control",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/minimal-control-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "40fb46449c0456e2ad62b47505dc6fbdcf1310810c9a5d173394ec1833c5f82f",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/4-C-cap-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/4-C-cap.csv",
+      "MAELSTROM_DIAG_CAP_US": "42000"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 2537.346853644,
+    "run_ended_mono_s": 2584.109618945,
+    "run_started_epoch_ns": 1794743492588758939,
+    "window_observed_after_s": 1.5291415970000344,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 14.15610783817179,
+    "worker_clock_accepted_steps_per_s": 14.081499571483702,
+    "accepted_steps_per_s": 14.121662414081767,
+    "exact_steps_200_600_per_s": 13.958932909902748,
+    "host_present_calls_per_s": 23.636257657612035,
+    "frame_interval_ms": {
+      "mean": 42.307882004237285,
+      "p50": 42.21855150000131,
+      "p95": 44.60461664999995,
+      "p99": 46.99762457999946,
+      "worst": 72.62334400000015,
+      "samples": 708
+    },
+    "redraw_ms": {
+      "mean": 38.029457291960505,
+      "p50": 37.742449,
+      "p95": 40.059082200000006,
+      "p99": 42.77544071999999,
+      "worst": 67.859275,
+      "samples": 709
+    },
+    "consumed_observations_per_s": 14.121662414081767,
+    "reused_frames": 285,
+    "coalesced_observations": 0
+  },
+  {
+    "gpu_sampler_1hz": false,
+    "minimal_rendering_intervention": true,
+    "mode": "minimal-confirm",
+    "pair": 4,
+    "condition": "T-cap",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/minimal-candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "af20ac86b2a7f6debfa073d863830c2f1466229a096886a70414da3dd2e82d1c",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/4-T-cap-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-confirm/4-T-cap.csv",
+      "MAELSTROM_DIAG_CAP_US": "42000"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 2585.725866356,
+    "run_ended_mono_s": 2632.492667648,
+    "run_started_epoch_ns": 1794743540967771891,
+    "window_observed_after_s": 1.5330455849998543,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 13.14674993132105,
+    "worker_clock_accepted_steps_per_s": 13.426243342168965,
+    "accepted_steps_per_s": 13.415196285837869,
+    "exact_steps_200_600_per_s": 13.53352244925352,
+    "host_present_calls_per_s": 23.726877013011755,
+    "frame_interval_ms": {
+      "mean": 42.14629676933895,
+      "p50": 42.179056000001935,
+      "p95": 43.745793500001184,
+      "p99": 46.28491629999906,
+      "worst": 63.64784200000173,
+      "samples": 711
+    },
+    "redraw_ms": {
+      "mean": 18.140983691011236,
+      "p50": 17.9631255,
+      "p95": 19.7572562,
+      "p99": 22.172982669999996,
+      "worst": 38.398688,
+      "samples": 712
+    },
+    "consumed_observations_per_s": 13.415196285837869,
+    "reused_frames": 309,
+    "coalesced_observations": 0
+  },
+  {
+    "gpu_sampler_1hz": false,
+    "minimal_rendering_intervention": true,
+    "mode": "minimal-mechanism",
+    "pair": 0,
+    "condition": "T-cap-no-particles",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/minimal-candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "af20ac86b2a7f6debfa073d863830c2f1466229a096886a70414da3dd2e82d1c",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-mechanism/0-T-cap-no-particles-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-mechanism/0-T-cap-no-particles.csv",
+      "MAELSTROM_DIAG_CAP_US": "22000",
+      "MAELSTROM_DIAG_OMIT_PARTICLES": "1"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 2754.703629418,
+    "run_ended_mono_s": 2801.246204535,
+    "run_started_epoch_ns": 1794743709945534912,
+    "window_observed_after_s": 1.3099021579996588,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 16.076127878528922,
+    "worker_clock_accepted_steps_per_s": 16.08496211059313,
+    "accepted_steps_per_s": 16.109994150627227,
+    "exact_steps_200_600_per_s": 16.074322526795555,
+    "host_present_calls_per_s": 45.0946420116936,
+    "frame_interval_ms": {
+      "mean": 22.175583514792898,
+      "p50": 22.184387499998515,
+      "p95": 23.53599605000003,
+      "p99": 28.118106590000032,
+      "worst": 32.74779299999864,
+      "samples": 1352
+    },
+    "redraw_ms": {
+      "mean": 16.188550402808573,
+      "p50": 15.957303999999999,
+      "p95": 17.697547999999994,
+      "p99": 22.6689456,
+      "worst": 26.90215,
+      "samples": 1353
+    },
+    "consumed_observations_per_s": 16.109994150627227,
+    "reused_frames": 869,
+    "coalesced_observations": 0
+  },
+  {
+    "gpu_sampler_1hz": false,
+    "minimal_rendering_intervention": true,
+    "mode": "minimal-mechanism",
+    "pair": 0,
+    "condition": "T-cap",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/minimal-candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "af20ac86b2a7f6debfa073d863830c2f1466229a096886a70414da3dd2e82d1c",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-mechanism/0-T-cap-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-mechanism/0-T-cap.csv",
+      "MAELSTROM_DIAG_CAP_US": "22000"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 2705.916862055,
+    "run_ended_mono_s": 2752.682698668,
+    "run_started_epoch_ns": 1794743661158767399,
+    "window_observed_after_s": 1.5340972310000325,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 15.235341472275827,
+    "worker_clock_accepted_steps_per_s": 15.274277089991887,
+    "accepted_steps_per_s": 15.277809174704162,
+    "exact_steps_200_600_per_s": 15.235893334601805,
+    "host_present_calls_per_s": 45.13291662308893,
+    "frame_interval_ms": {
+      "mean": 22.15677768736142,
+      "p50": 22.2106679999996,
+      "p95": 25.79385939999952,
+      "p99": 26.521540919996767,
+      "worst": 31.93856200000056,
+      "samples": 1353
+    },
+    "redraw_ms": {
+      "mean": 17.94228153914328,
+      "p50": 17.331637,
+      "p95": 20.8260393,
+      "p99": 21.566207040000002,
+      "worst": 27.061901,
+      "samples": 1354
+    },
+    "consumed_observations_per_s": 15.277809174704162,
+    "reused_frames": 895,
+    "coalesced_observations": 0
+  },
+  {
+    "gpu_sampler_1hz": false,
+    "minimal_rendering_intervention": true,
+    "mode": "minimal-mechanism",
+    "pair": 1,
+    "condition": "T-cap-no-particles",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/minimal-candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "af20ac86b2a7f6debfa073d863830c2f1466229a096886a70414da3dd2e82d1c",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-mechanism/1-T-cap-no-particles-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-mechanism/1-T-cap-no-particles.csv",
+      "MAELSTROM_DIAG_CAP_US": "22000",
+      "MAELSTROM_DIAG_OMIT_PARTICLES": "1"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 2803.267039985,
+    "run_ended_mono_s": 2850.048087584,
+    "run_started_epoch_ns": 1794743758508945310,
+    "window_observed_after_s": 1.5498425040000257,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 16.04255532330831,
+    "worker_clock_accepted_steps_per_s": 16.034952529855943,
+    "accepted_steps_per_s": 16.04104911645687,
+    "exact_steps_200_600_per_s": 16.032358638507937,
+    "host_present_calls_per_s": 45.155053022209145,
+    "frame_interval_ms": {
+      "mean": 22.14591575184638,
+      "p50": 22.210968999999636,
+      "p95": 23.838054100002278,
+      "p99": 26.241532549999473,
+      "worst": 30.044000000003734,
+      "samples": 1354
+    },
+    "redraw_ms": {
+      "mean": 16.328896839852398,
+      "p50": 16.101366,
+      "p95": 18.245953,
+      "p99": 20.54337448000001,
+      "worst": 24.040969,
+      "samples": 1355
+    },
+    "consumed_observations_per_s": 16.04104911645687,
+    "reused_frames": 873,
+    "coalesced_observations": 0
+  },
+  {
+    "gpu_sampler_1hz": false,
+    "minimal_rendering_intervention": true,
+    "mode": "minimal-mechanism",
+    "pair": 1,
+    "condition": "T-cap",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/minimal-candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "af20ac86b2a7f6debfa073d863830c2f1466229a096886a70414da3dd2e82d1c",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-mechanism/1-T-cap-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-mechanism/1-T-cap.csv",
+      "MAELSTROM_DIAG_CAP_US": "22000"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 2851.665910022,
+    "run_ended_mono_s": 2898.209213815,
+    "run_started_epoch_ns": 1794743806907815387,
+    "window_observed_after_s": 1.31086019400027,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 15.160802571115049,
+    "worker_clock_accepted_steps_per_s": 15.175244432102913,
+    "accepted_steps_per_s": 15.216570550127619,
+    "exact_steps_200_600_per_s": 15.135688216417888,
+    "host_present_calls_per_s": 45.14916656649708,
+    "frame_interval_ms": {
+      "mean": 22.14880309090909,
+      "p50": 22.141176999999956,
+      "p95": 25.803245399999497,
+      "p99": 26.46538895999811,
+      "worst": 30.88242500000149,
+      "samples": 1353
+    },
+    "redraw_ms": {
+      "mean": 18.218644988921714,
+      "p50": 17.6521185,
+      "p95": 21.17466735,
+      "p99": 21.801060890000002,
+      "worst": 26.160306000000002,
+      "samples": 1354
+    },
+    "consumed_observations_per_s": 15.216570550127619,
+    "reused_frames": 897,
+    "coalesced_observations": 0
+  },
+  {
+    "gpu_sampler_1hz": false,
+    "minimal_rendering_intervention": true,
+    "mode": "minimal-mechanism",
+    "pair": 2,
+    "condition": "T-cap-no-particles",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/minimal-candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "af20ac86b2a7f6debfa073d863830c2f1466229a096886a70414da3dd2e82d1c",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-mechanism/2-T-cap-no-particles-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-mechanism/2-T-cap-no-particles.csv",
+      "MAELSTROM_DIAG_CAP_US": "22000",
+      "MAELSTROM_DIAG_OMIT_PARTICLES": "1"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 2948.989173547,
+    "run_ended_mono_s": 2995.751659907,
+    "run_started_epoch_ns": 1794743904231078812,
+    "window_observed_after_s": 1.5280940309999096,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 15.594357727084708,
+    "worker_clock_accepted_steps_per_s": 15.516749488319183,
+    "accepted_steps_per_s": 15.54540909106048,
+    "exact_steps_200_600_per_s": 15.515324923299502,
+    "host_present_calls_per_s": 45.001624171331734,
+    "frame_interval_ms": {
+      "mean": 22.22142019125278,
+      "p50": 22.211670000000794,
+      "p95": 24.621885399998433,
+      "p99": 29.329896240000863,
+      "worst": 32.11859299999986,
+      "samples": 1349
+    },
+    "redraw_ms": {
+      "mean": 16.892323975555556,
+      "p50": 16.461382,
+      "p95": 19.620856949999997,
+      "p99": 24.377234169999998,
+      "worst": 29.939117,
+      "samples": 1350
+    },
+    "consumed_observations_per_s": 15.54540909106048,
+    "reused_frames": 883,
+    "coalesced_observations": 0
+  },
+  {
+    "gpu_sampler_1hz": false,
+    "minimal_rendering_intervention": true,
+    "mode": "minimal-mechanism",
+    "pair": 2,
+    "condition": "T-cap",
+    "variant": "candidate",
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/minimal-candidate-target/release/maelstrom",
+      "view",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/normal/normal-1048576.toml",
+      "--backend",
+      "cuda",
+      "--device",
+      "0",
+      "--block-size",
+      "128",
+      "--numerical-mode",
+      "scene",
+      "--steps",
+      "1000000",
+      "--render-config",
+      "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/inputs/render.toml",
+      "--width",
+      "960",
+      "--height",
+      "540",
+      "--fit-camera"
+    ],
+    "binary_sha256": "af20ac86b2a7f6debfa073d863830c2f1466229a096886a70414da3dd2e82d1c",
+    "environment_overrides": {
+      "MAELSTROM_WINDOW_BACKEND": "x11",
+      "MAELSTROM_PARTICLE_RENDERER": "impostor",
+      "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-mechanism/2-T-cap-accepted.csv",
+      "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/viewer-causal-validation-v1/evidence/minimal-mechanism/2-T-cap.csv",
+      "MAELSTROM_DIAG_CAP_US": "22000"
+    },
+    "exit": 0,
+    "measurement_window_s": [
+      10,
+      40
+    ],
+    "run_started_mono_s": 2900.220597438,
+    "run_ended_mono_s": 2946.977852862,
+    "run_started_epoch_ns": 1794743855462502763,
+    "window_observed_after_s": 1.52551369899993,
+    "window_geometry": "window 4194306 drawable 960 540\n",
+    "ordinary_unmodified_executable": false,
+    "qualified": true,
+    "equal_steps_200_500_per_s": 15.187376174759178,
+    "worker_clock_accepted_steps_per_s": 15.20747699977428,
+    "accepted_steps_per_s": 15.216854457843061,
+    "exact_steps_200_600_per_s": 15.161376298453986,
+    "host_present_calls_per_s": 45.116638655710126,
+    "frame_interval_ms": {
+      "mean": 22.164771795857988,
+      "p50": 22.179539999998,
+      "p95": 25.849915449999372,
+      "p99": 26.773702169998437,
+      "worst": 33.53574300000162,
+      "samples": 1352
+    },
+    "redraw_ms": {
+      "mean": 18.071233548410937,
+      "p50": 17.430008,
+      "p95": 20.9357424,
+      "p99": 22.728819000000016,
+      "worst": 28.629565,
+      "samples": 1353
+    },
+    "consumed_observations_per_s": 15.216854457843061,
+    "reused_frames": 896,
+    "coalesced_observations": 0
+  }
+]

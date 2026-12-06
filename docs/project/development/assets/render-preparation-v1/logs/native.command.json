@@ -1,0 +1,23 @@
+{
+  "command": [
+    "c++",
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/usr/local/cuda/include",
+    "tests/native/tests.cpp",
+    "-ldl",
+    "-o",
+    "/tmp/maelstrom-render-preparation-v1/native-tests"
+  ],
+  "cwd": "/tmp/maelstrom-render-preparation-v1/candidate",
+  "environment_overrides": {
+    "MAELSTROM_WINDOW_BACKEND": "x11",
+    "CUDA_HOME": "/usr/local/cuda",
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_TARGET_DIR": "/tmp/maelstrom-render-preparation-v1/candidate-target"
+  },
+  "exit": 0
+}

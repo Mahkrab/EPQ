@@ -1,0 +1,11 @@
+COMMAND ["/usr/local/cuda/bin/compute-sanitizer", "--tool", "memcheck", "--error-exitcode", "99", "/home/oliver/.local/share/maelstrom-experiments/accepted-state-v1/candidate/target/debug/deps/maelstrom-b83655845c935c7f", "cuda::solver::residency_tests::", "--ignored", "--test-threads=1"]
+========= COMPUTE-SANITIZER
+
+running 3 tests
+test cuda::solver::residency_tests::hardware_host_allocation_failures_preserve_accepted_vectors_and_retry ... ok
+test cuda::solver::residency_tests::hardware_host_staging_and_snapshot_spare_reuse_without_touching_accepted_state ... ok
+test cuda::solver::residency_tests::hardware_resident_inputs_promote_after_acceptance_and_survive_retry ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 80 filtered out; finished in 8.55s
+
+========= ERROR SUMMARY: 0 errors

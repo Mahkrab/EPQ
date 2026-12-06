@@ -1,0 +1,510 @@
+diff --git a/examples/compact_grid_step_bench.rs b/examples/compact_grid_step_bench.rs
+index 976f68a..d230622 100644
+--- a/examples/compact_grid_step_bench.rs
++++ b/examples/compact_grid_step_bench.rs
+@@ -65,10 +65,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
+         let _ = simulation.step()?;
+     }
+     let profile = std::env::var_os("MAELSTROM_GRID_BENCH_PROFILE").is_some();
++    let mut outcomes = Vec::new();
+     let mut times = Vec::new();
+     let mut stage_times = Vec::new();
+     for _ in 0..steps {
+-        let (_, measurement) = simulation.step_measured_with_cancellation(profile, || false)?;
++        let (outcome, measurement) =
++            simulation.step_measured_with_cancellation(profile, || false)?;
++        outcomes.push(outcome);
+         times.push(measurement.total_s);
+         stage_times.push(measurement.stages);
+     }
+@@ -89,12 +92,30 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
+         }
+     }
+     let digest: String = hash.finalize().iter().map(|b| format!("{b:02x}")).collect();
++    let mut diagnostics = Sha256::new();
++    for outcome in outcomes {
++        diagnostics.update(outcome.completed_steps.to_le_bytes());
++        diagnostics.update(outcome.cfl.maximum_speed.to_bits().to_le_bytes());
++        match outcome.cfl.limit {
++            maelstrom::diagnostics::CflLimit::Unbounded => diagnostics.update([0]),
++            maelstrom::diagnostics::CflLimit::Finite(value) => {
++                diagnostics.update([1]);
++                diagnostics.update(value.to_bits().to_le_bytes());
++            }
++        }
++        diagnostics.update([u8::from(outcome.cfl.warning)]);
++    }
++    let diagnostics_digest: String = diagnostics
++        .finalize()
++        .iter()
++        .map(|b| format!("{b:02x}"))
++        .collect();
+     println!(
+         "{}",
+         serde_json::json!({
+             "policy": std::env::var("MAELSTROM_CUDA_SPATIAL_INDEX").unwrap_or_else(|_| "grid".into()),
+             "particles": count, "distribution": args[2], "warmup_steps": warmup, "steps_s": times, "stage_times": stage_times,
+-            "accepted_state_sha256": digest, "solver_iterations": config.numerical.solver_iterations,
++            "accepted_state_sha256": digest, "diagnostics_sha256": diagnostics_digest, "solver_iterations": config.numerical.solver_iterations,
+             "timestep_s": config.numerical.fixed_timestep_s, "support_radius_m": config.derived.support_radius_m,
+             "source_sha256": env!("MAELSTROM_EXPORT_SOURCE"),
+         })
+diff --git a/src/cuda/native.rs b/src/cuda/native.rs
+index 9695649..e301d49 100644
+--- a/src/cuda/native.rs
++++ b/src/cuda/native.rs
+@@ -204,6 +204,28 @@ impl Context {
+         offset: usize,
+         count: usize,
+     ) -> Result<Vec<T>, CudaError> {
++        let mut values = Vec::new();
++        self.download_into_at(slot, offset, count, &mut values)?;
++        Ok(values)
++    }
++
++    /// Reuses initialised host storage; the synchronous bridge never retains it.
++    pub(super) fn download_into<T: Transfer>(
++        &mut self,
++        slot: u32,
++        count: usize,
++        values: &mut Vec<T>,
++    ) -> Result<(), CudaError> {
++        self.download_into_at(slot, 0, count, values)
++    }
++
++    fn download_into_at<T: Transfer>(
++        &mut self,
++        slot: u32,
++        offset: usize,
++        count: usize,
++        values: &mut Vec<T>,
++    ) -> Result<(), CudaError> {
+         let offset = offset
+             .checked_mul(size_of::<T>())
+             .filter(|&n| n <= isize::MAX as usize)
+@@ -212,15 +234,12 @@ impl Context {
+             .checked_mul(size_of::<T>())
+             .filter(|&n| n <= isize::MAX as usize)
+             .ok_or(CudaError::Capacity)?;
+-        let mut values = Vec::new();
+-        values
+-            .try_reserve_exact(count)
+-            .map_err(|_| CudaError::HostAllocation)?;
+-        values.resize(count, T::default());
++        prepare_download(values, count)?;
+         let handle = self.handle.ok_or(CudaError::Poisoned)?;
+         // SAFETY: Action two writes only the allocated, initialised plain-number
+         // slice and finishes before returning. Native code checks offset and length
+-        // against slot capacity before forming the device address.
++        // against slot capacity before forming the device address. Failed copies
++        // leave only private staging modified; it is overwritten before reuse.
+         unsafe {
+             maelstrom_cuda_storage(
+                 handle.as_ptr(),
+@@ -231,8 +250,7 @@ impl Context {
+                 offset,
+             )
+         }
+-        .result()?;
+-        Ok(values)
++        .result()
+     }
+ 
+     pub(super) fn launch(
+@@ -483,3 +501,67 @@ mod tests {
+         assert_eq!(Status { code: 0, stage: 0 }.result(), Ok(()));
+     }
+ }
++
++/// Keeps allocation failure recoverable and leaves existing storage intact.
++pub(super) fn reserve_host<T>(values: &mut Vec<T>, additional: usize) -> Result<(), CudaError> {
++    #[cfg(test)]
++    if additional > values.capacity().saturating_sub(values.len()) {
++        FAIL_HOST_RESERVE.with(|fail| {
++            if let Some(remaining) = fail.get() {
++                fail.set(remaining.checked_sub(1));
++                if remaining == 0 {
++                    return Err(CudaError::HostAllocation);
++                }
++            }
++            Ok(())
++        })?;
++    }
++    values
++        .try_reserve_exact(additional)
++        .map_err(|_| CudaError::HostAllocation)
++}
++
++#[cfg(test)]
++thread_local! {
++    pub(super) static FAIL_HOST_RESERVE: std::cell::Cell<Option<usize>> = const { std::cell::Cell::new(None) };
++}
++
++// Reserve before changing length so failed growth preserves existing contents.
++fn prepare_download<T: Transfer>(values: &mut Vec<T>, count: usize) -> Result<(), CudaError> {
++    if count > values.len() {
++        reserve_host(values, count - values.len())?;
++    }
++    values.resize(count, T::default());
++    Ok(())
++}
++
++#[cfg(test)]
++mod host_staging_tests {
++    use super::*;
++
++    #[test]
++    fn reuse_growth_empty_and_failed_growth_preserve_storage() {
++        let mut values = Vec::<u32>::new();
++        prepare_download(&mut values, 0).unwrap();
++        prepare_download(&mut values, 1).unwrap();
++        values[0] = 0xdeadbeef;
++        let pointer = values.as_ptr();
++        prepare_download(&mut values, 1).unwrap();
++        assert_eq!(values.as_ptr(), pointer);
++        assert_eq!(values, [0xdeadbeef]);
++        prepare_download(&mut values, 1_048_576).unwrap();
++        assert_eq!(values[0], 0xdeadbeef);
++        let pointer = values.as_ptr();
++        let capacity = values.capacity();
++        assert!(matches!(
++            prepare_download(&mut values, usize::MAX),
++            Err(CudaError::HostAllocation)
++        ));
++        assert_eq!(values.as_ptr(), pointer);
++        assert_eq!(values.capacity(), capacity);
++        assert_eq!(values.len(), 1_048_576);
++        assert_eq!(values[0], 0xdeadbeef);
++        prepare_download(&mut values, 0).unwrap();
++        assert_eq!(values.capacity(), capacity);
++    }
++}
+diff --git a/src/cuda/solver.rs b/src/cuda/solver.rs
+index 38099f3..2488a38 100644
+--- a/src/cuda/solver.rs
++++ b/src/cuda/solver.rs
+@@ -60,6 +60,9 @@ pub(crate) struct CudaSolver {
+     index_capacity: usize,
+     resident: bool,
+     force_sorted: bool,
++    host_positions: Vec<[f32; 3]>,
++    host_velocities: Vec<u32>,
++    host_particles: Vec<Particle>,
+ }
+ 
+ pub(crate) struct CudaStepOutput {
+@@ -274,6 +277,9 @@ impl CudaSolver {
+             neighbour_capacity: 0,
+             index_capacity: 0,
+             resident: false,
++            host_positions: Vec::new(),
++            host_velocities: Vec::new(),
++            host_particles: Vec::new(),
+             force_sorted: std::env::var_os("MAELSTROM_CUDA_SPATIAL_INDEX").as_deref()
+                 == Some(std::ffi::OsStr::new("sort")),
+         })
+@@ -312,6 +318,11 @@ impl CudaSolver {
+         self.context.inner.accept()
+     }
+ 
++    /// Called only after device promotion and host snapshot replacement succeed.
++    pub(crate) fn recycle_host_particles(&mut self, particles: Vec<Particle>) {
++        self.host_particles = particles;
++    }
++
+     fn operation(&mut self, s: Settings, operation: u32) -> Result<(), StepError> {
+         if operation == 2 || operation == 3 {
+             self.reserve_index(s)?;
+@@ -526,7 +537,9 @@ impl CudaSolver {
+             check_cancellation(cancelled)?;
+             self.operation(s, 15)?;
+         }
+-        let positions: Vec<[f32; 3]> = self.context.inner.download(2, particles.len())?;
++        self.context
++            .inner
++            .download_into(2, particles.len(), &mut self.host_positions)?;
+         // The trailer is initialized by projection, survives velocity effects,
+         // and returns in the same completed copy as the numerical velocities.
+         let words = particles
+@@ -534,7 +547,10 @@ impl CudaSolver {
+             .checked_mul(3)
+             .and_then(|n| n.checked_add(if particles.is_empty() { 0 } else { 4 }))
+             .ok_or(CudaError::Capacity)?;
+-        let velocities: Vec<u32> = self.context.inner.download(3, words)?;
++        self.context
++            .inner
++            .download_into(3, words, &mut self.host_velocities)?;
++        let velocities = &self.host_velocities;
+         let planes_checked = if particles.is_empty() {
+             true
+         } else {
+@@ -549,15 +565,24 @@ impl CudaSolver {
+                 f32::from_bits(v[2]),
+             ]
+         });
+-        let output = host_values(particles.iter().zip(positions).zip(velocities).map(
+-            |((old, p), v)| Particle {
+-                identity: old.identity,
+-                position_m: vector(p),
+-                velocity_m_s: vector(v),
+-            },
+-        ))?;
++        // The spare is never publicly observable. Failed allocation leaves it
++        // intact; failed attempts cannot modify the accepted snapshot.
++        let additional = particles.len().saturating_sub(self.host_particles.len());
++        super::native::reserve_host(&mut self.host_particles, additional)?;
++        self.host_particles.clear();
++        self.host_particles.extend(
++            particles
++                .iter()
++                .zip(&self.host_positions)
++                .zip(velocities)
++                .map(|((old, &p), v)| Particle {
++                    identity: old.identity,
++                    position_m: vector(p),
++                    velocity_m_s: vector(v),
++                }),
++        );
+         Ok(CudaStepOutput {
+-            particles: output,
++            particles: std::mem::take(&mut self.host_particles),
+             cfl,
+             planes_checked,
+         })
+diff --git a/src/simulation/mod.rs b/src/simulation/mod.rs
+index 1bd2d81..30ee393 100644
+--- a/src/simulation/mod.rs
++++ b/src/simulation/mod.rs
+@@ -302,10 +302,14 @@ impl Simulation {
+             }
+             check_cancellation(cancelled)?;
+             cuda.accept()?;
+-            self.accepted = Snapshot {
+-                completed_steps,
+-                particles,
+-            };
++            let previous = std::mem::replace(
++                &mut self.accepted,
++                Snapshot {
++                    completed_steps,
++                    particles,
++                },
++            );
++            cuda.recycle_host_particles(previous.particles);
+             clock.mark(Stage::Acceptance);
+             return Ok(StepOutcome {
+                 completed_steps,
+diff --git a/tests/unit/cuda/residency_tests.rs b/tests/unit/cuda/residency_tests.rs
+index 4d64c53..82cec81 100644
+--- a/tests/unit/cuda/residency_tests.rs
++++ b/tests/unit/cuda/residency_tests.rs
+@@ -130,3 +130,143 @@ fn hardware_resident_inputs_promote_after_acceptance_and_survive_retry() {
+         }
+     }
+ }
++
++#[test]
++#[ignore = "requires an explicitly selected CUDA hardware test run"]
++fn hardware_host_staging_and_snapshot_spare_reuse_without_touching_accepted_state() {
++    let config = crate::config::resolve_effective_configuration(None, None, None).unwrap();
++    for count in [0, 1, 65_536, 1_048_576] {
++        let mut particles: Vec<_> = (0..count)
++            .map(|i| Particle {
++                identity: i as u64,
++                position_m: Vec3::new((i % 1024) as f32, (i / 1024) as f32, 0.),
++                velocity_m_s: Vec3::ZERO,
++            })
++            .collect();
++        let mut gpu = CudaSolver::new(0, 128).unwrap();
++        let mut staging = None;
++        for _ in 0..4 {
++            let before = bits(&particles);
++            let spare_pointer = gpu.host_particles.as_ptr();
++            let spare_capacity = gpu.host_particles.capacity();
++            let output = gpu
++                .step(
++                    &config,
++                    &particles,
++                    &[],
++                    &mut || false,
++                    &mut StageClock::<false>::new(),
++                )
++                .unwrap();
++            assert_eq!(bits(&particles), before);
++            if spare_capacity >= count && count != 0 {
++                assert_eq!(output.particles.as_ptr(), spare_pointer);
++            }
++            let current = (
++                gpu.host_positions.as_ptr(),
++                gpu.host_velocities.as_ptr(),
++                gpu.host_positions.capacity(),
++                gpu.host_velocities.capacity(),
++            );
++            if let Some(previous) = staging {
++                assert_eq!(current, previous);
++            }
++            staging = Some(current);
++            gpu.accept().unwrap();
++            let old = std::mem::replace(&mut particles, output.particles);
++            gpu.recycle_host_particles(old);
++            let accepted = bits(&particles);
++            let spare_pointer = gpu.host_particles.as_ptr();
++            let result = gpu.step(
++                &config,
++                &particles,
++                &[],
++                &mut || true,
++                &mut StageClock::<false>::new(),
++            );
++            assert!(matches!(result, Err(StepError::Cancelled)));
++            assert_eq!(bits(&particles), accepted);
++            assert_eq!(gpu.host_particles.as_ptr(), spare_pointer);
++        }
++    }
++}
++
++#[test]
++#[ignore = "requires an explicitly selected CUDA hardware test run"]
++fn hardware_host_allocation_failures_preserve_accepted_vectors_and_retry() {
++    let config = crate::config::resolve_effective_configuration(None, None, None).unwrap();
++    let particles = vec![Particle {
++        identity: 17,
++        position_m: Vec3::ZERO,
++        velocity_m_s: Vec3::ZERO,
++    }];
++    for failure in 0..3 {
++        let mut gpu = CudaSolver::new(0, 128).unwrap();
++        crate::cuda::native::FAIL_HOST_RESERVE.with(|f| f.set(Some(failure)));
++        let result = gpu.step(
++            &config,
++            &particles,
++            &[],
++            &mut || false,
++            &mut StageClock::<false>::new(),
++        );
++        crate::cuda::native::FAIL_HOST_RESERVE.with(|f| f.set(None));
++        assert!(matches!(
++            result,
++            Err(StepError::Cuda(CudaError::HostAllocation))
++        ));
++        assert_eq!(
++            device_vectors(&mut gpu, 0, 1),
++            vec![array(particles[0].position_m).map(f32::to_bits)]
++        );
++        let retry = gpu
++            .step(
++                &config,
++                &particles,
++                &[],
++                &mut || false,
++                &mut StageClock::<false>::new(),
++            )
++            .unwrap();
++        gpu.accept().unwrap();
++        let mut control = CudaSolver::new(0, 128).unwrap();
++        let expected = control
++            .step(
++                &config,
++                &particles,
++                &[],
++                &mut || false,
++                &mut StageClock::<false>::new(),
++            )
++            .unwrap();
++        assert_eq!(bits(&retry.particles), bits(&expected.particles));
++        assert_eq!(retry.cfl, expected.cfl);
++        assert_eq!(retry.planes_checked, expected.planes_checked);
++
++        let mut simulation = Simulation::new_with_execution(
++            &config,
++            particles.clone(),
++            vec![],
++            crate::neighbours::SearchBackend::UniformGrid,
++            crate::execution::ExecutionMode::Cuda {
++                device: 0,
++                threads: 128,
++            },
++        )
++        .unwrap();
++        let before = simulation.snapshot().clone();
++        crate::cuda::native::FAIL_HOST_RESERVE.with(|f| f.set(Some(failure)));
++        let failed = simulation.step();
++        crate::cuda::native::FAIL_HOST_RESERVE.with(|f| f.set(None));
++        assert!(matches!(
++            failed,
++            Err(StepError::Cuda(CudaError::HostAllocation))
++        ));
++        assert_eq!(simulation.snapshot(), &before);
++        let _ = simulation.step().unwrap();
++        assert_eq!(
++            bits(simulation.snapshot().particles()),
++            bits(&expected.particles)
++        );
++    }
++}
+diff --git a/docs/accepted-state.md b/docs/accepted-state.md
+new file mode 100644
+index 0000000..61bcfe0
+--- /dev/null
++++ b/docs/accepted-state.md
+@@ -0,0 +1,60 @@
++# CUDA host acceptance storage
++
++The CUDA backend retains a complete synchronous host snapshot. `Simulation::snapshot`
++and `Snapshot::particles` remain infallible borrows; cloning still creates an independent
++checkpoint. Worker observations, headless clients, export and the viewer consume those
++host particles. Rendering converts positions to camera-relative centres and reads
++velocities for energy colours, then uploads its own wgpu buffer; worker observation
++clones and render packing stay outside solver step clocks. No CUDA operation is deferred into a snapshot query.
++
++`CudaSolver` owns reusable position (`[f32; 3]`) and velocity (`u32`) staging vectors.
++The velocity allocation includes the existing four-word containment trailer. Driver-only
++`cuMemcpyDtoH` completes before either vector is read or borrowed storage can move.
++The existing HostAccess boundary drains pending stream work before storage access.
++Checked velocity operations normally already completed it. No stream/event/ABI/kernel
++changes, extra observations, pinned allocations or new synchronization are introduced.
++
++A private `host_particles` vector holds the spare snapshot allocation. Packing reads
++staging by reference, copies the existing identities and preserves float bits. After
++packing, ownership moves into `CudaStepOutput`; Simulation runs the same ordered host
++validation, containment fallback and last cancellation poll. Device promotion remains
++before the infallible host replacement. Only then is the previous snapshot's vector
++returned to the solver. The public snapshot is never used as writable scratch.
++
++There are two particle allocations after successful warm-up, alternating accepted/spare,
++and two raw staging allocations. At fixed particle count, successful steady-state steps
++neither allocate nor free these four vectors. CPU backend storage is unchanged. The
++particle count is fixed by Simulation's public interface, so exact reservations are
++bounded by its count; geometric growth is unnecessary here. Reusable download helpers
++also handle growing/shrinking requests: reserve uses checked Vec arithmetic before
++changing length, and capacity is only changed by successful allocation. Existing elements
++are not initialised again at unchanged length. All types are plain Copy transfer types.
++
++Allocation failure returns the existing HostAllocation error before commit. A transfer
++failure may modify staging but cannot modify the current snapshot. Native uncertain-
++completion poisoning, completion-error priority and resource lifetime are unchanged.
++If validation/cancellation rejects a successfully materialised output, that private output
++can be dropped; retry may allocate a new spare. Retention guarantees steady-state reuse
++for successful steps, not zero allocation after arbitrary failures. No fallible operation
++is added after device promotion. No background destruction/threading is used.
++
++Build and test from this repository on a CUDA machine:
++
++```sh
++CUDA_HOME=/usr/local/cuda cargo clippy --locked --offline --features cuda --all-targets -- -D warnings
++CUDA_HOME=/usr/local/cuda cargo test --locked --offline --features cuda --lib cuda:: -- --include-ignored --test-threads=1
++CUDA_HOME=/usr/local/cuda cargo test --locked --offline --features cuda --test cuda_boundary --test cuda_execution -- --include-ignored
++MAELSTROM_CUDA_SPATIAL_INDEX=sort CUDA_HOME=/usr/local/cuda cargo test --locked --offline --features cuda --lib cuda:: -- --include-ignored --test-threads=1
++```
++
++The focused host-storage checks are in native.rs and residency_tests.rs. The test-only
++thread-local allocation hook fails a selected growing reservation without changing the
++production allocator. Native Driver-injection tests continue to own transfer/completion,
++poisoning, allocation recovery and failure-priority checks.
++
++The EPQ `accepted-state-v1` evidence package owns measured attribution, independent
++control identities, benchmark results, rejected alternatives and limitations. Diagnostic
++instrumentation is applied only to isolated source exports; production has no timers,
++allocator tracing or environment switches for this change. The complete-step benchmark
++example hashes final state and diagnostic outcomes after timing. Its commands start
++new simulations, using the same short evolving lattices as compact-grid qualification.

@@ -1,0 +1,362 @@
+
+/home/mahkrab/.local/share/maelstrom-experiments/viewer-throughput-investigation-v1/candidate-maelstrom:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000005dd760 <maelstrom::application::worker::ActiveRun::step>:
+  5dd760:	push   %rbp
+  5dd761:	push   %r15
+  5dd763:	push   %r14
+  5dd765:	push   %r13
+  5dd767:	push   %r12
+  5dd769:	push   %rbx
+  5dd76a:	sub    $0x3b8,%rsp
+  5dd771:	xor    %eax,%eax
+  5dd773:	cmp    (%rdi),%rax
+  5dd776:	jno    5dd78a <maelstrom::application::worker::ActiveRun::step+0x2a>
+  5dd778:	add    $0x3b8,%rsp
+  5dd77f:	pop    %rbx
+  5dd780:	pop    %r12
+  5dd782:	pop    %r13
+  5dd784:	pop    %r14
+  5dd786:	pop    %r15
+  5dd788:	pop    %rbp
+  5dd789:	ret
+  5dd78a:	mov    %rsi,%r14
+  5dd78d:	mov    %rdi,%rbx
+  5dd790:	movabs $0x8000000000000000,%rbp
+  5dd79a:	lea    0x318(%rdi),%r15
+  5dd7a1:	call   *0x7bce49(%rip)        # d9a5f0 <_DYNAMIC+0x838>
+  5dd7a7:	mov    %rax,0x80(%rsp)
+  5dd7af:	mov    %edx,0x88(%rsp)
+  5dd7b6:	lea    0x90(%rsp),%rdi
+  5dd7be:	mov    %rbx,%rsi
+  5dd7c1:	mov    %r14,%rdx
+  5dd7c4:	mov    %r15,%rcx
+  5dd7c7:	call   58c2e0 <maelstrom::simulation::Simulation::step_with_cancellation>
+  5dd7cc:	movzbl 0x90(%rsp),%eax
+  5dd7d4:	cmp    $0xe,%al
+  5dd7d6:	jne    5dd805 <maelstrom::application::worker::ActiveRun::step+0xa5>
+  5dd7d8:	mov    0xa8(%rsp),%rax
+  5dd7e0:	mov    %rax,0x30(%rsp)
+  5dd7e5:	movupd 0x98(%rsp),%xmm0
+  5dd7ee:	movapd %xmm0,0x20(%rsp)
+  5dd7f4:	cmp    %rbp,0x2e8(%rbx)
+  5dd7fb:	jne    5dd86a <maelstrom::application::worker::ActiveRun::step+0x10a>
+  5dd7fd:	mov    $0x3b9aca00,%r14d
+  5dd803:	jmp    5dd87b <maelstrom::application::worker::ActiveRun::step+0x11b>
+  5dd805:	cmp    $0xc,%al
+  5dd807:	jne    5dd915 <maelstrom::application::worker::ActiveRun::step+0x1b5>
+  5dd80d:	movb   $0x5,0x20(%rsp)
+  5dd812:	movb   $0x5,0x330(%rbx)
+  5dd819:	mov    0x318(%rbx),%rdi
+  5dd820:	add    $0x10,%rdi
+  5dd824:	mov    $0x1,%r15b
+  5dd827:	lea    0x20(%rsp),%rsi
+  5dd82c:	call   6d7430 <maelstrom::application::SharedRun::update>
+  5dd831:	lea    0xd0(%rsp),%rdi
+  5dd839:	mov    $0x2e8,%edx
+  5dd83e:	mov    %rbx,%rsi
+  5dd841:	call   *0x7bc7f1(%rip)        # d9a038 <memcpy@GLIBC_2.14>
+  5dd847:	mov    %rbp,(%rbx)
+  5dd84a:	cmp    %rbp,0xd0(%rsp)
+  5dd852:	je     5dd778 <maelstrom::application::worker::ActiveRun::step+0x18>
+  5dd858:	lea    0xd0(%rsp),%rdi
+  5dd860:	call   5d9d20 <core::ptr::drop_in_place<maelstrom::simulation::Simulation>>
+  5dd865:	jmp    5dd778 <maelstrom::application::worker::ActiveRun::step+0x18>
+  5dd86a:	mov    $0x1,%r15b
+  5dd86d:	call   *0x7bcd7d(%rip)        # d9a5f0 <_DYNAMIC+0x838>
+  5dd873:	mov    %rax,0x68(%rsp)
+  5dd878:	mov    %edx,%r14d
+  5dd87b:	mov    $0x1,%r15b
+  5dd87e:	lea    0x80(%rsp),%rdi
+  5dd886:	call   *0x7bd13c(%rip)        # d9a9c8 <_DYNAMIC+0xc10>
+  5dd88c:	movq   %rax,%xmm0
+  5dd891:	punpckldq -0x559499(%rip),%xmm0        # 84400 <anon.0e0edc72c1e9894fe3cef1fe23ffbeb2.82.llvm.12830958228495614318+0x320>
+  5dd899:	subpd  -0x55a331(%rip),%xmm0        # 83570 <__abi_tag+0x83274>
+  5dd8a1:	movapd %xmm0,%xmm1
+  5dd8a5:	unpckhpd %xmm0,%xmm1
+  5dd8a9:	addsd  %xmm0,%xmm1
+  5dd8ad:	xorps  %xmm0,%xmm0
+  5dd8b0:	cvtsi2sd %edx,%xmm0
+  5dd8b4:	divsd  -0x554d2c(%rip),%xmm0        # 88b90 <anon.1ba5654383ac5d6ac00cee07bb36db46.139.llvm.14432218710278356410+0x18>
+  5dd8bc:	addsd  %xmm1,%xmm0
+  5dd8c0:	movsd  %xmm0,0x70(%rsp)
+  5dd8c6:	call   *0x7bcd24(%rip)        # d9a5f0 <_DYNAMIC+0x838>
+  5dd8cc:	mov    %rax,0x50(%rsp)
+  5dd8d1:	mov    %edx,0x58(%rsp)
+  5dd8d5:	mov    0x1e8(%rbx),%r13
+  5dd8dc:	mov    %r13,%r12
+  5dd8df:	shl    $0x5,%r12
+  5dd8e3:	mov    %r13,%rax
+  5dd8e6:	shr    $0x3b,%rax
+  5dd8ea:	setne  %al
+  5dd8ed:	lea    -0x8(%rbp),%rcx
+  5dd8f1:	cmp    %rcx,%r12
+  5dd8f4:	seta   %cl
+  5dd8f7:	or     %al,%cl
+  5dd8f9:	je     5dda5c <maelstrom::application::worker::ActiveRun::step+0x2fc>
+  5dd8ff:	xor    %ebp,%ebp
+  5dd901:	mov    %rbp,%rdi
+  5dd904:	mov    %r12,%rsi
+  5dd907:	mov    $0x1,%r15b
+  5dd90a:	call   *0x7bc710(%rip)        # d9a020 <_DYNAMIC+0x268>
+  5dd910:	jmp    5ddd8b <maelstrom::application::worker::ActiveRun::step+0x62b>
+  5dd915:	movupd 0x90(%rsp),%xmm0
+  5dd91e:	movupd 0xa0(%rsp),%xmm1
+  5dd927:	movupd 0xb0(%rsp),%xmm2
+  5dd930:	movapd %xmm2,0x40(%rsp)
+  5dd936:	movapd %xmm1,0x30(%rsp)
+  5dd93c:	movapd %xmm0,0x20(%rsp)
+  5dd942:	movq   $0x0,0x8(%rsp)
+  5dd94b:	movq   $0x1,0x10(%rsp)
+  5dd954:	movq   $0x0,0x18(%rsp)
+  5dd95d:	movq   $0x60000020,0x60(%rsp)
+  5dd966:	lea    0x8(%rsp),%rax
+  5dd96b:	mov    %rax,0x50(%rsp)
+  5dd970:	lea    0x76bb09(%rip),%rax        # d49480 <anon.87f3f8e92b411bcbe3c83d53ed306bbc.63.llvm.16413822107775770472+0x80>
+  5dd977:	mov    %rax,0x58(%rsp)
+  5dd97c:	lea    0x20(%rsp),%rdi
+  5dd981:	lea    0x50(%rsp),%r14
+  5dd986:	mov    %r14,%rsi
+  5dd989:	call   *0x7bd091(%rip)        # d9aa20 <_DYNAMIC+0xc68>
+  5dd98f:	test   %al,%al
+  5dd991:	jne    5ddd54 <maelstrom::application::worker::ActiveRun::step+0x5f4>
+  5dd997:	mov    0x18(%rsp),%rax
+  5dd99c:	mov    %rax,0xe0(%rsp)
+  5dd9a4:	movupd 0x8(%rsp),%xmm0
+  5dd9aa:	movapd %xmm0,0xd0(%rsp)
+  5dd9b3:	movb   $0x1,0x50(%rsp)
+  5dd9b8:	movb   $0x6,0x330(%rbx)
+  5dd9bf:	mov    0x318(%rbx),%rdi
+  5dd9c6:	add    $0x10,%rdi
+  5dd9ca:	mov    %r14,0xe8(%rsp)
+  5dd9d2:	lea    0xd0(%rsp),%rsi
+  5dd9da:	call   6d7990 <maelstrom::application::SharedRun::update>
+  5dd9df:	lea    0xd0(%rsp),%rdi
+  5dd9e7:	mov    $0x2e8,%edx
+  5dd9ec:	mov    %rbx,%rsi
+  5dd9ef:	call   *0x7bc643(%rip)        # d9a038 <memcpy@GLIBC_2.14>
+  5dd9f5:	mov    %rbp,(%rbx)
+  5dd9f8:	cmp    %rbp,0xd0(%rsp)
+  5dda00:	je     5dda0f <maelstrom::application::worker::ActiveRun::step+0x2af>
+  5dda02:	lea    0xd0(%rsp),%rdi
+  5dda0a:	call   5d9d20 <core::ptr::drop_in_place<maelstrom::simulation::Simulation>>
+  5dda0f:	movzbl 0x20(%rsp),%eax
+  5dda14:	lea    -0x6(%rax),%ecx
+  5dda17:	cmp    $0x6,%eax
+  5dda1a:	movzbl %cl,%edx
+  5dda1d:	mov    $0x2,%ecx
+  5dda22:	cmovae %edx,%ecx
+  5dda25:	cmp    $0x2,%cl
+  5dda28:	je     5ddc8a <maelstrom::application::worker::ActiveRun::step+0x52a>
+  5dda2e:	movzbl %cl,%eax
+  5dda31:	cmp    $0x1,%eax
+  5dda34:	jne    5dd778 <maelstrom::application::worker::ActiveRun::step+0x18>
+  5dda3a:	mov    0x28(%rsp),%rcx
+  5dda3f:	cmp    $0x5,%rcx
+  5dda43:	je     5ddd2e <maelstrom::application::worker::ActiveRun::step+0x5ce>
+  5dda49:	mov    $0x8,%eax
+  5dda4e:	cmp    $0x4,%ecx
+  5dda51:	je     5ddd3f <maelstrom::application::worker::ActiveRun::step+0x5df>
+  5dda57:	jmp    5dd778 <maelstrom::application::worker::ActiveRun::step+0x18>
+  5dda5c:	mov    %r14d,0x4(%rsp)
+  5dda61:	mov    0x1e0(%rbx),%r14
+  5dda68:	movupd 0x1e8(%rbx),%xmm0
+  5dda70:	movapd %xmm0,0xc0(%rsp)
+  5dda79:	test   %r12,%r12
+  5dda7c:	je     5ddc74 <maelstrom::application::worker::ActiveRun::step+0x514>
+  5dda82:	call   *0x7bc5a0(%rip)        # d9a028 <_DYNAMIC+0x270>
+  5dda88:	mov    $0x8,%ebp
+  5dda8d:	mov    $0x8,%esi
+  5dda92:	mov    %r12,%rdi
+  5dda95:	call   *0x7bc595(%rip)        # d9a030 <_DYNAMIC+0x278>
+  5dda9b:	test   %rax,%rax
+  5dda9e:	je     5dd901 <maelstrom::application::worker::ActiveRun::step+0x1a1>
+  5ddaa4:	mov    %rax,%r15
+  5ddaa7:	mov    %r13,%rbp
+  5ddaaa:	test   %r13,%r13
+  5ddaad:	je     5ddabe <maelstrom::application::worker::ActiveRun::step+0x35e>
+  5ddaaf:	mov    %r15,%rdi
+  5ddab2:	mov    %r14,%rsi
+  5ddab5:	mov    %r12,%rdx
+  5ddab8:	call   *0x7bc57a(%rip)        # d9a038 <memcpy@GLIBC_2.14>
+  5ddabe:	call   *0x7bc564(%rip)        # d9a028 <_DYNAMIC+0x270>
+  5ddac4:	mov    $0x30,%edi
+  5ddac9:	mov    $0x8,%esi
+  5ddace:	call   *0x7bc55c(%rip)        # d9a030 <_DYNAMIC+0x278>
+  5ddad4:	test   %rax,%rax
+  5ddad7:	je     5ddd7b <maelstrom::application::worker::ActiveRun::step+0x61b>
+  5ddadd:	mov    %rax,%r12
+  5ddae0:	movq   $0x1,(%rax)
+  5ddae7:	movq   $0x1,0x8(%rax)
+  5ddaef:	mov    %rbp,0x10(%rax)
+  5ddaf3:	mov    %r15,0x18(%rax)
+  5ddaf7:	movapd 0xc0(%rsp),%xmm0
+  5ddb00:	movupd %xmm0,0x20(%rax)
+  5ddb05:	mov    %rax,0x78(%rsp)
+  5ddb0a:	lea    0x50(%rsp),%rdi
+  5ddb0f:	call   *0x7bceb3(%rip)        # d9a9c8 <_DYNAMIC+0xc10>
+  5ddb15:	mov    0x4(%rsp),%r14d
+  5ddb1a:	movq   %rax,%xmm0
+  5ddb1f:	punpckldq -0x559727(%rip),%xmm0        # 84400 <anon.0e0edc72c1e9894fe3cef1fe23ffbeb2.82.llvm.12830958228495614318+0x320>
+  5ddb27:	subpd  -0x55a5bf(%rip),%xmm0        # 83570 <__abi_tag+0x83274>
+  5ddb2f:	movapd %xmm0,%xmm1
+  5ddb33:	unpckhpd %xmm0,%xmm1
+  5ddb37:	cvtsi2sd %edx,%xmm2
+  5ddb3b:	addsd  %xmm0,%xmm1
+  5ddb3f:	divsd  -0x554fb7(%rip),%xmm2        # 88b90 <anon.1ba5654383ac5d6ac00cee07bb36db46.139.llvm.14432218710278356410+0x18>
+  5ddb47:	addsd  %xmm1,%xmm2
+  5ddb4b:	movsd  %xmm2,0x8(%rsp)
+  5ddb51:	mov    0x30(%rsp),%rbp
+  5ddb56:	cmp    0x320(%rbx),%rbp
+  5ddb5d:	jne    5ddb66 <maelstrom::application::worker::ActiveRun::step+0x406>
+  5ddb5f:	movb   $0x4,0x330(%rbx)
+  5ddb66:	mov    0x318(%rbx),%rdi
+  5ddb6d:	add    $0x10,%rdi
+  5ddb71:	lea    0x330(%rbx),%rax
+  5ddb78:	mov    %rax,0xd0(%rsp)
+  5ddb80:	mov    %r12,0xd8(%rsp)
+  5ddb88:	lea    0x20(%rsp),%rax
+  5ddb8d:	mov    %rax,0xe0(%rsp)
+  5ddb95:	lea    0x70(%rsp),%rax
+  5ddb9a:	mov    %rax,0xe8(%rsp)
+  5ddba2:	lea    0x8(%rsp),%rax
+  5ddba7:	mov    %rax,0xf0(%rsp)
+  5ddbaf:	lea    0xd0(%rsp),%rsi
+  5ddbb7:	call   6d77e0 <maelstrom::application::SharedRun::update>
+  5ddbbc:	cmp    $0x3b9aca00,%r14d
+  5ddbc3:	mov    0x68(%rsp),%rcx
+  5ddbc8:	je     5ddcdb <maelstrom::application::worker::ActiveRun::step+0x57b>
+  5ddbce:	lea    0x2e8(%rbx),%r15
+  5ddbd5:	movabs $0x8000000000000000,%rax
+  5ddbdf:	cmp    %rax,(%r15)
+  5ddbe2:	je     5ddcdb <maelstrom::application::worker::ActiveRun::step+0x57b>
+  5ddbe8:	mov    %rcx,0xd0(%rsp)
+  5ddbf0:	mov    %r14d,0xd8(%rsp)
+  5ddbf8:	mov    0x2f8(%rbx),%r12
+  5ddbff:	cmp    $0xf4240,%r12
+  5ddc06:	jae    5ddcb9 <maelstrom::application::worker::ActiveRun::step+0x559>
+  5ddc0c:	mov    0x300(%rbx),%rsi
+  5ddc13:	mov    0x308(%rbx),%edx
+  5ddc19:	lea    0xd0(%rsp),%rdi
+  5ddc21:	call   *0x7bcfa9(%rip)        # d9abd0 <_DYNAMIC+0xe18>
+  5ddc27:	mov    %edx,%ecx
+  5ddc29:	mov    $0x3b9aca00,%edx
+  5ddc2e:	mul    %rdx
+  5ddc31:	mov    %rdx,%r14
+  5ddc34:	mov    %ecx,%r13d
+  5ddc37:	add    %rax,%r13
+  5ddc3a:	adc    $0x0,%r14
+  5ddc3e:	cmp    (%r15),%r12
+  5ddc41:	jne    5ddc4c <maelstrom::application::worker::ActiveRun::step+0x4ec>
+  5ddc43:	mov    %r15,%rdi
+  5ddc46:	call   *0x7bdb5c(%rip)        # d9b7a8 <_DYNAMIC+0x19f0>
+  5ddc4c:	mov    0x2f0(%rbx),%rax
+  5ddc53:	mov    %r12,%rcx
+  5ddc56:	shl    $0x5,%rcx
+  5ddc5a:	mov    %rbp,(%rax,%rcx,1)
+  5ddc5e:	mov    %r14,0x18(%rax,%rcx,1)
+  5ddc63:	mov    %r13,0x10(%rax,%rcx,1)
+  5ddc68:	inc    %r12
+  5ddc6b:	mov    %r12,0x2f8(%rbx)
+  5ddc72:	jmp    5ddcdb <maelstrom::application::worker::ActiveRun::step+0x57b>
+  5ddc74:	mov    $0x8,%r15d
+  5ddc7a:	xor    %ebp,%ebp
+  5ddc7c:	test   %r13,%r13
+  5ddc7f:	jne    5ddaaf <maelstrom::application::worker::ActiveRun::step+0x34f>
+  5ddc85:	jmp    5ddabe <maelstrom::application::worker::ActiveRun::step+0x35e>
+  5ddc8a:	or     $0x2,%eax
+  5ddc8d:	cmp    $0x3,%eax
+  5ddc90:	jne    5dd778 <maelstrom::application::worker::ActiveRun::step+0x18>
+  5ddc96:	mov    0x38(%rsp),%rsi
+  5ddc9b:	test   %rsi,%rsi
+  5ddc9e:	je     5dd778 <maelstrom::application::worker::ActiveRun::step+0x18>
+  5ddca4:	mov    0x40(%rsp),%rdi
+  5ddca9:	mov    $0x1,%edx
+  5ddcae:	call   *0x7bc38c(%rip)        # d9a040 <_DYNAMIC+0x288>
+  5ddcb4:	jmp    5dd778 <maelstrom::application::worker::ActiveRun::step+0x18>
+  5ddcb9:	cmpb   $0x0,0x314(%rbx)
+  5ddcc0:	jne    5ddcdb <maelstrom::application::worker::ActiveRun::step+0x57b>
+  5ddcc2:	movb   $0x1,0x314(%rbx)
+  5ddcc9:	lea    -0x4b926a(%rip),%rdi        # 124a66 <anon.87f3f8e92b411bcbe3c83d53ed306bbc.302.llvm.16413822107775770472+0x28>
+  5ddcd0:	mov    $0xe5,%esi
+  5ddcd5:	call   *0x7bc9fd(%rip)        # d9a6d8 <_DYNAMIC+0x920>
+  5ddcdb:	lea    0x330(%rbx),%rax
+  5ddce2:	cmpb   $0x4,(%rax)
+  5ddce5:	jb     5dd778 <maelstrom::application::worker::ActiveRun::step+0x18>
+  5ddceb:	lea    0xd0(%rsp),%rdi
+  5ddcf3:	mov    $0x2e8,%edx
+  5ddcf8:	mov    %rbx,%rsi
+  5ddcfb:	call   *0x7bc337(%rip)        # d9a038 <memcpy@GLIBC_2.14>
+  5ddd01:	movabs $0x8000000000000000,%rax
+  5ddd0b:	mov    %rax,(%rbx)
+  5ddd0e:	cmp    %rax,0xd0(%rsp)
+  5ddd16:	je     5dd778 <maelstrom::application::worker::ActiveRun::step+0x18>
+  5ddd1c:	lea    0xd0(%rsp),%rdi
+  5ddd24:	call   5d9d20 <core::ptr::drop_in_place<maelstrom::simulation::Simulation>>
+  5ddd29:	jmp    5dd778 <maelstrom::application::worker::ActiveRun::step+0x18>
+  5ddd2e:	mov    $0x10,%eax
+  5ddd33:	cmpq   $0x2,0x30(%rsp)
+  5ddd39:	jb     5dd778 <maelstrom::application::worker::ActiveRun::step+0x18>
+  5ddd3f:	lea    0x28(%rsp),%rdi
+  5ddd44:	add    %rax,%rdi
+  5ddd47:	xor    %r15d,%r15d
+  5ddd4a:	call   5d97c0 <core::ptr::drop_in_place<std::io::error::Error>>
+  5ddd4f:	jmp    5dd778 <maelstrom::application::worker::ActiveRun::step+0x18>
+  5ddd54:	lea    -0x4b9b5f(%rip),%rdi        # 1241fc <anon.87f3f8e92b411bcbe3c83d53ed306bbc.62.llvm.16413822107775770472+0x14>
+  5ddd5b:	lea    0x76b766(%rip),%rcx        # d494c8 <anon.87f3f8e92b411bcbe3c83d53ed306bbc.63.llvm.16413822107775770472+0xc8>
+  5ddd62:	lea    0x76b747(%rip),%r8        # d494b0 <anon.87f3f8e92b411bcbe3c83d53ed306bbc.63.llvm.16413822107775770472+0xb0>
+  5ddd69:	lea    0x3(%rsp),%rdx
+  5ddd6e:	mov    $0x37,%esi
+  5ddd73:	call   *0x7bc46f(%rip)        # d9a1e8 <_DYNAMIC+0x430>
+  5ddd79:	jmp    5ddd8b <maelstrom::application::worker::ActiveRun::step+0x62b>
+  5ddd7b:	mov    $0x8,%edi
+  5ddd80:	mov    $0x30,%esi
+  5ddd85:	call   *0x7bc7dd(%rip)        # d9a568 <_DYNAMIC+0x7b0>
+  5ddd8b:	ud2
+  5ddd8d:	mov    %rax,%rbx
+  5ddd90:	lock decq (%r12)
+  5ddd95:	jne    5dddbc <maelstrom::application::worker::ActiveRun::step+0x65c>
+  5ddd97:	lea    0x78(%rsp),%rdi
+  5ddd9c:	call   *0x7bdc7e(%rip)        # d9ba20 <_DYNAMIC+0x1c68>
+  5ddda2:	mov    $0x1,%r15b
+  5ddda5:	jmp    5dde07 <maelstrom::application::worker::ActiveRun::step+0x6a7>
+  5ddda7:	mov    %rax,%rbx
+  5dddaa:	jmp    5dddf8 <maelstrom::application::worker::ActiveRun::step+0x698>
+  5dddac:	mov    %rax,%rbx
+  5dddaf:	mov    $0x1,%r15b
+  5dddb2:	jmp    5dde07 <maelstrom::application::worker::ActiveRun::step+0x6a7>
+  5dddb4:	mov    %rax,%rbx
+  5dddb7:	test   %rbp,%rbp
+  5dddba:	jne    5dddc1 <maelstrom::application::worker::ActiveRun::step+0x661>
+  5dddbc:	mov    $0x1,%r15b
+  5dddbf:	jmp    5dde07 <maelstrom::application::worker::ActiveRun::step+0x6a7>
+  5dddc1:	shl    $0x5,%rbp
+  5dddc5:	mov    $0x8,%edx
+  5dddca:	mov    %r15,%rdi
+  5dddcd:	mov    %rbp,%rsi
+  5dddd0:	call   *0x7bc26a(%rip)        # d9a040 <_DYNAMIC+0x288>
+  5dddd6:	mov    $0x1,%r15b
+  5dddd9:	jmp    5dde07 <maelstrom::application::worker::ActiveRun::step+0x6a7>
+  5ddddb:	mov    %rax,%rbx
+  5dddde:	mov    0x8(%rsp),%rsi
+  5ddde3:	test   %rsi,%rsi
+  5ddde6:	je     5dddf8 <maelstrom::application::worker::ActiveRun::step+0x698>
+  5ddde8:	mov    0x10(%rsp),%rdi
+  5ddded:	mov    $0x1,%edx
+  5dddf2:	call   *0x7bc248(%rip)        # d9a040 <_DYNAMIC+0x288>
+  5dddf8:	lea    0x20(%rsp),%rdi
+  5dddfd:	call   5da170 <core::ptr::drop_in_place<maelstrom::simulation::error::StepError>>
+  5dde02:	jmp    5dde23 <maelstrom::application::worker::ActiveRun::step+0x6c3>
+  5dde04:	mov    %rax,%rbx
+  5dde07:	test   %r15b,%r15b
+  5dde0a:	je     5dde23 <maelstrom::application::worker::ActiveRun::step+0x6c3>
+  5dde0c:	cmpb   $0xe,0x90(%rsp)
+  5dde14:	je     5dde23 <maelstrom::application::worker::ActiveRun::step+0x6c3>
+  5dde16:	lea    0x90(%rsp),%rdi
+  5dde1e:	call   5da170 <core::ptr::drop_in_place<maelstrom::simulation::error::StepError>>
+  5dde23:	mov    %rbx,%rdi
+  5dde26:	call   d3ea30 <_Unwind_Resume@plt>
+  5dde2b:	call   *0x7bc1e7(%rip)        # d9a018 <_DYNAMIC+0x260>

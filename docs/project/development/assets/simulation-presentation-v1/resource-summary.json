@@ -1,0 +1,1448 @@
+[
+  {
+    "distribution": "normal",
+    "variants": {
+      "control": {
+        "state_sha256": "15bfd96b01e8415e42b2b2cd0355c7bf1a12568bb0de6d22ad9b3e812ff86a19",
+        "diagnostics_sha256": "fd678cdb6e7be63b8193ee5e4788b2190d6bc0509e4783d36feec4bdadd43e48",
+        "rust_events_per_step": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "rust_allocation_events": 36,
+        "rust_free_events": 36,
+        "largest_rust_step_allocation_bytes": 1048576,
+        "rust_live_bytes": [
+          369102315,
+          369102667,
+          369103019,
+          369103723
+        ],
+        "rust_peak_bytes": 371200875,
+        "requested_cuda_peak_overlap_bytes": 1021965528,
+        "requested_cuda_final_slot_bytes": 984063456,
+        "requested_slot_capacities": {
+          "0": 50331648,
+          "1": 50331664,
+          "2": 50331648,
+          "3": 50331664,
+          "4": 16777216,
+          "5": 16777216,
+          "6": 16777216,
+          "7": 50331648,
+          "8": 67108864,
+          "12": 16777216,
+          "13": 33554440,
+          "10": 56853048,
+          "11": 507779968
+        },
+        "device_reservation_events": [
+          {
+            "slot": 0,
+            "requested": 50331648,
+            "previous": 0,
+            "live_before": 40,
+            "transient_requested": 50331688
+          },
+          {
+            "slot": 1,
+            "requested": 50331664,
+            "previous": 0,
+            "live_before": 50331688,
+            "transient_requested": 100663352
+          },
+          {
+            "slot": 2,
+            "requested": 50331648,
+            "previous": 0,
+            "live_before": 100663352,
+            "transient_requested": 150995000
+          },
+          {
+            "slot": 3,
+            "requested": 50331664,
+            "previous": 0,
+            "live_before": 150995000,
+            "transient_requested": 201326664
+          },
+          {
+            "slot": 4,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 201326664,
+            "transient_requested": 218103880
+          },
+          {
+            "slot": 5,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 218103880,
+            "transient_requested": 234881096
+          },
+          {
+            "slot": 6,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 234881096,
+            "transient_requested": 251658312
+          },
+          {
+            "slot": 7,
+            "requested": 50331648,
+            "previous": 0,
+            "live_before": 251658312,
+            "transient_requested": 301989960
+          },
+          {
+            "slot": 8,
+            "requested": 67108864,
+            "previous": 0,
+            "live_before": 301989960,
+            "transient_requested": 369098824
+          },
+          {
+            "slot": 12,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 369098824,
+            "transient_requested": 385876040
+          },
+          {
+            "slot": 13,
+            "requested": 33554440,
+            "previous": 0,
+            "live_before": 385876040,
+            "transient_requested": 419430480
+          },
+          {
+            "slot": 10,
+            "requested": 37902032,
+            "previous": 0,
+            "live_before": 419430480,
+            "transient_requested": 457332512
+          },
+          {
+            "slot": 11,
+            "requested": 507779968,
+            "previous": 0,
+            "live_before": 457332512,
+            "transient_requested": 965112480
+          },
+          {
+            "slot": 10,
+            "requested": 56853048,
+            "previous": 37902032,
+            "live_before": 965112480,
+            "transient_requested": 1021965528
+          }
+        ],
+        "encoded_allocations": [
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ]
+        ]
+      },
+      "candidate": {
+        "state_sha256": "15bfd96b01e8415e42b2b2cd0355c7bf1a12568bb0de6d22ad9b3e812ff86a19",
+        "diagnostics_sha256": "fd678cdb6e7be63b8193ee5e4788b2190d6bc0509e4783d36feec4bdadd43e48",
+        "rust_events_per_step": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "rust_allocation_events": 36,
+        "rust_free_events": 36,
+        "largest_rust_step_allocation_bytes": 1048576,
+        "rust_live_bytes": [
+          369102317,
+          369102669,
+          369103021,
+          369103725
+        ],
+        "rust_peak_bytes": 371200877,
+        "requested_cuda_peak_overlap_bytes": 1021965528,
+        "requested_cuda_final_slot_bytes": 984063456,
+        "requested_slot_capacities": {
+          "0": 50331648,
+          "1": 50331664,
+          "2": 50331648,
+          "3": 50331664,
+          "4": 16777216,
+          "5": 16777216,
+          "6": 16777216,
+          "7": 50331648,
+          "8": 67108864,
+          "12": 16777216,
+          "13": 33554440,
+          "10": 56853048,
+          "11": 507779968
+        },
+        "device_reservation_events": [
+          {
+            "slot": 0,
+            "requested": 50331648,
+            "previous": 0,
+            "live_before": 40,
+            "transient_requested": 50331688
+          },
+          {
+            "slot": 1,
+            "requested": 50331664,
+            "previous": 0,
+            "live_before": 50331688,
+            "transient_requested": 100663352
+          },
+          {
+            "slot": 2,
+            "requested": 50331648,
+            "previous": 0,
+            "live_before": 100663352,
+            "transient_requested": 150995000
+          },
+          {
+            "slot": 3,
+            "requested": 50331664,
+            "previous": 0,
+            "live_before": 150995000,
+            "transient_requested": 201326664
+          },
+          {
+            "slot": 4,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 201326664,
+            "transient_requested": 218103880
+          },
+          {
+            "slot": 5,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 218103880,
+            "transient_requested": 234881096
+          },
+          {
+            "slot": 6,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 234881096,
+            "transient_requested": 251658312
+          },
+          {
+            "slot": 7,
+            "requested": 50331648,
+            "previous": 0,
+            "live_before": 251658312,
+            "transient_requested": 301989960
+          },
+          {
+            "slot": 8,
+            "requested": 67108864,
+            "previous": 0,
+            "live_before": 301989960,
+            "transient_requested": 369098824
+          },
+          {
+            "slot": 12,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 369098824,
+            "transient_requested": 385876040
+          },
+          {
+            "slot": 13,
+            "requested": 33554440,
+            "previous": 0,
+            "live_before": 385876040,
+            "transient_requested": 419430480
+          },
+          {
+            "slot": 10,
+            "requested": 37902032,
+            "previous": 0,
+            "live_before": 419430480,
+            "transient_requested": 457332512
+          },
+          {
+            "slot": 11,
+            "requested": 507779968,
+            "previous": 0,
+            "live_before": 457332512,
+            "transient_requested": 965112480
+          },
+          {
+            "slot": 10,
+            "requested": 56853048,
+            "previous": 37902032,
+            "live_before": 965112480,
+            "transient_requested": 1021965528
+          }
+        ],
+        "encoded_allocations": [
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ]
+        ]
+      }
+    },
+    "exact_requests_and_outcomes_match": true
+  },
+  {
+    "distribution": "dense",
+    "variants": {
+      "control": {
+        "state_sha256": "40c15580fbdf4fadbf924aeddabdb8bd22984691873c6c5233d377a5d6f22ccc",
+        "diagnostics_sha256": "2d157cf2b9009df5bfd11560a6340182b2b3f9926fc415657e7d9ab7bbe1f396",
+        "rust_events_per_step": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "rust_allocation_events": 36,
+        "rust_free_events": 36,
+        "largest_rust_step_allocation_bytes": 1048576,
+        "rust_live_bytes": [
+          369102314,
+          369102666,
+          369103018,
+          369103722
+        ],
+        "rust_peak_bytes": 371200874,
+        "requested_cuda_peak_overlap_bytes": 2033426172,
+        "requested_cuda_final_slot_bytes": 1997654108,
+        "requested_slot_capacities": {
+          "0": 50331648,
+          "1": 50331664,
+          "2": 50331648,
+          "3": 50331664,
+          "4": 16777216,
+          "5": 16777216,
+          "6": 16777216,
+          "7": 50331648,
+          "8": 67108864,
+          "12": 16777216,
+          "13": 33554440,
+          "10": 53658036,
+          "11": 1524565632
+        },
+        "device_reservation_events": [
+          {
+            "slot": 0,
+            "requested": 50331648,
+            "previous": 0,
+            "live_before": 40,
+            "transient_requested": 50331688
+          },
+          {
+            "slot": 1,
+            "requested": 50331664,
+            "previous": 0,
+            "live_before": 50331688,
+            "transient_requested": 100663352
+          },
+          {
+            "slot": 2,
+            "requested": 50331648,
+            "previous": 0,
+            "live_before": 100663352,
+            "transient_requested": 150995000
+          },
+          {
+            "slot": 3,
+            "requested": 50331664,
+            "previous": 0,
+            "live_before": 150995000,
+            "transient_requested": 201326664
+          },
+          {
+            "slot": 4,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 201326664,
+            "transient_requested": 218103880
+          },
+          {
+            "slot": 5,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 218103880,
+            "transient_requested": 234881096
+          },
+          {
+            "slot": 6,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 234881096,
+            "transient_requested": 251658312
+          },
+          {
+            "slot": 7,
+            "requested": 50331648,
+            "previous": 0,
+            "live_before": 251658312,
+            "transient_requested": 301989960
+          },
+          {
+            "slot": 8,
+            "requested": 67108864,
+            "previous": 0,
+            "live_before": 301989960,
+            "transient_requested": 369098824
+          },
+          {
+            "slot": 12,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 369098824,
+            "transient_requested": 385876040
+          },
+          {
+            "slot": 13,
+            "requested": 33554440,
+            "previous": 0,
+            "live_before": 385876040,
+            "transient_requested": 419430480
+          },
+          {
+            "slot": 10,
+            "requested": 35772024,
+            "previous": 0,
+            "live_before": 419430480,
+            "transient_requested": 455202504
+          },
+          {
+            "slot": 11,
+            "requested": 1524565632,
+            "previous": 0,
+            "live_before": 455202504,
+            "transient_requested": 1979768136
+          },
+          {
+            "slot": 10,
+            "requested": 53658036,
+            "previous": 35772024,
+            "live_before": 1979768136,
+            "transient_requested": 2033426172
+          }
+        ],
+        "encoded_allocations": [
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ]
+        ]
+      },
+      "candidate": {
+        "state_sha256": "40c15580fbdf4fadbf924aeddabdb8bd22984691873c6c5233d377a5d6f22ccc",
+        "diagnostics_sha256": "2d157cf2b9009df5bfd11560a6340182b2b3f9926fc415657e7d9ab7bbe1f396",
+        "rust_events_per_step": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "rust_allocation_events": 36,
+        "rust_free_events": 36,
+        "largest_rust_step_allocation_bytes": 1048576,
+        "rust_live_bytes": [
+          369102316,
+          369102668,
+          369103020,
+          369103724
+        ],
+        "rust_peak_bytes": 371200876,
+        "requested_cuda_peak_overlap_bytes": 2033426172,
+        "requested_cuda_final_slot_bytes": 1997654108,
+        "requested_slot_capacities": {
+          "0": 50331648,
+          "1": 50331664,
+          "2": 50331648,
+          "3": 50331664,
+          "4": 16777216,
+          "5": 16777216,
+          "6": 16777216,
+          "7": 50331648,
+          "8": 67108864,
+          "12": 16777216,
+          "13": 33554440,
+          "10": 53658036,
+          "11": 1524565632
+        },
+        "device_reservation_events": [
+          {
+            "slot": 0,
+            "requested": 50331648,
+            "previous": 0,
+            "live_before": 40,
+            "transient_requested": 50331688
+          },
+          {
+            "slot": 1,
+            "requested": 50331664,
+            "previous": 0,
+            "live_before": 50331688,
+            "transient_requested": 100663352
+          },
+          {
+            "slot": 2,
+            "requested": 50331648,
+            "previous": 0,
+            "live_before": 100663352,
+            "transient_requested": 150995000
+          },
+          {
+            "slot": 3,
+            "requested": 50331664,
+            "previous": 0,
+            "live_before": 150995000,
+            "transient_requested": 201326664
+          },
+          {
+            "slot": 4,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 201326664,
+            "transient_requested": 218103880
+          },
+          {
+            "slot": 5,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 218103880,
+            "transient_requested": 234881096
+          },
+          {
+            "slot": 6,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 234881096,
+            "transient_requested": 251658312
+          },
+          {
+            "slot": 7,
+            "requested": 50331648,
+            "previous": 0,
+            "live_before": 251658312,
+            "transient_requested": 301989960
+          },
+          {
+            "slot": 8,
+            "requested": 67108864,
+            "previous": 0,
+            "live_before": 301989960,
+            "transient_requested": 369098824
+          },
+          {
+            "slot": 12,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 369098824,
+            "transient_requested": 385876040
+          },
+          {
+            "slot": 13,
+            "requested": 33554440,
+            "previous": 0,
+            "live_before": 385876040,
+            "transient_requested": 419430480
+          },
+          {
+            "slot": 10,
+            "requested": 35772024,
+            "previous": 0,
+            "live_before": 419430480,
+            "transient_requested": 455202504
+          },
+          {
+            "slot": 11,
+            "requested": 1524565632,
+            "previous": 0,
+            "live_before": 455202504,
+            "transient_requested": 1979768136
+          },
+          {
+            "slot": 10,
+            "requested": 53658036,
+            "previous": 35772024,
+            "live_before": 1979768136,
+            "transient_requested": 2033426172
+          }
+        ],
+        "encoded_allocations": [
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ]
+        ]
+      }
+    },
+    "exact_requests_and_outcomes_match": true
+  },
+  {
+    "distribution": "sparse",
+    "variants": {
+      "control": {
+        "state_sha256": "6e4a8940ecef34ef72ff53a47761a06229fdad21197df9be69414b94ada2cbe2",
+        "diagnostics_sha256": "76940a0171f7a560c6bee806db7d38e54da063957bcd70f79bcd3d794f79ac1d",
+        "rust_events_per_step": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "rust_allocation_events": 36,
+        "rust_free_events": 36,
+        "largest_rust_step_allocation_bytes": 1048576,
+        "rust_live_bytes": [
+          369102315,
+          369102667,
+          369103019,
+          369103723
+        ],
+        "rust_peak_bytes": 371200875,
+        "requested_cuda_peak_overlap_bytes": 687865936,
+        "requested_cuda_final_slot_bytes": 687865896,
+        "requested_slot_capacities": {
+          "0": 50331648,
+          "1": 50331664,
+          "2": 50331648,
+          "3": 50331664,
+          "4": 16777216,
+          "5": 16777216,
+          "6": 16777216,
+          "7": 50331648,
+          "8": 67108864,
+          "12": 16777216,
+          "13": 33554440,
+          "10": 268435456
+        },
+        "device_reservation_events": [
+          {
+            "slot": 0,
+            "requested": 50331648,
+            "previous": 0,
+            "live_before": 40,
+            "transient_requested": 50331688
+          },
+          {
+            "slot": 1,
+            "requested": 50331664,
+            "previous": 0,
+            "live_before": 50331688,
+            "transient_requested": 100663352
+          },
+          {
+            "slot": 2,
+            "requested": 50331648,
+            "previous": 0,
+            "live_before": 100663352,
+            "transient_requested": 150995000
+          },
+          {
+            "slot": 3,
+            "requested": 50331664,
+            "previous": 0,
+            "live_before": 150995000,
+            "transient_requested": 201326664
+          },
+          {
+            "slot": 4,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 201326664,
+            "transient_requested": 218103880
+          },
+          {
+            "slot": 5,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 218103880,
+            "transient_requested": 234881096
+          },
+          {
+            "slot": 6,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 234881096,
+            "transient_requested": 251658312
+          },
+          {
+            "slot": 7,
+            "requested": 50331648,
+            "previous": 0,
+            "live_before": 251658312,
+            "transient_requested": 301989960
+          },
+          {
+            "slot": 8,
+            "requested": 67108864,
+            "previous": 0,
+            "live_before": 301989960,
+            "transient_requested": 369098824
+          },
+          {
+            "slot": 12,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 369098824,
+            "transient_requested": 385876040
+          },
+          {
+            "slot": 13,
+            "requested": 33554440,
+            "previous": 0,
+            "live_before": 385876040,
+            "transient_requested": 419430480
+          },
+          {
+            "slot": 10,
+            "requested": 268435456,
+            "previous": 0,
+            "live_before": 419430480,
+            "transient_requested": 687865936
+          }
+        ],
+        "encoded_allocations": [
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ]
+        ]
+      },
+      "candidate": {
+        "state_sha256": "6e4a8940ecef34ef72ff53a47761a06229fdad21197df9be69414b94ada2cbe2",
+        "diagnostics_sha256": "76940a0171f7a560c6bee806db7d38e54da063957bcd70f79bcd3d794f79ac1d",
+        "rust_events_per_step": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "rust_allocation_events": 36,
+        "rust_free_events": 36,
+        "largest_rust_step_allocation_bytes": 1048576,
+        "rust_live_bytes": [
+          369102317,
+          369102669,
+          369103021,
+          369103725
+        ],
+        "rust_peak_bytes": 371200877,
+        "requested_cuda_peak_overlap_bytes": 687865936,
+        "requested_cuda_final_slot_bytes": 687865896,
+        "requested_slot_capacities": {
+          "0": 50331648,
+          "1": 50331664,
+          "2": 50331648,
+          "3": 50331664,
+          "4": 16777216,
+          "5": 16777216,
+          "6": 16777216,
+          "7": 50331648,
+          "8": 67108864,
+          "12": 16777216,
+          "13": 33554440,
+          "10": 268435456
+        },
+        "device_reservation_events": [
+          {
+            "slot": 0,
+            "requested": 50331648,
+            "previous": 0,
+            "live_before": 40,
+            "transient_requested": 50331688
+          },
+          {
+            "slot": 1,
+            "requested": 50331664,
+            "previous": 0,
+            "live_before": 50331688,
+            "transient_requested": 100663352
+          },
+          {
+            "slot": 2,
+            "requested": 50331648,
+            "previous": 0,
+            "live_before": 100663352,
+            "transient_requested": 150995000
+          },
+          {
+            "slot": 3,
+            "requested": 50331664,
+            "previous": 0,
+            "live_before": 150995000,
+            "transient_requested": 201326664
+          },
+          {
+            "slot": 4,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 201326664,
+            "transient_requested": 218103880
+          },
+          {
+            "slot": 5,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 218103880,
+            "transient_requested": 234881096
+          },
+          {
+            "slot": 6,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 234881096,
+            "transient_requested": 251658312
+          },
+          {
+            "slot": 7,
+            "requested": 50331648,
+            "previous": 0,
+            "live_before": 251658312,
+            "transient_requested": 301989960
+          },
+          {
+            "slot": 8,
+            "requested": 67108864,
+            "previous": 0,
+            "live_before": 301989960,
+            "transient_requested": 369098824
+          },
+          {
+            "slot": 12,
+            "requested": 16777216,
+            "previous": 0,
+            "live_before": 369098824,
+            "transient_requested": 385876040
+          },
+          {
+            "slot": 13,
+            "requested": 33554440,
+            "previous": 0,
+            "live_before": 385876040,
+            "transient_requested": 419430480
+          },
+          {
+            "slot": 10,
+            "requested": 268435456,
+            "previous": 0,
+            "live_before": 419430480,
+            "transient_requested": 687865936
+          }
+        ],
+        "encoded_allocations": [
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ],
+          [
+            2097152,
+            2097152,
+            2097153,
+            16,
+            17,
+            2097153
+          ]
+        ]
+      }
+    },
+    "exact_requests_and_outcomes_match": true
+  }
+]

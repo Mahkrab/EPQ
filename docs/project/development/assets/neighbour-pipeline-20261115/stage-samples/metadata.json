@@ -1,0 +1,21 @@
+{
+  "host": "OliverPC",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "pairs": 5,
+  "sizes": [
+    65536,
+    262144,
+    1048576,
+    4194304
+  ],
+  "distributions": [
+    "normal",
+    "dense",
+    "sparse"
+  ],
+  "warmup_steps": 1,
+  "executable_sha256": "f29b98649b4e3f8b36fd817d10e191523b91afeb3426324e37111d78042f1bb7",
+  "ptx_sha256": "fa03d419ef82234aaa44258c04c4c187c305dbec09da8dc0b59d20178b7ccf4d",
+  "method": "one untimed discovery then one timed discovery and separate CUDA-event stages per process; traffic counters, when present, use another untimed discovery; alternating pairs",
+  "gpu": "name, driver_version, memory.total [MiB]\nNVIDIA GeForce RTX 4070, 610.88, 12282 MiB\n"
+}

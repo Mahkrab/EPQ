@@ -1,0 +1,16 @@
+   Compiling maelstrom v0.1.0 (/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/control)
+   Compiling render-scene-guard-control v0.1.0 (/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/control-guard)
+warning: unused `StepOutcome` that must be used
+  --> main.rs:12:29
+   |
+12 |  for _ in 0..prefix+warmup {simulation.step()?;}
+   |                             ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+   |
+12 |  for _ in 0..prefix+warmup {let _ = simulation.step()?;}
+   |                             +++++++
+
+warning: `render-scene-guard-control` (bin "scene_step_guard") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 28.30s

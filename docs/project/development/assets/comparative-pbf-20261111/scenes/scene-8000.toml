@@ -1,0 +1,22 @@
+schema_version = 2
+name = "comparative-8000"
+description = "Common dam-break lattice"
+randomness = "none"
+[configuration]
+source = "file"
+path = "config-8000.toml"
+[run]
+duration_s = 2.0
+[container]
+min_m = [0.0, 0.0, 0.0]
+max_m = [2.4, 1.8, 1.0]
+[particles]
+construction = "groups"
+[[particles.groups]]
+name = "reservoir"
+construction = "lattice"
+origin_m = [0.08, 0.04, 0.08]
+counts = [20, 20, 20]
+endpoint_rule = "counted_half_open"
+order = "x_then_y_then_z"
+initial_velocity_m_s = [0.0, 0.0, 0.0]

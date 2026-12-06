@@ -53,9 +53,13 @@ scale 0.25 and relaxation 20). Reference remains explicitly selectable. A numeri
 CLI or application preferences still supplies its preset overrides, with explicit `--set` values
 taking priority.
 
-Environment
-variables select storage roots only. Scene/configuration paths resolve against the scene file's
-directory; explicit CLI paths resolve against the invocation directory. No parent-directory search
+Environment variables select storage roots for input resolution. The
+[compact-grid diagnostic selector](/docs/project/development/performance-compact-grid.md)
+adds one execution-only exception: `MAELSTROM_CUDA_SPATIAL_INDEX=sort` forces the
+retained CUDA sorted index for regression measurements. It does not select numerical
+inputs or change neighbour membership, ordered reductions or recorded physics.
+Scene/configuration paths resolve against the scene file's directory; explicit CLI
+paths resolve against the invocation directory. No parent-directory search
 or working-directory fallback selects another scene's settings. Bundled inputs use their embedded
 resources, never a neighbouring checkout file.
 

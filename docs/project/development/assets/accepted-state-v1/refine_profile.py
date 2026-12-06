@@ -1,0 +1,3 @@
+from pathlib import Path
+import sys
+p=Path(sys.argv[1])/'src/cuda/solver.rs';s=p.read_text();s=s.replace('    let mut output = Vec::new();\n    output','    let reserve_start = std::time::Instant::now();\n    let mut output = Vec::new();\n    output',1).replace('    output.extend(values);','    eprintln!("ACCEPT output_reserve bytes={} ns={}", output.capacity()*std::mem::size_of::<T>(), reserve_start.elapsed().as_nanos());\n    let fill_start = std::time::Instant::now();\n    output.extend(values);\n    eprintln!("ACCEPT output_fill ns={}", fill_start.elapsed().as_nanos());',1);p.write_text(s)

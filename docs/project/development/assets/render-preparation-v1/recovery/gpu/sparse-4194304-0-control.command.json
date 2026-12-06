@@ -1,0 +1,50 @@
+{
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/control-diagnostic-target/release/maelstrom",
+    "view",
+    "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/evidence/inputs/sparse/sparse-4194304.toml",
+    "--backend",
+    "cuda",
+    "--device",
+    "0",
+    "--block-size",
+    "128",
+    "--numerical-mode",
+    "scene",
+    "--steps",
+    "1000000",
+    "--render-config",
+    "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/evidence/inputs/render.toml",
+    "--width",
+    "960",
+    "--height",
+    "540",
+    "--fit-camera"
+  ],
+  "binary_sha256": "1571ccffeac20fd49bf6e510a102f572c3520f4f87b9e81b9c39ab12f5e209f5",
+  "environment_overrides": {
+    "MAELSTROM_WINDOW_BACKEND": "x11",
+    "MAELSTROM_PARTICLE_RENDERER": "impostor",
+    "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/evidence/gpu/sparse-4194304-0-control.csv",
+    "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/evidence/gpu/sparse-4194304-0-control-accepted.csv",
+    "MAELSTROM_PROFILE_SECONDS": "30",
+    "MAELSTROM_PROFILE_GPU": "1"
+  },
+  "exit": 0,
+  "window_s": [
+    5,
+    25
+  ],
+  "mode": "gpu",
+  "variant": "control",
+  "pair": 0,
+  "distribution": "sparse",
+  "particles": 4194304,
+  "ordinary_unmodified_source": false,
+  "duration_s": 36.72588723999979,
+  "run_started_mono_s": 12329.058340124,
+  "run_ended_mono_s": 12365.784228216,
+  "run_started_epoch_ns": 1794679836637389850
+}

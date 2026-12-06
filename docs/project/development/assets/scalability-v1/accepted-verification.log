@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "checked_source_files": 263,
+  "source_mismatches": [],
+  "source_manifest_sha256": "08f5df5315ce054b8fef4badac35db28bf2582c1a5b147b5718b0d3f294daaf4",
+  "ordinary_tests": {
+    "passed": 394,
+    "failed": 0,
+    "ignored": 74
+  },
+  "legacy_cache_identity": "sha256:3f0cd47f657794efa772c06e39cc068616a0fe4f136ad50159494d4421e4ddef",
+  "legacy_images_valid": true,
+  "large_cuda_input_identities_and_canonical_frames_match_previous_revision": true,
+  "build": {
+    "commit": "unavailable",
+    "debug_assertions": false,
+    "dirty": "unavailable",
+    "features": {
+      "cuda": true,
+      "render": true,
+      "viewer": true
+    },
+    "lock_sha256": "sha256:ecb21f75f53ae52ac9ef1d3a6630586c5ed535635b891c91859a095880f58b56",
+    "opt_level": "3",
+    "profile": "release",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "rustflags_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_sha256": "sha256:669f2dbc406a618a32ef0abe5a131fa2ed36c97172cdd6fc086d44ce1d3773f6",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "binaries": {
+    "control": "0367285b1bf3a364ad9f1e9118ce0b35157dc7e45d3d5ec5e3258338f830bbfd",
+    "candidate": "cf88bb4847a919c7bd9520d16b13d7fdd61af5155eb021049b74c9178f107f2f"
+  },
+  "large_cuda_completion": {
+    "schema_version": 1,
+    "complete": true,
+    "request_sha256": "sha256:e3b15e3545c5ec326196f7ff54cf07849534e368b6471735c57cf966384a1f9c",
+    "frames": 2,
+    "accepted_steps": "1",
+    "warnings": 0,
+    "receipts_sha256": "sha256:7d96982d6077fdbecca6678c1a7ab51f83bb41d923971a3960342acfc128a35f",
+    "diagnostics_sha256": "sha256:75ab6728d799001173d84ba88115bd4b7543ac2ecad8525f5ea59b614dceb4ff",
+    "cache_id": "sha256:12de02088f608b5c01883800519f975bb036a3e77cf671a6ac3428bc387f6a82",
+    "timings": {
+      "boundary": "bake_entry_to_before_completion_publication",
+      "capture_s": 0.027456104,
+      "diagnostics_s": 6.002e-06,
+      "elapsed_s": 1.8018452649999999,
+      "max_pending_particle_frames": 1,
+      "schema_version": 1,
+      "setup_s": 1.3859423,
+      "solver_s": 0.042579067,
+      "worker": {
+        "binary_hash_s": 0.018293886000000002,
+        "canonical_s": 0.244036604,
+        "packing_s": 0.015736902,
+        "receipt_publication_s": 0.005101685,
+        "writer_wait_s": 0.33946005300000004,
+        "writing_s": 0.061245091
+      },
+      "worker_overlaps_simulation": true
+    }
+  }
+}

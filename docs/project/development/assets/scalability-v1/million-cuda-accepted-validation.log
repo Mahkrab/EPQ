@@ -1,0 +1,55 @@
+{
+  "backend": "cuda-uniform-grid-pbf-binary32-8-jacobi-v1",
+  "build": {
+    "commit": "unavailable",
+    "debug_assertions": false,
+    "dirty": "unavailable",
+    "features": {
+      "cuda": true,
+      "render": true,
+      "viewer": true
+    },
+    "lock_sha256": "sha256:ecb21f75f53ae52ac9ef1d3a6630586c5ed535635b891c91859a095880f58b56",
+    "opt_level": "3",
+    "profile": "release",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "rustflags_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_sha256": "sha256:669f2dbc406a618a32ef0abe5a131fa2ed36c97172cdd6fc086d44ce1d3773f6",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "cache_id": "sha256:12de02088f608b5c01883800519f975bb036a3e77cf671a6ac3428bc387f6a82",
+  "complete": true,
+  "execution": {
+    "device": 0,
+    "mode": "cuda",
+    "threads": 128
+  },
+  "expected_frames": 2,
+  "frames": 2,
+  "kind": "maelstrom-particle-cache",
+  "metadata": {
+    "application_version": "0.1.0",
+    "backend": "cuda-uniform-grid-pbf-binary32-8-jacobi-v1",
+    "build_revision": null,
+    "configuration_id": "sha256:4c1c074fc821163a5cfe7db2f7baa51041a43e757077afcfd9f1838e17b8dc71",
+    "debug_assertions": false,
+    "device": {
+      "compute_major": 8,
+      "compute_minor": 9,
+      "driver_version": 13030,
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070",
+      "ordinal": 0,
+      "target": "compute_89"
+    },
+    "input_id": "sha256:e07c954bba1481357779ef2c8f0320c20298cfcd8e9cf234544c86577264d235",
+    "run_id": "sha256:2cee86a66a50601e33baeaa292891c66b45aeb1ac1dfc80d2e3f490b062ee37a",
+    "target_arch": "x86_64",
+    "target_os": "linux"
+  },
+  "particle_count": 1000001,
+  "request_sha256": "sha256:e3b15e3545c5ec326196f7ff54cf07849534e368b6471735c57cf966384a1f9c",
+  "schema_version": 1,
+  "steps": "1",
+  "stride": "1"
+}

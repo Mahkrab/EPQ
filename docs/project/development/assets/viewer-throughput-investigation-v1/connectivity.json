@@ -1,0 +1,20 @@
+{
+  "command": [
+    "ssh",
+    "-n",
+    "-T",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "ConnectionAttempts=1",
+    "pc",
+    "printf PC_OK"
+  ],
+  "utc": "2026-11-15T10:47:00.365177+00:00",
+  "elapsed_s": 5.013163936993806,
+  "exit": 255,
+  "stdout": "",
+  "stderr": "ssh: connect to host 100.89.176.3 port 22: Connection timed out\n"
+}

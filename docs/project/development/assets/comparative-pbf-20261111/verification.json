@@ -1,0 +1,29 @@
+{
+  "completed_utc": "2026-11-11T21:54:40.098788+00:00",
+  "hardware": "Ryzen 9 7900X / RTX 4070, ssh pc, WSL2",
+  "successful_trials": 72,
+  "discarded_warmups": 18,
+  "measured_trials": 54,
+  "solver_count": 3,
+  "cases_per_solver": 6,
+  "validated_mp4s": 24,
+  "decoded_frames_per_video": 120,
+  "fps": 60,
+  "duration_s": 2,
+  "fully_validated_pc_caches": 6,
+  "cache_observations_each": 121,
+  "quality_observations": 72,
+  "maelstrom_source_sha256_match": true,
+  "ruff": "passed",
+  "python_syntax": "passed",
+  "density_oracle": "passed",
+  "source_changes": "No Maelstrom production changes",
+  "limitations": [
+    "Different pressure formulations and boundary models remain",
+    "Native water-sim2 unstable in the adapted scenes",
+    "Large matched SPlisHSPlasH boundary escapes",
+    "Maelstrom large-scene compression and coincident pairs",
+    "Unexplained device-level GPU utilisation despite no known GPU workload",
+    "Large-case density uses 2048 deterministic particle samples"
+  ]
+}

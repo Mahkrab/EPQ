@@ -1,0 +1,49 @@
+{
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/candidate-diagnostic-target/release/maelstrom",
+    "view",
+    "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/evidence/inputs/dense/dense-2097152.toml",
+    "--backend",
+    "cuda",
+    "--device",
+    "0",
+    "--block-size",
+    "128",
+    "--numerical-mode",
+    "scene",
+    "--steps",
+    "1000000",
+    "--render-config",
+    "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/evidence/inputs/render.toml",
+    "--width",
+    "960",
+    "--height",
+    "540",
+    "--fit-camera"
+  ],
+  "binary_sha256": "3a4a3fd09c52205c0bd4543e8730436bd16a6ec21a89ed36646e35dd1c2b4e3b",
+  "environment_overrides": {
+    "MAELSTROM_WINDOW_BACKEND": "x11",
+    "MAELSTROM_PARTICLE_RENDERER": "impostor",
+    "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/evidence/diagnostic/dense-2097152-0-candidate.csv",
+    "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/render-preparation-v1-recovery/evidence/diagnostic/dense-2097152-0-candidate-accepted.csv",
+    "MAELSTROM_PROFILE_SECONDS": "90"
+  },
+  "exit": 0,
+  "window_s": [
+    15,
+    80
+  ],
+  "mode": "diagnostic",
+  "variant": "candidate",
+  "pair": 0,
+  "distribution": "dense",
+  "particles": 2097152,
+  "ordinary_unmodified_source": false,
+  "duration_s": 94.3829890570014,
+  "run_started_mono_s": 11203.497077277,
+  "run_ended_mono_s": 11297.880067026,
+  "run_started_epoch_ns": 1794678711076127154
+}

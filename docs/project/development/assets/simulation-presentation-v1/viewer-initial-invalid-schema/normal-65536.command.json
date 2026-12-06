@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/home/oliver/.local/share/maelstrom-experiments/simulation-presentation-v1/viewer-profile/target/release/maelstrom",
+    "view",
+    "/home/oliver/.local/share/maelstrom-experiments/simulation-presentation-v1/viewer-baseline/normal-65536.toml",
+    "--backend",
+    "cuda",
+    "--steps",
+    "1000000",
+    "--width",
+    "960",
+    "--height",
+    "540",
+    "--fit-camera"
+  ],
+  "environment_overrides": {
+    "MAELSTROM_WINDOW_BACKEND": "x11",
+    "MAELSTROM_PARTICLE_RENDERER": "impostor",
+    "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/simulation-presentation-v1/viewer-baseline/normal-65536.csv",
+    "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/simulation-presentation-v1/viewer-baseline/normal-65536-accepted.csv"
+  },
+  "exit": 3
+}

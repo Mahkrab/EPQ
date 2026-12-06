@@ -30,6 +30,26 @@ retention decisions. The implementing agent must assess correctness, paired meas
 uncertainty, regressions and implementation cost, then explain whether to retain the change.
 Reports describe the evidence; they do not impose automatic percentage or range-overlap vetoes.
 
+The separately requested [compact GPU grid](/docs/project/development/performance-compact-grid.md)
+replaces sorted cell indexing with GPU histogram, exclusive prefix and scatter,
+retaining identity-ordered neighbour rows and a sorted fallback for sparse domains.
+Its qualification separates spatial-index timings, complete accepted timesteps,
+exact-state comparisons and memory measurements; it does not revise PBF parameters.
+
+The [15 November architecture review](/docs/project/development/milestones/05/performance-cuda-architecture-review.md)
+retains fresh mature-scene and CUDA timeline evidence alongside the ordered improvement list.
+The [spatial working-layout implementation](/docs/project/development/milestones/05/performance-spatial-layout.md)
+retains that first optimisation for compact grids at 32,000 particles and above, preserving
+identity-ordered sums and accepted state. Its primary-PC comparisons, small/lattice regressions,
+resource costs and qualification are separate from the earlier review. No numerical-contract
+revision is implied.
+
+The review's [second optimisation](/docs/project/development/milestones/05/performance-multiplier-accumulation.md)
+adds an opt-in, recorded neighbour-then-owner multiplier reduction on CPU and CUDA.
+Its changed rounding and trajectories are qualified separately; `ordered` stays the default.
+The report retains complete-step/full-run comparisons, current-geometry audits and the
+large-impact coincidence trade-off.
+
 The [26 October CUDA code audit](/docs/project/development/milestones/05/performance-cuda-code-audit.md)
 reviews the current source across timestep ownership, device algorithms and compilation. It
 recommends broader residency/submission and neighbour-construction comparisons alongside bounded

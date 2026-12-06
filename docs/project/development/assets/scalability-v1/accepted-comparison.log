@@ -1,0 +1,5 @@
+cpu-cache {'control': {'wall_s': [2.84, 2.82, 2.84], 'rss_kib': [15704, 15772, 15912]}, 'candidate': {'wall_s': [2.89, 2.81, 2.81], 'rss_kib': [16056, 16056, 16056]}}
+cuda-cache {'control': {'wall_s': [3.37, 2.46, 2.84], 'rss_kib': [162364, 162324, 164432]}, 'candidate': {'wall_s': [3.06, 2.93, 2.59], 'rss_kib': [131208, 130876, 131268]}}
+png {'control': {'wall_s': [2.19, 2.5, 2.69], 'rss_kib': [180052, 180244, 180336]}, 'candidate': {'wall_s': [1.46, 1.45, 1.68], 'rss_kib': [179476, 180628, 180636]}}
+manifest-100000 {'control': {'wall_s': [0.12, 0.12, 0.12], 'rss_kib': [51072, 50688, 50880]}, 'candidate': {'wall_s': [0.19, 0.19, 0.19], 'rss_kib': [8832, 8448, 8832]}}
+[{'case': 'allocation', 'returncode': 3, 'stderr': 'maelstrom: scene: could not allocate scene storage: memory allocation failed because the memory allocator returned an error'}, {'case': 'bounded-index', 'returncode': 3, 'stderr': 'maelstrom: sequence frame 0: entity not found'}, {'case': 'index-storage', 'returncode': 3, 'stderr': 'maelstrom: sequence manifest: File too large (os error 27) at line 1 column 190127'}]

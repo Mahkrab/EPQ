@@ -1,0 +1,13 @@
+========= COMPUTE-SANITIZER
+
+running 6 tests
+test cuda::solver::compact_grid_tests::hardware_compact_grid_and_sorted_steps_are_bitwise_identical ... ok
+test cuda::solver::compact_grid_tests::hardware_compact_grid_matches_sorted_and_bruteforce_complete_rows ... ok
+test cuda::solver::compact_grid_tests::hardware_grid_fill_errors_keep_lowest_identity_across_blocks ... ok
+test cuda::solver::compact_grid_tests::hardware_grid_rejects_bad_bounds_and_coordinates_before_neighbour_access ... ok
+test cuda::solver::compact_grid_tests::hardware_grid_reservation_amortises_small_bounds_growth_within_cap ... ok
+test cuda::solver::compact_grid_tests::hardware_grid_scan_at_cell_limit_keeps_exact_offsets_and_permutation ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 78 filtered out; finished in 5.12s
+
+========= ERROR SUMMARY: 0 errors

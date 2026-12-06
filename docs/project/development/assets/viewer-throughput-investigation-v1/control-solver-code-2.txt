@@ -1,0 +1,1051 @@
+
+/home/mahkrab/.local/share/maelstrom-experiments/viewer-throughput-investigation-v1/control-maelstrom:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000003e60a0 <maelstrom::cuda::solver::CudaSolver::step>:
+  3e60a0:	push   %rbp
+  3e60a1:	push   %r15
+  3e60a3:	push   %r14
+  3e60a5:	push   %r13
+  3e60a7:	push   %r12
+  3e60a9:	push   %rbx
+  3e60aa:	sub    $0x308,%rsp
+  3e60b1:	mov    %r9,%r14
+  3e60b4:	mov    %r8,%r13
+  3e60b7:	mov    %rcx,0x178(%rsp)
+  3e60bf:	mov    %rdx,%r15
+  3e60c2:	mov    %rsi,%r12
+  3e60c5:	mov    %rdi,%rbx
+  3e60c8:	mov    0x340(%rsp),%rbp
+  3e60d0:	lea    0x30(%rsp),%rdi
+  3e60d5:	mov    %rdx,%rsi
+  3e60d8:	mov    %r8,%rdx
+  3e60db:	mov    %rbp,%rcx
+  3e60de:	call   *0x9b45dc(%rip)        # d9a6c0 <_DYNAMIC+0x748>
+  3e60e4:	lea    0x38(%rsp),%rsi
+  3e60e9:	cmpl   $0x1,0x30(%rsp)
+  3e60ee:	jne    3e612a <maelstrom::cuda::solver::CudaSolver::step+0x8a>
+  3e60f0:	movupd (%rsi),%xmm0
+  3e60f4:	movups 0x10(%rsi),%xmm1
+  3e60f8:	movupd 0x20(%rsi),%xmm2
+  3e60fd:	movapd %xmm2,0xf0(%rsp)
+  3e6106:	movaps %xmm1,0xe0(%rsp)
+  3e610e:	movapd %xmm0,0xd0(%rsp)
+  3e6117:	movupd %xmm2,0x28(%rbx)
+  3e611c:	movups %xmm1,0x18(%rbx)
+  3e6120:	movupd %xmm0,0x8(%rbx)
+  3e6125:	jmp    3e630e <maelstrom::cuda::solver::CudaSolver::step+0x26e>
+  3e612a:	mov    %r13,0x20(%rsp)
+  3e612f:	lea    0xd0(%rsp),%r13
+  3e6137:	mov    %r12,0x10(%rsp)
+  3e613c:	mov    0x9b40b5(%rip),%r12        # d9a1f8 <memcpy@GLIBC_2.14>
+  3e6143:	mov    $0x98,%edx
+  3e6148:	mov    %r13,%rdi
+  3e614b:	call   *%r12
+  3e614e:	lea    0x1e8(%rsp),%rdi
+  3e6156:	mov    $0x98,%edx
+  3e615b:	mov    %r13,%rsi
+  3e615e:	call   *%r12
+  3e6161:	mov    0x10(%rsp),%r12
+  3e6166:	cmpb   $0x0,0xac(%r12)
+  3e616f:	je     3e6190 <maelstrom::cuda::solver::CudaSolver::step+0xf0>
+  3e6171:	lea    0x30(%rsp),%rdi
+  3e6176:	mov    %r12,%rsi
+  3e6179:	call   *0x9b4549(%rip)        # d9a6c8 <_DYNAMIC+0x750>
+  3e617f:	cmpb   $0x9,0x30(%rsp)
+  3e6184:	je     3e61e6 <maelstrom::cuda::solver::CudaSolver::step+0x146>
+  3e6186:	movups 0x30(%rsp),%xmm0
+  3e618b:	jmp    3e6252 <maelstrom::cuda::solver::CudaSolver::step+0x1b2>
+  3e6190:	lea    0x30(%rsp),%r13
+  3e6195:	lea    0x1e8(%rsp),%rsi
+  3e619d:	mov    $0x98,%edx
+  3e61a2:	mov    %r13,%rdi
+  3e61a5:	call   *0x9b404d(%rip)        # d9a1f8 <memcpy@GLIBC_2.14>
+  3e61ab:	mov    %rbp,(%rsp)
+  3e61af:	lea    0x1d8(%rsp),%rdi
+  3e61b7:	mov    %r12,%rsi
+  3e61ba:	mov    %r13,%rdx
+  3e61bd:	mov    0x178(%rsp),%rcx
+  3e61c5:	mov    0x20(%rsp),%r8
+  3e61ca:	mov    %r14,%r9
+  3e61cd:	call   *0x9b44fd(%rip)        # d9a6d0 <_DYNAMIC+0x758>
+  3e61d3:	cmpb   $0x9,0x1d8(%rsp)
+  3e61db:	jne    3e624a <maelstrom::cuda::solver::CudaSolver::step+0x1aa>
+  3e61dd:	movb   $0x1,0xac(%r12)
+  3e61e6:	lea    0x30(%rsp),%r14
+  3e61eb:	lea    0x1e8(%rsp),%rsi
+  3e61f3:	mov    $0x98,%edx
+  3e61f8:	mov    %r14,%rdi
+  3e61fb:	call   *0x9b3ff7(%rip)        # d9a1f8 <memcpy@GLIBC_2.14>
+  3e6201:	mov    0xa8(%r12),%r8d
+  3e6209:	lea    0xd0(%rsp),%rdi
+  3e6211:	mov    %r12,%rsi
+  3e6214:	mov    %r14,%rdx
+  3e6217:	xor    %ecx,%ecx
+  3e6219:	call   *0x9b44b9(%rip)        # d9a6d8 <_DYNAMIC+0x760>
+  3e621f:	mov    0xd8(%rsp),%rax
+  3e6227:	mov    0xe0(%rsp),%r13
+  3e622f:	cmpb   $0x0,0xd0(%rsp)
+  3e6237:	je     3e627c <maelstrom::cuda::solver::CudaSolver::step+0x1dc>
+  3e6239:	movb   $0x6,0x8(%rbx)
+  3e623d:	mov    %rax,0x10(%rbx)
+  3e6241:	mov    %r13,0x18(%rbx)
+  3e6245:	jmp    3e630e <maelstrom::cuda::solver::CudaSolver::step+0x26e>
+  3e624a:	movups 0x1d8(%rsp),%xmm0
+  3e6252:	movaps %xmm0,0xd0(%rsp)
+  3e625a:	movups %xmm0,0x37(%rsp)
+  3e625f:	movb   $0x6,0x8(%rbx)
+  3e6263:	movupd 0x30(%rsp),%xmm0
+  3e6269:	movupd %xmm0,0x9(%rbx)
+  3e626e:	mov    0x3f(%rsp),%rax
+  3e6273:	mov    %rax,0x18(%rbx)
+  3e6277:	jmp    3e630e <maelstrom::cuda::solver::CudaSolver::step+0x26e>
+  3e627c:	cmp    $0xffffffffffffffff,%rax
+  3e6280:	je     3e62b0 <maelstrom::cuda::solver::CudaSolver::step+0x210>
+  3e6282:	mov    %rax,%rcx
+  3e6285:	shr    $0x20,%rcx
+  3e6289:	lea    -0x47(%rax),%edi
+  3e628c:	mov    $0x6,%sil
+  3e628f:	mov    $0x8,%edx
+  3e6294:	cmp    $0xffffffba,%edi
+  3e6297:	jb     3e62ae <maelstrom::cuda::solver::CudaSolver::step+0x20e>
+  3e6299:	mov    0x1e8(%rsp),%edi
+  3e62a0:	cmp    %edi,%ecx
+  3e62a2:	jae    3e62ae <maelstrom::cuda::solver::CudaSolver::step+0x20e>
+  3e62a4:	mov    $0x7,%edx
+  3e62a9:	cmp    $0x34,%eax
+  3e62ac:	jne    3e62e3 <maelstrom::cuda::solver::CudaSolver::step+0x243>
+  3e62ae:	jmp    3e62fc <maelstrom::cuda::solver::CudaSolver::step+0x25c>
+  3e62b0:	mov    0xa8(%r12),%ecx
+  3e62b8:	test   %rcx,%rcx
+  3e62bb:	je     3e70d1 <maelstrom::cuda::solver::CudaSolver::step+0x1031>
+  3e62c1:	movabs $0x8000000000000000,%rbp
+  3e62cb:	mov    0x20(%rsp),%rax
+  3e62d0:	mov    %rax,%rdx
+  3e62d3:	shr    $0x20,%rdx
+  3e62d7:	je     3e632a <maelstrom::cuda::solver::CudaSolver::step+0x28a>
+  3e62d9:	xor    %edx,%edx
+  3e62db:	div    %rcx
+  3e62de:	mov    %rax,%r14
+  3e62e1:	jmp    3e6331 <maelstrom::cuda::solver::CudaSolver::step+0x291>
+  3e62e3:	mov    %eax,%esi
+  3e62e5:	shl    $0x4,%rsi
+  3e62e9:	lea    0x95a8d0(%rip),%rdi        # d40bc0 <anon.042f986217247475ed64671001dd7f81.68.llvm.13633431881088916572+0x78>
+  3e62f0:	mov    (%rsi,%rdi,1),%rcx
+  3e62f4:	mov    0x8(%rsi,%rdi,1),%rdi
+  3e62f9:	mov    $0x9,%sil
+  3e62fc:	mov    %sil,0x8(%rbx)
+  3e6300:	mov    %edx,0x10(%rbx)
+  3e6303:	mov    %eax,0x14(%rbx)
+  3e6306:	mov    %rcx,0x18(%rbx)
+  3e630a:	mov    %rdi,0x20(%rbx)
+  3e630e:	movq   $0x1,(%rbx)
+  3e6315:	mov    %rbx,%rax
+  3e6318:	add    $0x308,%rsp
+  3e631f:	pop    %rbx
+  3e6320:	pop    %r12
+  3e6322:	pop    %r13
+  3e6324:	pop    %r14
+  3e6326:	pop    %r15
+  3e6328:	pop    %rbp
+  3e6329:	ret
+  3e632a:	xor    %edx,%edx
+  3e632c:	div    %ecx
+  3e632e:	mov    %eax,%r14d
+  3e6331:	cmp    $0x1,%rdx
+  3e6335:	sbb    $0xffffffffffffffff,%r14
+  3e6339:	lea    0x30(%rsp),%rdi
+  3e633e:	mov    %r12,%rsi
+  3e6341:	mov    $0x7,%edx
+  3e6346:	mov    %r14,%rcx
+  3e6349:	call   4db8a0 <maelstrom::cuda::native::Context::download>
+  3e634e:	mov    0x30(%rsp),%rcx
+  3e6353:	mov    0x38(%rsp),%rsi
+  3e6358:	mov    0x40(%rsp),%rax
+  3e635d:	mov    %rcx,0x8(%rsp)
+  3e6362:	cmp    %rbp,%rcx
+  3e6365:	jne    3e6374 <maelstrom::cuda::solver::CudaSolver::step+0x2d4>
+  3e6367:	movb   $0x6,0x8(%rbx)
+  3e636b:	mov    %rsi,0x10(%rbx)
+  3e636f:	jmp    3e6273 <maelstrom::cuda::solver::CudaSolver::step+0x1d3>
+  3e6374:	cmp    $0xffffffffffffffff,%r13
+  3e6378:	mov    %rsi,0x28(%rsp)
+  3e637d:	je     3e63ae <maelstrom::cuda::solver::CudaSolver::step+0x30e>
+  3e637f:	mov    %r13,%rax
+  3e6382:	shr    $0x20,%rax
+  3e6386:	lea    -0x47(%r13),%esi
+  3e638a:	mov    $0x6,%dl
+  3e638c:	mov    $0x8,%ecx
+  3e6391:	cmp    $0xffffffba,%esi
+  3e6394:	jb     3e63ac <maelstrom::cuda::solver::CudaSolver::step+0x30c>
+  3e6396:	mov    0x1e8(%rsp),%esi
+  3e639d:	cmp    %esi,%eax
+  3e639f:	jae    3e63ac <maelstrom::cuda::solver::CudaSolver::step+0x30c>
+  3e63a1:	mov    $0x7,%ecx
+  3e63a6:	cmp    $0x34,%r13d
+  3e63aa:	jne    3e63c8 <maelstrom::cuda::solver::CudaSolver::step+0x328>
+  3e63ac:	jmp    3e63e1 <maelstrom::cuda::solver::CudaSolver::step+0x341>
+  3e63ae:	test   %rax,%rax
+  3e63b1:	je     3e6404 <maelstrom::cuda::solver::CudaSolver::step+0x364>
+  3e63b3:	cmp    $0x9,%rax
+  3e63b7:	mov    0x8(%rsp),%r13
+  3e63bc:	jae    3e6411 <maelstrom::cuda::solver::CudaSolver::step+0x371>
+  3e63be:	xorps  %xmm1,%xmm1
+  3e63c1:	xor    %ecx,%ecx
+  3e63c3:	jmp    3e652e <maelstrom::cuda::solver::CudaSolver::step+0x48e>
+  3e63c8:	mov    %r13d,%edx
+  3e63cb:	shl    $0x4,%rdx
+  3e63cf:	lea    0x95a7ea(%rip),%rsi        # d40bc0 <anon.042f986217247475ed64671001dd7f81.68.llvm.13633431881088916572+0x78>
+  3e63d6:	mov    (%rdx,%rsi,1),%rax
+  3e63da:	mov    0x8(%rdx,%rsi,1),%rsi
+  3e63df:	mov    $0x9,%dl
+  3e63e1:	mov    %dl,0x8(%rbx)
+  3e63e4:	mov    %ecx,0x10(%rbx)
+  3e63e7:	mov    %r13d,0x14(%rbx)
+  3e63eb:	mov    %rax,0x18(%rbx)
+  3e63ef:	mov    %rsi,0x20(%rbx)
+  3e63f3:	movq   $0x1,(%rbx)
+  3e63fa:	mov    0x8(%rsp),%r13
+  3e63ff:	jmp    3e65f4 <maelstrom::cuda::solver::CudaSolver::step+0x554>
+  3e6404:	xorps  %xmm0,%xmm0
+  3e6407:	mov    0x8(%rsp),%r13
+  3e640c:	jmp    3e655f <maelstrom::cuda::solver::CudaSolver::step+0x4bf>
+  3e6411:	mov    %eax,%ecx
+  3e6413:	and    $0x7,%ecx
+  3e6416:	mov    $0x8,%edx
+  3e641b:	cmovne %rcx,%rdx
+  3e641f:	mov    %rax,%rcx
+  3e6422:	sub    %rdx,%rcx
+  3e6425:	lea    0xe0(%rsi),%rdx
+  3e642c:	xorps  %xmm0,%xmm0
+  3e642f:	mov    %rcx,%rsi
+  3e6432:	xorps  %xmm1,%xmm1
+  3e6435:	movss  -0xe0(%rdx),%xmm2
+  3e643d:	movss  -0xc0(%rdx),%xmm3
+  3e6445:	unpcklps %xmm3,%xmm2
+  3e6448:	movss  -0xa0(%rdx),%xmm3
+  3e6450:	movss  -0x80(%rdx),%xmm4
+  3e6455:	unpcklps %xmm4,%xmm3
+  3e6458:	movlhps %xmm3,%xmm2
+  3e645b:	movss  (%rdx),%xmm3
+  3e645f:	movss  -0x20(%rdx),%xmm4
+  3e6464:	unpcklps %xmm3,%xmm4
+  3e6467:	movss  -0x40(%rdx),%xmm3
+  3e646c:	movss  -0x60(%rdx),%xmm5
+  3e6471:	unpcklps %xmm3,%xmm5
+  3e6474:	movlhps %xmm4,%xmm5
+  3e6477:	movaps %xmm0,%xmm3
+  3e647a:	maxps  %xmm2,%xmm0
+  3e647d:	movaps %xmm0,%xmm2
+  3e6480:	cmpunordps %xmm0,%xmm2
+  3e6484:	andps  %xmm2,%xmm3
+  3e6487:	andnps %xmm0,%xmm2
+  3e648a:	movaps %xmm2,%xmm0
+  3e648d:	orps   %xmm3,%xmm0
+  3e6490:	movaps %xmm1,%xmm2
+  3e6493:	maxps  %xmm5,%xmm1
+  3e6496:	movaps %xmm1,%xmm3
+  3e6499:	cmpunordps %xmm1,%xmm3
+  3e649d:	andps  %xmm3,%xmm2
+  3e64a0:	andnps %xmm1,%xmm3
+  3e64a3:	movaps %xmm3,%xmm1
+  3e64a6:	orps   %xmm2,%xmm1
+  3e64a9:	add    $0x100,%rdx
+  3e64b0:	add    $0xfffffffffffffff8,%rsi
+  3e64b4:	jne    3e6435 <maelstrom::cuda::solver::CudaSolver::step+0x395>
+  3e64ba:	movaps %xmm0,%xmm2
+  3e64bd:	maxps  %xmm1,%xmm2
+  3e64c0:	movaps %xmm2,%xmm3
+  3e64c3:	cmpunordps %xmm2,%xmm3
+  3e64c7:	andps  %xmm3,%xmm0
+  3e64ca:	andnps %xmm2,%xmm3
+  3e64cd:	orps   %xmm0,%xmm3
+  3e64d0:	pshufd $0xff,%xmm3,%xmm0
+  3e64d5:	pshufd $0xee,%xmm3,%xmm2
+  3e64da:	pshufd $0x55,%xmm3,%xmm4
+  3e64df:	movaps %xmm3,%xmm1
+  3e64e2:	cmpunordss %xmm3,%xmm1
+  3e64e7:	movaps %xmm1,%xmm5
+  3e64ea:	andps  %xmm4,%xmm5
+  3e64ed:	maxss  %xmm3,%xmm4
+  3e64f1:	andnps %xmm4,%xmm1
+  3e64f4:	orps   %xmm5,%xmm1
+  3e64f7:	movdqa %xmm2,%xmm3
+  3e64fb:	maxss  %xmm1,%xmm3
+  3e64ff:	cmpunordss %xmm1,%xmm1
+  3e6504:	movaps %xmm1,%xmm4
+  3e6507:	andnps %xmm3,%xmm4
+  3e650a:	andps  %xmm2,%xmm1
+  3e650d:	orps   %xmm4,%xmm1
+  3e6510:	movdqa %xmm0,%xmm2
+  3e6514:	maxss  %xmm1,%xmm2
+  3e6518:	cmpunordss %xmm1,%xmm1
+  3e651d:	movaps %xmm1,%xmm3
+  3e6520:	andnps %xmm2,%xmm3
+  3e6523:	andps  %xmm0,%xmm1
+  3e6526:	orps   %xmm3,%xmm1
+  3e6529:	mov    0x28(%rsp),%rsi
+  3e652e:	sub    %rcx,%rax
+  3e6531:	shl    $0x5,%rcx
+  3e6535:	add    %rsi,%rcx
+  3e6538:	movaps %xmm1,%xmm2
+  3e653b:	maxss  (%rcx),%xmm2
+  3e653f:	movaps %xmm2,%xmm0
+  3e6542:	cmpunordss %xmm2,%xmm0
+  3e6547:	movaps %xmm0,%xmm3
+  3e654a:	andnps %xmm2,%xmm3
+  3e654d:	andps  %xmm1,%xmm0
+  3e6550:	orps   %xmm3,%xmm0
+  3e6553:	add    $0x20,%rcx
+  3e6557:	movaps %xmm0,%xmm1
+  3e655a:	dec    %rax
+  3e655d:	jne    3e6538 <maelstrom::cuda::solver::CudaSolver::step+0x498>
+  3e655f:	movss  0x1f8(%rsp),%xmm1
+  3e6568:	movss  0x130(%r15),%xmm3
+  3e6571:	movss  0x180(%r15),%xmm2
+  3e657a:	lea    0x30(%rsp),%rdi
+  3e657f:	call   *0x9b415b(%rip)        # d9a6e0 <_DYNAMIC+0x768>
+  3e6585:	mov    0x30(%rsp),%eax
+  3e6589:	movups 0x34(%rsp),%xmm0
+  3e658e:	movaps %xmm0,0xd0(%rsp)
+  3e6596:	cmp    $0x14,%eax
+  3e6599:	jne    3e65ca <maelstrom::cuda::solver::CudaSolver::step+0x52a>
+  3e659b:	mov    0x348(%rsp),%rax
+  3e65a3:	movaps 0xd0(%rsp),%xmm0
+  3e65ab:	movaps %xmm0,0x280(%rsp)
+  3e65b3:	mov    (%rax),%rcx
+  3e65b6:	mov    (%rcx),%rax
+  3e65b9:	mov    (%rax),%rax
+  3e65bc:	movzbl 0x10(%rax),%eax
+  3e65c0:	test   %al,%al
+  3e65c2:	je     3e6619 <maelstrom::cuda::solver::CudaSolver::step+0x579>
+  3e65c4:	movb   $0xc,0x8(%rbx)
+  3e65c8:	jmp    3e65ed <maelstrom::cuda::solver::CudaSolver::step+0x54d>
+  3e65ca:	mov    0x54(%rsp),%ecx
+  3e65ce:	mov    %ecx,0x34(%rbx)
+  3e65d1:	movups 0x44(%rsp),%xmm0
+  3e65d6:	movups %xmm0,0x24(%rbx)
+  3e65da:	movaps 0xd0(%rsp),%xmm0
+  3e65e2:	movups %xmm0,0x14(%rbx)
+  3e65e6:	movb   $0x9,0x8(%rbx)
+  3e65ea:	mov    %eax,0x10(%rbx)
+  3e65ed:	movq   $0x1,(%rbx)
+  3e65f4:	test   %r13,%r13
+  3e65f7:	je     3e6315 <maelstrom::cuda::solver::CudaSolver::step+0x275>
+  3e65fd:	shl    $0x5,%r13
+  3e6601:	mov    $0x4,%edx
+  3e6606:	mov    0x28(%rsp),%rdi
+  3e660b:	mov    %r13,%rsi
+  3e660e:	call   *0x9b3bec(%rip)        # d9a200 <_DYNAMIC+0x288>
+  3e6614:	jmp    3e6315 <maelstrom::cuda::solver::CudaSolver::step+0x275>
+  3e6619:	mov    %rcx,0x18(%rsp)
+  3e661e:	lea    0x30(%rsp),%r13
+  3e6623:	lea    0x1e8(%rsp),%rsi
+  3e662b:	mov    $0x98,%edx
+  3e6630:	mov    %r13,%rdi
+  3e6633:	call   *0x9b3bbf(%rip)        # d9a1f8 <memcpy@GLIBC_2.14>
+  3e6639:	mov    0xa8(%r12),%r8d
+  3e6641:	lea    0xd0(%rsp),%rdi
+  3e6649:	mov    %r12,%rsi
+  3e664c:	mov    %r13,%rdx
+  3e664f:	mov    0x8(%rsp),%r13
+  3e6654:	mov    $0x1,%ecx
+  3e6659:	call   *0x9b4079(%rip)        # d9a6d8 <_DYNAMIC+0x760>
+  3e665f:	mov    0xd8(%rsp),%rax
+  3e6667:	cmpb   $0x0,0xd0(%rsp)
+  3e666f:	je     3e668a <maelstrom::cuda::solver::CudaSolver::step+0x5ea>
+  3e6671:	mov    0xe0(%rsp),%rcx
+  3e6679:	movb   $0x6,0x8(%rbx)
+  3e667d:	mov    %rax,0x10(%rbx)
+  3e6681:	mov    %rcx,0x18(%rbx)
+  3e6685:	jmp    3e65ed <maelstrom::cuda::solver::CudaSolver::step+0x54d>
+  3e668a:	cmp    $0xffffffffffffffff,%rax
+  3e668e:	je     3e66be <maelstrom::cuda::solver::CudaSolver::step+0x61e>
+  3e6690:	mov    %rax,%rcx
+  3e6693:	shr    $0x20,%rcx
+  3e6697:	lea    -0x47(%rax),%edi
+  3e669a:	mov    $0x6,%sil
+  3e669d:	mov    $0x8,%edx
+  3e66a2:	cmp    $0xffffffba,%edi
+  3e66a5:	jb     3e66bc <maelstrom::cuda::solver::CudaSolver::step+0x61c>
+  3e66a7:	mov    0x1e8(%rsp),%edi
+  3e66ae:	cmp    %edi,%ecx
+  3e66b0:	jae    3e66bc <maelstrom::cuda::solver::CudaSolver::step+0x61c>
+  3e66b2:	mov    $0x7,%edx
+  3e66b7:	cmp    $0x34,%eax
+  3e66ba:	jne    3e670f <maelstrom::cuda::solver::CudaSolver::step+0x66f>
+  3e66bc:	jmp    3e6728 <maelstrom::cuda::solver::CudaSolver::step+0x688>
+  3e66be:	mov    0x18(%rsp),%rax
+  3e66c3:	mov    (%rax),%rax
+  3e66c6:	mov    (%rax),%rax
+  3e66c9:	movzbl 0x10(%rax),%eax
+  3e66cd:	test   %al,%al
+  3e66cf:	jne    3e65c4 <maelstrom::cuda::solver::CudaSolver::step+0x524>
+  3e66d5:	lea    0x30(%rsp),%rdi
+  3e66da:	mov    %r12,%rsi
+  3e66dd:	mov    $0x7,%edx
+  3e66e2:	mov    %r14,%rcx
+  3e66e5:	call   4db8a0 <maelstrom::cuda::native::Context::download>
+  3e66ea:	mov    0x30(%rsp),%rsi
+  3e66ef:	mov    0x38(%rsp),%rdi
+  3e66f4:	mov    0x40(%rsp),%rax
+  3e66f9:	cmp    %rbp,%rsi
+  3e66fc:	jne    3e673f <maelstrom::cuda::solver::CudaSolver::step+0x69f>
+  3e66fe:	movb   $0x6,0x8(%rbx)
+  3e6702:	mov    %rdi,0x10(%rbx)
+  3e6706:	mov    %rax,0x18(%rbx)
+  3e670a:	jmp    3e65ed <maelstrom::cuda::solver::CudaSolver::step+0x54d>
+  3e670f:	mov    %eax,%esi
+  3e6711:	shl    $0x4,%rsi
+  3e6715:	lea    0x95a4a4(%rip),%rdi        # d40bc0 <anon.042f986217247475ed64671001dd7f81.68.llvm.13633431881088916572+0x78>
+  3e671c:	mov    (%rsi,%rdi,1),%rcx
+  3e6720:	mov    0x8(%rsi,%rdi,1),%rdi
+  3e6725:	mov    $0x9,%sil
+  3e6728:	mov    %sil,0x8(%rbx)
+  3e672c:	mov    %edx,0x10(%rbx)
+  3e672f:	mov    %eax,0x14(%rbx)
+  3e6732:	mov    %rcx,0x18(%rbx)
+  3e6736:	mov    %rdi,0x20(%rbx)
+  3e673a:	jmp    3e65ed <maelstrom::cuda::solver::CudaSolver::step+0x54d>
+  3e673f:	test   %rax,%rax
+  3e6742:	je     3e677f <maelstrom::cuda::solver::CudaSolver::step+0x6df>
+  3e6744:	shl    $0x5,%rax
+  3e6748:	lea    -0x20(%rax),%rcx
+  3e674c:	cmp    $0x40,%rcx
+  3e6750:	jae    3e67ce <maelstrom::cuda::solver::CudaSolver::step+0x72e>
+  3e6752:	movaps -0x3629ea(%rip),%xmm8        # 83d70 <anon.0e0edc72c1e9894fe3cef1fe23ffbeb2.121.llvm.12830958228495614318+0x10>
+  3e675a:	movaps -0x361c82(%rip),%xmm10        # 84ae0 <anon.891684e8a2e81a13323a59633f82a832.62.llvm.18041762805697959234+0x70>
+  3e6762:	movss  -0x35c132(%rip),%xmm5        # 8a638 <anon.8e83e415fd65a90fcf1d545ccf80d48e.400.llvm.6749686346895403143+0x58>
+  3e676a:	movss  -0x35c1f7(%rip),%xmm9        # 8a57c <anon.d622f808f1a2e0084df6fc9a8f706a5c.86.llvm.15921665982885168594+0x8>
+  3e6773:	xorpd  %xmm7,%xmm7
+  3e6777:	mov    %rdi,%rcx
+  3e677a:	jmp    3e6a64 <maelstrom::cuda::solver::CudaSolver::step+0x9c4>
+  3e677f:	movaps -0x362a16(%rip),%xmm0        # 83d70 <anon.0e0edc72c1e9894fe3cef1fe23ffbeb2.121.llvm.12830958228495614318+0x10>
+  3e6786:	movaps %xmm0,0x1a0(%rsp)
+  3e678e:	movaps -0x361cb5(%rip),%xmm0        # 84ae0 <anon.891684e8a2e81a13323a59633f82a832.62.llvm.18041762805697959234+0x70>
+  3e6795:	movaps %xmm0,0x180(%rsp)
+  3e679d:	xorps  %xmm0,%xmm0
+  3e67a0:	movsd  %xmm0,0x170(%rsp)
+  3e67a9:	movss  -0x35c235(%rip),%xmm0        # 8a57c <anon.d622f808f1a2e0084df6fc9a8f706a5c.86.llvm.15921665982885168594+0x8>
+  3e67b1:	movaps %xmm0,0x1b0(%rsp)
+  3e67b9:	movss  -0x35c189(%rip),%xmm0        # 8a638 <anon.8e83e415fd65a90fcf1d545ccf80d48e.400.llvm.6749686346895403143+0x58>
+  3e67c1:	movaps %xmm0,0x190(%rsp)
+  3e67c9:	jmp    3e6b6c <maelstrom::cuda::solver::CudaSolver::step+0xacc>
+  3e67ce:	mov    %rcx,%rdx
+  3e67d1:	shr    $0x5,%rdx
+  3e67d5:	xor    %r8d,%r8d
+  3e67d8:	test   $0x20,%cl
+  3e67db:	sete   %r8b
+  3e67df:	or     $0xfffffffffffffffe,%r8
+  3e67e3:	add    %r8,%rdx
+  3e67e6:	inc    %rdx
+  3e67e9:	mov    %rdx,%rcx
+  3e67ec:	shl    $0x5,%rcx
+  3e67f0:	add    %rdi,%rcx
+  3e67f3:	movaps -0x361d1a(%rip),%xmm2        # 84ae0 <anon.891684e8a2e81a13323a59633f82a832.62.llvm.18041762805697959234+0x70>
+  3e67fa:	movaps -0x362a91(%rip),%xmm5        # 83d70 <anon.0e0edc72c1e9894fe3cef1fe23ffbeb2.121.llvm.12830958228495614318+0x10>
+  3e6801:	xorpd  %xmm6,%xmm6
+  3e6805:	mov    %rdi,%r8
+  3e6808:	movaps %xmm5,%xmm4
+  3e680b:	movaps %xmm5,%xmm3
+  3e680e:	movaps %xmm2,%xmm1
+  3e6811:	movaps %xmm2,%xmm0
+  3e6814:	movups (%r8),%xmm13
+  3e6818:	movups 0x10(%r8),%xmm7
+  3e681d:	movups 0x20(%r8),%xmm14
+  3e6822:	movups 0x30(%r8),%xmm15
+  3e6827:	movaps %xmm14,%xmm12
+  3e682b:	shufps $0x11,%xmm13,%xmm12
+  3e6830:	shufps $0xe2,%xmm13,%xmm12
+  3e6835:	movaps %xmm13,%xmm11
+  3e6839:	unpckhps %xmm14,%xmm11
+  3e683d:	movaps %xmm14,%xmm10
+  3e6841:	shufps $0x33,%xmm13,%xmm10
+  3e6846:	shufps $0xe2,%xmm13,%xmm10
+  3e684b:	movaps %xmm7,%xmm9
+  3e684f:	unpcklps %xmm15,%xmm9
+  3e6853:	movaps %xmm15,%xmm8
+  3e6857:	shufps $0x11,%xmm7,%xmm8
+  3e685c:	shufps $0xe2,%xmm7,%xmm8
+  3e6861:	unpckhps %xmm15,%xmm7
+  3e6865:	unpcklps %xmm14,%xmm13
+  3e6869:	cvtps2pd %xmm13,%xmm13
+  3e686d:	movapd %xmm6,%xmm14
+  3e6872:	maxpd  %xmm13,%xmm6
+  3e6877:	movapd %xmm6,%xmm13
+  3e687c:	cmpunordpd %xmm6,%xmm13
+  3e6882:	andpd  %xmm13,%xmm14
+  3e6887:	andnpd %xmm6,%xmm13
+  3e688c:	movapd %xmm13,%xmm6
+  3e6891:	orpd   %xmm14,%xmm6
+  3e6896:	movaps %xmm5,%xmm13
+  3e689a:	minps  %xmm12,%xmm5
+  3e689e:	movaps %xmm5,%xmm12
+  3e68a2:	cmpunordps %xmm5,%xmm12
+  3e68a7:	andps  %xmm12,%xmm13
+  3e68ab:	andnps %xmm5,%xmm12
+  3e68af:	movaps %xmm12,%xmm5
+  3e68b3:	orps   %xmm13,%xmm5
+  3e68b7:	movaps %xmm4,%xmm12
+  3e68bb:	minps  %xmm11,%xmm4
+  3e68bf:	movaps %xmm4,%xmm11
+  3e68c3:	cmpunordps %xmm4,%xmm11
+  3e68c8:	andps  %xmm11,%xmm12
+  3e68cc:	andnps %xmm4,%xmm11
+  3e68d0:	movaps %xmm11,%xmm4
+  3e68d4:	orps   %xmm12,%xmm4
+  3e68d8:	movaps %xmm3,%xmm11
+  3e68dc:	minps  %xmm10,%xmm3
+  3e68e0:	movaps %xmm3,%xmm10
+  3e68e4:	cmpunordps %xmm3,%xmm10
+  3e68e9:	andps  %xmm10,%xmm11
+  3e68ed:	andnps %xmm3,%xmm10
+  3e68f1:	movaps %xmm10,%xmm3
+  3e68f5:	orps   %xmm11,%xmm3
+  3e68f9:	movaps %xmm2,%xmm10
+  3e68fd:	maxps  %xmm9,%xmm2
+  3e6901:	movaps %xmm2,%xmm9
+  3e6905:	cmpunordps %xmm2,%xmm9
+  3e690a:	andps  %xmm9,%xmm10
+  3e690e:	andnps %xmm2,%xmm9
+  3e6912:	movaps %xmm9,%xmm2
+  3e6916:	orps   %xmm10,%xmm2
+  3e691a:	movaps %xmm1,%xmm9
+  3e691e:	maxps  %xmm8,%xmm1
+  3e6922:	movaps %xmm1,%xmm8
+  3e6926:	cmpunordps %xmm1,%xmm8
+  3e692b:	andps  %xmm8,%xmm9
+  3e692f:	andnps %xmm1,%xmm8
+  3e6933:	movaps %xmm8,%xmm1
+  3e6937:	orps   %xmm9,%xmm1
+  3e693b:	movaps %xmm0,%xmm8
+  3e693f:	maxps  %xmm7,%xmm0
+  3e6942:	movaps %xmm0,%xmm7
+  3e6945:	cmpunordps %xmm0,%xmm7
+  3e6949:	andps  %xmm7,%xmm8
+  3e694d:	andnps %xmm0,%xmm7
+  3e6950:	movaps %xmm7,%xmm0
+  3e6953:	orps   %xmm8,%xmm0
+  3e6957:	add    $0x40,%r8
+  3e695b:	add    $0xfffffffffffffffe,%rdx
+  3e695f:	jne    3e6814 <maelstrom::cuda::solver::CudaSolver::step+0x774>
+  3e6965:	movapd %xmm6,%xmm8
+  3e696a:	unpckhpd %xmm6,%xmm8
+  3e696f:	movapd %xmm6,%xmm7
+  3e6973:	cmpunordsd %xmm6,%xmm7
+  3e6978:	movapd %xmm7,%xmm9
+  3e697d:	andpd  %xmm8,%xmm9
+  3e6982:	maxsd  %xmm6,%xmm8
+  3e6987:	andnpd %xmm8,%xmm7
+  3e698c:	orpd   %xmm9,%xmm7
+  3e6991:	movaps %xmm5,%xmm6
+  3e6994:	shufps $0x55,%xmm5,%xmm6
+  3e6998:	movaps %xmm5,%xmm9
+  3e699c:	cmpunordss %xmm5,%xmm9
+  3e69a2:	movaps %xmm9,%xmm8
+  3e69a6:	andps  %xmm6,%xmm8
+  3e69aa:	minss  %xmm5,%xmm6
+  3e69ae:	andnps %xmm6,%xmm9
+  3e69b2:	orps   %xmm8,%xmm9
+  3e69b6:	movaps %xmm4,%xmm5
+  3e69b9:	shufps $0x55,%xmm4,%xmm5
+  3e69bd:	movaps %xmm4,%xmm8
+  3e69c1:	cmpunordss %xmm4,%xmm8
+  3e69c7:	movaps %xmm8,%xmm6
+  3e69cb:	andps  %xmm5,%xmm6
+  3e69ce:	minss  %xmm4,%xmm5
+  3e69d2:	andnps %xmm5,%xmm8
+  3e69d6:	orps   %xmm6,%xmm8
+  3e69da:	movaps %xmm3,%xmm5
+  3e69dd:	shufps $0x55,%xmm3,%xmm5
+  3e69e1:	movaps %xmm3,%xmm4
+  3e69e4:	cmpunordss %xmm3,%xmm4
+  3e69e9:	movaps %xmm4,%xmm6
+  3e69ec:	andps  %xmm5,%xmm6
+  3e69ef:	minss  %xmm3,%xmm5
+  3e69f3:	andnps %xmm5,%xmm4
+  3e69f6:	orps   %xmm6,%xmm4
+  3e69f9:	movaps %xmm2,%xmm3
+  3e69fc:	shufps $0x55,%xmm2,%xmm3
+  3e6a00:	movaps %xmm2,%xmm6
+  3e6a03:	cmpunordss %xmm2,%xmm6
+  3e6a08:	movaps %xmm6,%xmm5
+  3e6a0b:	andps  %xmm3,%xmm5
+  3e6a0e:	maxss  %xmm2,%xmm3
+  3e6a12:	andnps %xmm3,%xmm6
+  3e6a15:	orps   %xmm5,%xmm6
+  3e6a18:	movaps %xmm6,%xmm5
+  3e6a1b:	movaps %xmm1,%xmm2
+  3e6a1e:	shufps $0x55,%xmm1,%xmm2
+  3e6a22:	movaps %xmm1,%xmm6
+  3e6a25:	cmpunordss %xmm1,%xmm6
+  3e6a2a:	movaps %xmm6,%xmm3
+  3e6a2d:	andps  %xmm2,%xmm3
+  3e6a30:	maxss  %xmm1,%xmm2
+  3e6a34:	andnps %xmm2,%xmm6
+  3e6a37:	orps   %xmm3,%xmm6
+  3e6a3a:	movaps %xmm0,%xmm1
+  3e6a3d:	shufps $0x55,%xmm0,%xmm1
+  3e6a41:	movaps %xmm0,%xmm2
+  3e6a44:	cmpunordss %xmm0,%xmm2
+  3e6a49:	movaps %xmm2,%xmm3
+  3e6a4c:	andps  %xmm1,%xmm3
+  3e6a4f:	maxss  %xmm0,%xmm1
+  3e6a53:	andnps %xmm1,%xmm2
+  3e6a56:	orps   %xmm3,%xmm2
+  3e6a59:	unpcklps %xmm2,%xmm6
+  3e6a5c:	movaps %xmm6,%xmm10
+  3e6a60:	unpcklps %xmm4,%xmm8
+  3e6a64:	add    %rdi,%rax
+  3e6a67:	movaps %xmm9,%xmm6
+  3e6a6b:	movaps %xmm5,%xmm9
+  3e6a6f:	movss  (%rcx),%xmm0
+  3e6a73:	movsd  0x8(%rcx),%xmm2
+  3e6a78:	movsd  0x14(%rcx),%xmm1
+  3e6a7d:	cvtss2sd %xmm0,%xmm0
+  3e6a81:	movapd %xmm7,%xmm3
+  3e6a85:	maxsd  %xmm0,%xmm3
+  3e6a89:	movapd %xmm3,%xmm0
+  3e6a8d:	cmpunordsd %xmm3,%xmm0
+  3e6a92:	movapd %xmm0,%xmm4
+  3e6a96:	andnpd %xmm3,%xmm4
+  3e6a9a:	andpd  %xmm7,%xmm0
+  3e6a9e:	orpd   %xmm4,%xmm0
+  3e6aa2:	movaps %xmm6,%xmm3
+  3e6aa5:	minss  0x4(%rcx),%xmm3
+  3e6aaa:	movaps %xmm3,%xmm4
+  3e6aad:	cmpunordss %xmm3,%xmm4
+  3e6ab2:	movaps %xmm4,%xmm5
+  3e6ab5:	andnps %xmm3,%xmm5
+  3e6ab8:	andps  %xmm6,%xmm4
+  3e6abb:	orps   %xmm5,%xmm4
+  3e6abe:	movaps %xmm4,%xmm6
+  3e6ac1:	movaps %xmm8,%xmm3
+  3e6ac5:	movaps %xmm8,%xmm4
+  3e6ac9:	minps  %xmm2,%xmm4
+  3e6acc:	movaps %xmm4,%xmm2
+  3e6acf:	cmpunordps %xmm4,%xmm2
+  3e6ad3:	andps  %xmm2,%xmm3
+  3e6ad6:	andnps %xmm4,%xmm2
+  3e6ad9:	movaps %xmm2,%xmm8
+  3e6add:	movaps %xmm9,%xmm2
+  3e6ae1:	maxss  0x10(%rcx),%xmm2
+  3e6ae6:	orps   %xmm3,%xmm8
+  3e6aea:	movaps %xmm2,%xmm3
+  3e6aed:	cmpunordss %xmm2,%xmm3
+  3e6af2:	movaps %xmm3,%xmm4
+  3e6af5:	andnps %xmm2,%xmm4
+  3e6af8:	andps  %xmm9,%xmm3
+  3e6afc:	orps   %xmm4,%xmm3
+  3e6aff:	movaps %xmm3,%xmm9
+  3e6b03:	movaps %xmm10,%xmm2
+  3e6b07:	movaps %xmm10,%xmm3
+  3e6b0b:	maxps  %xmm1,%xmm3
+  3e6b0e:	movaps %xmm3,%xmm1
+  3e6b11:	cmpunordps %xmm3,%xmm1
+  3e6b15:	andps  %xmm1,%xmm2
+  3e6b18:	andnps %xmm3,%xmm1
+  3e6b1b:	movaps %xmm1,%xmm10
+  3e6b1f:	orps   %xmm2,%xmm10
+  3e6b23:	add    $0x20,%rcx
+  3e6b27:	movapd %xmm0,%xmm7
+  3e6b2b:	cmp    %rax,%rcx
+  3e6b2e:	jne    3e6a6f <maelstrom::cuda::solver::CudaSolver::step+0x9cf>
+  3e6b34:	movaps %xmm10,0x180(%rsp)
+  3e6b3d:	movaps %xmm9,0x190(%rsp)
+  3e6b46:	movaps %xmm8,0x1a0(%rsp)
+  3e6b4f:	movaps %xmm6,0x1b0(%rsp)
+  3e6b57:	movsd  -0x35ce3f(%rip),%xmm1        # 89d20 <anon.144c268e2b07511792498f891670121c.18.llvm.12341806118788808481+0x8>
+  3e6b5f:	mulsd  %xmm0,%xmm1
+  3e6b63:	movsd  %xmm1,0x170(%rsp)
+  3e6b6c:	movaps 0x1b0(%rsp),%xmm0
+  3e6b74:	movss  %xmm0,0x1c0(%rsp)
+  3e6b7d:	movaps 0x1a0(%rsp),%xmm0
+  3e6b85:	movlps %xmm0,0x1c4(%rsp)
+  3e6b8d:	movaps 0x190(%rsp),%xmm0
+  3e6b95:	movss  %xmm0,0x1cc(%rsp)
+  3e6b9e:	movaps 0x180(%rsp),%xmm0
+  3e6ba6:	movlps %xmm0,0x1d0(%rsp)
+  3e6bae:	test   %rsi,%rsi
+  3e6bb1:	je     3e6bc2 <maelstrom::cuda::solver::CudaSolver::step+0xb22>
+  3e6bb3:	shl    $0x5,%rsi
+  3e6bb7:	mov    $0x4,%edx
+  3e6bbc:	call   *0x9b363e(%rip)        # d9a200 <_DYNAMIC+0x288>
+  3e6bc2:	xor    %eax,%eax
+  3e6bc4:	cmpq   $0x1,0x20(%rsp)
+  3e6bca:	jbe    3e6c15 <maelstrom::cuda::solver::CudaSolver::step+0xb75>
+  3e6bcc:	movaps 0x190(%rsp),%xmm0
+  3e6bd4:	subss  0x1b0(%rsp),%xmm0
+  3e6bdd:	movaps 0x180(%rsp),%xmm1
+  3e6be5:	subps  0x1a0(%rsp),%xmm1
+  3e6bed:	mulss  %xmm0,%xmm0
+  3e6bf1:	mulps  %xmm1,%xmm1
+  3e6bf4:	addss  %xmm1,%xmm0
+  3e6bf8:	shufps $0x55,%xmm1,%xmm1
+  3e6bfc:	addss  %xmm0,%xmm1
+  3e6c00:	movd   %xmm1,%ecx
+  3e6c04:	and    $0x7fffffff,%ecx
+  3e6c0a:	xor    %eax,%eax
+  3e6c0c:	cmp    $0x7f800000,%ecx
+  3e6c12:	setge  %al
+  3e6c15:	mov    %eax,0x1f4(%rsp)
+  3e6c1c:	movss  0x1fc(%rsp),%xmm0
+  3e6c25:	xorps  %xmm1,%xmm1
+  3e6c28:	cvtss2sd %xmm0,%xmm1
+  3e6c2c:	movsd  -0x35dbec(%rip),%xmm0        # 89048 <anon.22130d40becd460f90852e083a9be305.44.llvm.8700189366513006757+0x8>
+  3e6c34:	maxsd  %xmm0,%xmm1
+  3e6c38:	movsd  0x170(%rsp),%xmm2
+  3e6c41:	maxsd  %xmm1,%xmm2
+  3e6c45:	ucomisd %xmm0,%xmm2
+  3e6c49:	jbe    3e6c61 <maelstrom::cuda::solver::CudaSolver::step+0xbc1>
+  3e6c4b:	movapd %xmm2,%xmm1
+  3e6c4f:	movsd  -0x35dc0f(%rip),%xmm0        # 89048 <anon.22130d40becd460f90852e083a9be305.44.llvm.8700189366513006757+0x8>
+  3e6c57:	addsd  %xmm0,%xmm0
+  3e6c5b:	ucomisd %xmm0,%xmm1
+  3e6c5f:	ja     3e6c57 <maelstrom::cuda::solver::CudaSolver::step+0xbb7>
+  3e6c61:	movsd  %xmm0,0x228(%rsp)
+  3e6c6a:	xor    %eax,%eax
+  3e6c6c:	cmpq   $0x7d00,0x20(%rsp)
+  3e6c75:	setae  %al
+  3e6c78:	mov    %eax,0x248(%rsp)
+  3e6c7f:	lea    0x1e8(%rsp),%rsi
+  3e6c87:	lea    0x1c0(%rsp),%rdx
+  3e6c8f:	lea    0x1cc(%rsp),%rcx
+  3e6c97:	mov    0x10(%rsp),%r14
+  3e6c9c:	mov    %r14,%rdi
+  3e6c9f:	call   *0x9b3a43(%rip)        # d9a6e8 <_DYNAMIC+0x770>
+  3e6ca5:	lea    0x30(%rsp),%rdi
+  3e6caa:	lea    0x1e8(%rsp),%rdx
+  3e6cb2:	mov    %r14,%rsi
+  3e6cb5:	call   *0x9b3a35(%rip)        # d9a6f0 <_DYNAMIC+0x778>
+  3e6cbb:	cmpb   $0xe,0x30(%rsp)
+  3e6cc0:	jne    3e6cde <maelstrom::cuda::solver::CudaSolver::step+0xc3e>
+  3e6cc2:	mov    0x18(%rsp),%rax
+  3e6cc7:	mov    (%rax),%rax
+  3e6cca:	mov    (%rax),%rax
+  3e6ccd:	movzbl 0x10(%rax),%eax
+  3e6cd1:	test   %al,%al
+  3e6cd3:	je     3e6d04 <maelstrom::cuda::solver::CudaSolver::step+0xc64>
+  3e6cd5:	movb   $0xc,0x8(%rbx)
+  3e6cd9:	jmp    3e63f3 <maelstrom::cuda::solver::CudaSolver::step+0x353>
+  3e6cde:	movupd 0x30(%rsp),%xmm0
+  3e6ce4:	movupd 0x40(%rsp),%xmm1
+  3e6cea:	movupd 0x50(%rsp),%xmm2
+  3e6cf0:	movupd %xmm2,0x28(%rbx)
+  3e6cf5:	movupd %xmm1,0x18(%rbx)
+  3e6cfa:	movupd %xmm0,0x8(%rbx)
+  3e6cff:	jmp    3e63f3 <maelstrom::cuda::solver::CudaSolver::step+0x353>
+  3e6d04:	mov    0x140(%r15),%ebp
+  3e6d0b:	inc    %ebp
+  3e6d0d:	lea    0x30(%rsp),%r14
+  3e6d12:	lea    0x1e8(%rsp),%r12
+  3e6d1a:	lea    0xd0(%rsp),%r15
+  3e6d22:	mov    0x9b39cf(%rip),%r13        # d9a6f8 <_DYNAMIC+0x780>
+  3e6d29:	dec    %ebp
+  3e6d2b:	je     3e6dc8 <maelstrom::cuda::solver::CudaSolver::step+0xd28>
+  3e6d31:	mov    $0x98,%edx
+  3e6d36:	mov    %r14,%rdi
+  3e6d39:	mov    %r12,%rsi
+  3e6d3c:	call   *0x9b34b6(%rip)        # d9a1f8 <memcpy@GLIBC_2.14>
+  3e6d42:	mov    %r15,%rdi
+  3e6d45:	mov    0x10(%rsp),%rsi
+  3e6d4a:	mov    %r14,%rdx
+  3e6d4d:	mov    $0x5,%ecx
+  3e6d52:	call   *%r13
+  3e6d55:	cmpb   $0xe,0xd0(%rsp)
+  3e6d5d:	jne    3e70b1 <maelstrom::cuda::solver::CudaSolver::step+0x1011>
+  3e6d63:	mov    0x18(%rsp),%rax
+  3e6d68:	mov    (%rax),%rax
+  3e6d6b:	mov    (%rax),%rax
+  3e6d6e:	movzbl 0x10(%rax),%eax
+  3e6d72:	test   %al,%al
+  3e6d74:	jne    3e6cd5 <maelstrom::cuda::solver::CudaSolver::step+0xc35>
+  3e6d7a:	mov    $0x98,%edx
+  3e6d7f:	mov    %r14,%rdi
+  3e6d82:	mov    %r12,%rsi
+  3e6d85:	call   *0x9b346d(%rip)        # d9a1f8 <memcpy@GLIBC_2.14>
+  3e6d8b:	mov    %r15,%rdi
+  3e6d8e:	mov    0x10(%rsp),%rsi
+  3e6d93:	mov    %r14,%rdx
+  3e6d96:	mov    $0x9,%ecx
+  3e6d9b:	call   *%r13
+  3e6d9e:	cmpb   $0xe,0xd0(%rsp)
+  3e6da6:	jne    3e70b1 <maelstrom::cuda::solver::CudaSolver::step+0x1011>
+  3e6dac:	mov    0x18(%rsp),%rax
+  3e6db1:	mov    (%rax),%rax
+  3e6db4:	mov    (%rax),%rax
+  3e6db7:	movzbl 0x10(%rax),%eax
+  3e6dbb:	test   %al,%al
+  3e6dbd:	je     3e6d29 <maelstrom::cuda::solver::CudaSolver::step+0xc89>
+  3e6dc3:	jmp    3e6cd5 <maelstrom::cuda::solver::CudaSolver::step+0xc35>
+  3e6dc8:	lea    0x30(%rsp),%r14
+  3e6dcd:	lea    0x1e8(%rsp),%rsi
+  3e6dd5:	mov    $0x98,%edx
+  3e6dda:	mov    %r14,%rdi
+  3e6ddd:	call   *0x9b3415(%rip)        # d9a1f8 <memcpy@GLIBC_2.14>
+  3e6de3:	lea    0xd0(%rsp),%rdi
+  3e6deb:	mov    0x10(%rsp),%rsi
+  3e6df0:	mov    %r14,%rdx
+  3e6df3:	mov    $0x18,%ecx
+  3e6df8:	call   *0x9b3902(%rip)        # d9a700 <_DYNAMIC+0x788>
+  3e6dfe:	cmpb   $0xe,0xd0(%rsp)
+  3e6e06:	jne    3e70b1 <maelstrom::cuda::solver::CudaSolver::step+0x1011>
+  3e6e0c:	movss  0x244(%rsp),%xmm0
+  3e6e15:	xorpd  %xmm1,%xmm1
+  3e6e19:	ucomiss %xmm1,%xmm0
+  3e6e1c:	jne    3e6e24 <maelstrom::cuda::solver::CudaSolver::step+0xd84>
+  3e6e1e:	jnp    3e6f35 <maelstrom::cuda::solver::CudaSolver::step+0xe95>
+  3e6e24:	mov    0x18(%rsp),%rax
+  3e6e29:	mov    (%rax),%rax
+  3e6e2c:	mov    (%rax),%rax
+  3e6e2f:	movzbl 0x10(%rax),%eax
+  3e6e33:	test   %al,%al
+  3e6e35:	jne    3e6cd5 <maelstrom::cuda::solver::CudaSolver::step+0xc35>
+  3e6e3b:	lea    0x30(%rsp),%r14
+  3e6e40:	lea    0x1e8(%rsp),%rsi
+  3e6e48:	mov    $0x98,%edx
+  3e6e4d:	mov    %r14,%rdi
+  3e6e50:	call   *0x9b33a2(%rip)        # d9a1f8 <memcpy@GLIBC_2.14>
+  3e6e56:	lea    0xd0(%rsp),%rdi
+  3e6e5e:	mov    0x10(%rsp),%rsi
+  3e6e63:	mov    %r14,%rdx
+  3e6e66:	mov    $0x10,%ecx
+  3e6e6b:	call   *0x9b388f(%rip)        # d9a700 <_DYNAMIC+0x788>
+  3e6e71:	cmpb   $0xe,0xd0(%rsp)
+  3e6e79:	jne    3e70b1 <maelstrom::cuda::solver::CudaSolver::step+0x1011>
+  3e6e7f:	mov    0x18(%rsp),%rax
+  3e6e84:	mov    (%rax),%rax
+  3e6e87:	mov    (%rax),%rax
+  3e6e8a:	movzbl 0x10(%rax),%eax
+  3e6e8e:	test   %al,%al
+  3e6e90:	jne    3e6cd5 <maelstrom::cuda::solver::CudaSolver::step+0xc35>
+  3e6e96:	lea    0x30(%rsp),%r14
+  3e6e9b:	lea    0x1e8(%rsp),%rsi
+  3e6ea3:	mov    $0x98,%edx
+  3e6ea8:	mov    %r14,%rdi
+  3e6eab:	call   *0x9b3347(%rip)        # d9a1f8 <memcpy@GLIBC_2.14>
+  3e6eb1:	lea    0xd0(%rsp),%rdi
+  3e6eb9:	mov    0x10(%rsp),%rsi
+  3e6ebe:	mov    %r14,%rdx
+  3e6ec1:	mov    $0x11,%ecx
+  3e6ec6:	call   *0x9b3834(%rip)        # d9a700 <_DYNAMIC+0x788>
+  3e6ecc:	cmpb   $0xe,0xd0(%rsp)
+  3e6ed4:	jne    3e70b1 <maelstrom::cuda::solver::CudaSolver::step+0x1011>
+  3e6eda:	mov    0x18(%rsp),%rax
+  3e6edf:	mov    (%rax),%rax
+  3e6ee2:	mov    (%rax),%rax
+  3e6ee5:	movzbl 0x10(%rax),%eax
+  3e6ee9:	test   %al,%al
+  3e6eeb:	jne    3e6cd5 <maelstrom::cuda::solver::CudaSolver::step+0xc35>
+  3e6ef1:	lea    0x30(%rsp),%r14
+  3e6ef6:	lea    0x1e8(%rsp),%rsi
+  3e6efe:	mov    $0x98,%edx
+  3e6f03:	mov    %r14,%rdi
+  3e6f06:	call   *0x9b32ec(%rip)        # d9a1f8 <memcpy@GLIBC_2.14>
+  3e6f0c:	lea    0xd0(%rsp),%rdi
+  3e6f14:	mov    0x10(%rsp),%rsi
+  3e6f19:	mov    %r14,%rdx
+  3e6f1c:	mov    $0xf,%ecx
+  3e6f21:	call   *0x9b37d9(%rip)        # d9a700 <_DYNAMIC+0x788>
+  3e6f27:	cmpb   $0xe,0xd0(%rsp)
+  3e6f2f:	jne    3e70b1 <maelstrom::cuda::solver::CudaSolver::step+0x1011>
+  3e6f35:	movss  0x240(%rsp),%xmm0
+  3e6f3e:	xorps  %xmm1,%xmm1
+  3e6f41:	ucomiss %xmm1,%xmm0
+  3e6f44:	jne    3e6f4c <maelstrom::cuda::solver::CudaSolver::step+0xeac>
+  3e6f46:	jnp    3e7002 <maelstrom::cuda::solver::CudaSolver::step+0xf62>
+  3e6f4c:	mov    0x18(%rsp),%rax
+  3e6f51:	mov    (%rax),%rax
+  3e6f54:	mov    (%rax),%rax
+  3e6f57:	movzbl 0x10(%rax),%eax
+  3e6f5b:	test   %al,%al
+  3e6f5d:	jne    3e6cd5 <maelstrom::cuda::solver::CudaSolver::step+0xc35>
+  3e6f63:	lea    0x30(%rsp),%r14
+  3e6f68:	lea    0x1e8(%rsp),%rsi
+  3e6f70:	mov    $0x98,%edx
+  3e6f75:	mov    %r14,%rdi
+  3e6f78:	call   *0x9b327a(%rip)        # d9a1f8 <memcpy@GLIBC_2.14>
+  3e6f7e:	lea    0xd0(%rsp),%rdi
+  3e6f86:	mov    0x10(%rsp),%rsi
+  3e6f8b:	mov    %r14,%rdx
+  3e6f8e:	mov    $0xe,%ecx
+  3e6f93:	call   *0x9b3767(%rip)        # d9a700 <_DYNAMIC+0x788>
+  3e6f99:	cmpb   $0xe,0xd0(%rsp)
+  3e6fa1:	jne    3e70b1 <maelstrom::cuda::solver::CudaSolver::step+0x1011>
+  3e6fa7:	mov    0x18(%rsp),%rax
+  3e6fac:	mov    (%rax),%rax
+  3e6faf:	mov    (%rax),%rax
+  3e6fb2:	movzbl 0x10(%rax),%eax
+  3e6fb6:	test   %al,%al
+  3e6fb8:	jne    3e6cd5 <maelstrom::cuda::solver::CudaSolver::step+0xc35>
+  3e6fbe:	lea    0x30(%rsp),%r14
+  3e6fc3:	lea    0x1e8(%rsp),%rsi
+  3e6fcb:	mov    $0x98,%edx
+  3e6fd0:	mov    %r14,%rdi
+  3e6fd3:	call   *0x9b321f(%rip)        # d9a1f8 <memcpy@GLIBC_2.14>
+  3e6fd9:	lea    0xd0(%rsp),%rdi
+  3e6fe1:	mov    0x10(%rsp),%rsi
+  3e6fe6:	mov    %r14,%rdx
+  3e6fe9:	mov    $0xf,%ecx
+  3e6fee:	call   *0x9b370c(%rip)        # d9a700 <_DYNAMIC+0x788>
+  3e6ff4:	cmpb   $0xe,0xd0(%rsp)
+  3e6ffc:	jne    3e70b1 <maelstrom::cuda::solver::CudaSolver::step+0x1011>
+  3e7002:	mov    0x10(%rsp),%rsi
+  3e7007:	lea    0x50(%rsi),%r8
+  3e700b:	lea    0x30(%rsp),%rdi
+  3e7010:	mov    $0x2,%edx
+  3e7015:	mov    0x20(%rsp),%rcx
+  3e701a:	call   4db6b0 <maelstrom::cuda::native::Context::download_into>
+  3e701f:	cmpb   $0x9,0x30(%rsp)
+  3e7024:	jne    3e72b2 <maelstrom::cuda::solver::CudaSolver::step+0x1212>
+  3e702a:	mov    0x20(%rsp),%rcx
+  3e702f:	lea    (%rcx,%rcx,2),%r15
+  3e7033:	xor    %eax,%eax
+  3e7035:	test   %rcx,%rcx
+  3e7038:	setne  %al
+  3e703b:	lea    (%r15,%rax,4),%rcx
+  3e703f:	mov    0x10(%rsp),%rsi
+  3e7044:	lea    0x68(%rsi),%r8
+  3e7048:	lea    0x30(%rsp),%rdi
+  3e704d:	mov    $0x3,%edx
+  3e7052:	call   4db4b0 <maelstrom::cuda::native::Context::download_into>
+  3e7057:	cmpb   $0x9,0x30(%rsp)
+  3e705c:	jne    3e72b2 <maelstrom::cuda::solver::CudaSolver::step+0x1212>
+  3e7062:	cmpq   $0x0,0x20(%rsp)
+  3e7068:	je     3e70de <maelstrom::cuda::solver::CudaSolver::step+0x103e>
+  3e706a:	mov    0x20(%rsp),%rax
+  3e706f:	and    $0x1,%eax
+  3e7072:	add    %rax,%r15
+  3e7075:	mov    0x10(%rsp),%rax
+  3e707a:	mov    0x78(%rax),%r14
+  3e707e:	cmp    %r14,%r15
+  3e7081:	jae    3e72e1 <maelstrom::cuda::solver::CudaSolver::step+0x1241>
+  3e7087:	lea    0x1(%r15),%rax
+  3e708b:	cmp    %r14,%rax
+  3e708e:	jae    3e72ea <maelstrom::cuda::solver::CudaSolver::step+0x124a>
+  3e7094:	mov    0x10(%rsp),%rax
+  3e7099:	mov    0x70(%rax),%r13
+  3e709d:	mov    0x4(%r13,%r15,4),%eax
+  3e70a2:	and    0x0(%r13,%r15,4),%eax
+  3e70a7:	cmp    $0xffffffff,%eax
+  3e70aa:	sete   0x18(%rsp)
+  3e70af:	jmp    3e70f0 <maelstrom::cuda::solver::CudaSolver::step+0x1050>
+  3e70b1:	movupd 0xd0(%rsp),%xmm0
+  3e70ba:	movupd 0xe0(%rsp),%xmm1
+  3e70c3:	movupd 0xf0(%rsp),%xmm2
+  3e70cc:	jmp    3e6cf0 <maelstrom::cuda::solver::CudaSolver::step+0xc50>
+  3e70d1:	lea    0x959aa0(%rip),%rdi        # d40b78 <anon.042f986217247475ed64671001dd7f81.68.llvm.13633431881088916572+0x30>
+  3e70d8:	call   *0x9b362a(%rip)        # d9a708 <_DYNAMIC+0x790>
+  3e70de:	mov    0x10(%rsp),%rax
+  3e70e3:	mov    0x70(%rax),%r13
+  3e70e7:	mov    0x78(%rax),%r14
+  3e70eb:	movb   $0x1,0x18(%rsp)
+  3e70f0:	movabs $0xaaaaaaaaaaaaaaab,%rcx
+  3e70fa:	mov    %r14,%rax
+  3e70fd:	mul    %rcx
+  3e7100:	mov    %rdx,%rbp
+  3e7103:	xor    %edx,%edx
+  3e7105:	mov    0x20(%rsp),%rax
+  3e710a:	mov    0x10(%rsp),%rcx
+  3e710f:	sub    0x90(%rcx),%rax
+  3e7116:	lea    0x80(%rcx),%r15
+  3e711d:	cmovae %rax,%rdx
+  3e7121:	lea    0x30(%rsp),%rdi
+  3e7126:	mov    %r15,%rsi
+  3e7129:	call   4db430 <maelstrom::cuda::native::reserve_host>
+  3e712e:	cmpb   $0x9,0x30(%rsp)
+  3e7133:	jne    3e72b2 <maelstrom::cuda::solver::CudaSolver::step+0x1212>
+  3e7139:	shr    $1,%rbp
+  3e713c:	lea    0x0(,%rbp,2),%rax
+  3e7144:	add    %rbp,%rax
+  3e7147:	sub    %rax,%r14
+  3e714a:	lea    0x0(,%rax,4),%rcx
+  3e7152:	add    %r13,%rcx
+  3e7155:	mov    0x10(%rsp),%r12
+  3e715a:	movq   $0x0,0x90(%r12)
+  3e7166:	mov    0x20(%rsp),%r9
+  3e716b:	mov    %r9,%rdx
+  3e716e:	shl    $0x5,%rdx
+  3e7172:	mov    0x178(%rsp),%r10
+  3e717a:	add    %r10,%rdx
+  3e717d:	mov    0x58(%r12),%rsi
+  3e7182:	mov    0x60(%r12),%rdi
+  3e7187:	lea    (%rdi,%rdi,2),%r8
+  3e718b:	lea    (%rsi,%r8,4),%r8
+  3e718f:	cmp    %r9,%rdi
+  3e7192:	cmovae %r9,%rdi
+  3e7196:	mov    %r10,0x298(%rsp)
+  3e719e:	mov    %rdx,0x2a0(%rsp)
+  3e71a6:	mov    %rsi,0x2a8(%rsp)
+  3e71ae:	mov    %r8,0x2b0(%rsp)
+  3e71b6:	movq   $0x0,0x2b8(%rsp)
+  3e71c2:	mov    %rdi,0x2c0(%rsp)
+  3e71ca:	xorps  %xmm0,%xmm0
+  3e71cd:	movups %xmm0,0x2f8(%rsp)
+  3e71d5:	mov    %r13,0x2c8(%rsp)
+  3e71dd:	mov    %rax,0x2d0(%rsp)
+  3e71e5:	mov    %rcx,0x2d8(%rsp)
+  3e71ed:	mov    %r14,0x2e0(%rsp)
+  3e71f5:	movq   $0x3,0x2e8(%rsp)
+  3e7201:	mov    %r9,0x2f0(%rsp)
+  3e7209:	lea    0x298(%rsp),%rsi
+  3e7211:	mov    %r15,%rdi
+  3e7214:	call   50a2a0 <<alloc::vec::Vec<T,A> as alloc::vec::spec_extend::SpecExtend<T,I>>::spec_extend>
+  3e7219:	mov    0x10(%r15),%rax
+  3e721d:	mov    %rax,0x40(%rsp)
+  3e7222:	movups (%r15),%xmm0
+  3e7226:	movaps %xmm0,0x30(%rsp)
+  3e722b:	movq   $0x0,0x80(%r12)
+  3e7237:	movq   $0x8,0x88(%r12)
+  3e7243:	movq   $0x0,0x90(%r12)
+  3e724f:	movaps 0x280(%rsp),%xmm0
+  3e7257:	movups %xmm0,0x48(%rsp)
+  3e725c:	movapd 0x30(%rsp),%xmm0
+  3e7262:	movupd %xmm0,0x8(%rbx)
+  3e7267:	mov    0x50(%rsp),%rax
+  3e726c:	mov    %rax,0x28(%rbx)
+  3e7270:	mov    0x40(%rsp),%rax
+  3e7275:	mov    %rax,0x18(%rbx)
+  3e7279:	mov    0x48(%rsp),%rax
+  3e727e:	mov    %rax,0x20(%rbx)
+  3e7282:	movzbl 0x18(%rsp),%eax
+  3e7287:	mov    %al,0x30(%rbx)
+  3e728a:	movq   $0x0,(%rbx)
+  3e7291:	mov    0x8(%rsp),%rsi
+  3e7296:	test   %rsi,%rsi
+  3e7299:	je     3e6315 <maelstrom::cuda::solver::CudaSolver::step+0x275>
+  3e729f:	shl    $0x5,%rsi
+  3e72a3:	mov    $0x4,%edx
+  3e72a8:	mov    0x28(%rsp),%rdi
+  3e72ad:	jmp    3e660e <maelstrom::cuda::solver::CudaSolver::step+0x56e>
+  3e72b2:	movups 0x30(%rsp),%xmm0
+  3e72b7:	movaps %xmm0,0xd0(%rsp)
+  3e72bf:	movups %xmm0,0x37(%rsp)
+  3e72c4:	movb   $0x6,0x8(%rbx)
+  3e72c8:	movupd 0x30(%rsp),%xmm0
+  3e72ce:	movupd %xmm0,0x9(%rbx)
+  3e72d3:	mov    0x3f(%rsp),%rax
+  3e72d8:	mov    %rax,0x18(%rbx)
+  3e72dc:	jmp    3e63f3 <maelstrom::cuda::solver::CudaSolver::step+0x353>
+  3e72e1:	lea    0x9598a8(%rip),%rdx        # d40b90 <anon.042f986217247475ed64671001dd7f81.68.llvm.13633431881088916572+0x48>
+  3e72e8:	jmp    3e72f4 <maelstrom::cuda::solver::CudaSolver::step+0x1254>
+  3e72ea:	lea    0x9598b7(%rip),%rdx        # d40ba8 <anon.042f986217247475ed64671001dd7f81.68.llvm.13633431881088916572+0x60>
+  3e72f1:	mov    %rax,%r15
+  3e72f4:	mov    %r15,%rdi
+  3e72f7:	mov    %r14,%rsi
+  3e72fa:	call   *0x9b31d0(%rip)        # d9a4d0 <_DYNAMIC+0x558>
+  3e7300:	ud2
+  3e7302:	jmp    3e7306 <maelstrom::cuda::solver::CudaSolver::step+0x1266>
+  3e7304:	jmp    3e7306 <maelstrom::cuda::solver::CudaSolver::step+0x1266>
+  3e7306:	mov    %rax,%rbx
+  3e7309:	cmpq   $0x0,0x8(%rsp)
+  3e730f:	je     3e732a <maelstrom::cuda::solver::CudaSolver::step+0x128a>
+  3e7311:	mov    0x8(%rsp),%rsi
+  3e7316:	shl    $0x5,%rsi
+  3e731a:	mov    $0x4,%edx
+  3e731f:	mov    0x28(%rsp),%rdi
+  3e7324:	call   *0x9b2ed6(%rip)        # d9a200 <_DYNAMIC+0x288>
+  3e732a:	mov    %rbx,%rdi
+  3e732d:	call   d3ebf0 <_Unwind_Resume@plt>

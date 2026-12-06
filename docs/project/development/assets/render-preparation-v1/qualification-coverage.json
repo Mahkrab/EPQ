@@ -1,0 +1,100 @@
+{
+  "decision": "Reject",
+  "expected_final_processes": 10,
+  "final_cases": [
+    [
+      "normal",
+      1048576
+    ]
+  ],
+  "screen_processes": 30,
+  "omitted_retention_only_final_cases": [
+    [
+      "normal",
+      4194304
+    ],
+    [
+      "dense",
+      4194304
+    ],
+    [
+      "sparse",
+      4194304
+    ]
+  ],
+  "omitted_processes": 30,
+  "reason": "All five source-bound ordinary normal-1M pairs reduce observed accepted-step advancement beyond within-variant variation. Conditional rejection stop recorded before final sampling. Complete recovered raw windows and source/executable bindings are retained and hash-verified locally.",
+  "verified_repeat_metrics": {
+    "mode": "final",
+    "distribution": "normal",
+    "particles": 1048576,
+    "pairs": [
+      {
+        "pair": 0,
+        "redraw_ratio": 2.0496244573824374,
+        "prepare_ratio": 1.7006685819582867,
+        "upload_ratio": 5.709299192011838,
+        "interval_ratio": 2.1410339380623458,
+        "present_rate_ratio": 2.0435074381805496,
+        "accepted_rate_ratio": 0.9421114018345206,
+        "p95_interval_ratio": 1.950376248440126,
+        "p99_interval_ratio": 1.7757409895059177
+      },
+      {
+        "pair": 1,
+        "redraw_ratio": 2.0649729711930656,
+        "prepare_ratio": 1.73175620997841,
+        "upload_ratio": 5.428744961807862,
+        "interval_ratio": 2.1522872721798807,
+        "present_rate_ratio": 2.0082216049329507,
+        "accepted_rate_ratio": 0.9490563456251444,
+        "p95_interval_ratio": 1.914005800483604,
+        "p99_interval_ratio": 1.7885274009507504
+      },
+      {
+        "pair": 2,
+        "redraw_ratio": 2.042194955297778,
+        "prepare_ratio": 1.700675891457705,
+        "upload_ratio": 5.4451063351504105,
+        "interval_ratio": 2.1380886596619613,
+        "present_rate_ratio": 2.0421095922501284,
+        "accepted_rate_ratio": 0.9473513541818778,
+        "p95_interval_ratio": 1.99460165121791,
+        "p99_interval_ratio": 1.7872571356041491
+      },
+      {
+        "pair": 3,
+        "redraw_ratio": 2.0463493556501127,
+        "prepare_ratio": 1.7064713785168515,
+        "upload_ratio": 5.508682149747737,
+        "interval_ratio": 2.148211117731136,
+        "present_rate_ratio": 2.047681209085295,
+        "accepted_rate_ratio": 0.9410598121989163,
+        "p95_interval_ratio": 1.9672635679898254,
+        "p99_interval_ratio": 1.7874267149326886
+      },
+      {
+        "pair": 4,
+        "redraw_ratio": 2.0732934771536664,
+        "prepare_ratio": 1.7203917067223915,
+        "upload_ratio": 5.801825122737774,
+        "interval_ratio": 2.168426709152709,
+        "present_rate_ratio": 2.0802448780739153,
+        "accepted_rate_ratio": 0.9559457960812185,
+        "p95_interval_ratio": 2.0083595019294895,
+        "p99_interval_ratio": 1.8851762302467483
+      }
+    ],
+    "median_ratios": {
+      "redraw_ratio": 2.0496244573824374,
+      "prepare_ratio": 1.7064713785168515,
+      "upload_ratio": 5.508682149747737,
+      "interval_ratio": 2.148211117731136,
+      "present_rate_ratio": 2.0435074381805496,
+      "accepted_rate_ratio": 0.9473513541818778,
+      "p95_interval_ratio": 1.9672635679898254,
+      "p99_interval_ratio": 1.7874267149326886
+    }
+  },
+  "historical_progress_is_separate": true
+}

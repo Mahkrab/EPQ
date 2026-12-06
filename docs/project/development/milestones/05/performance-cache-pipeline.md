@@ -1,5 +1,9 @@
 # Reusable simulation cache implementation
 
+This assessment retains its original measured implementation and outcomes. The later
+[scalability revision](/docs/project/development/scalability-resource-limits.md) replaces the bounded-count
+in-memory receipt index with a temporary disk index and removes the fixed frame/input caps.
+
 **Retain the production cache and independent-rendering path; keep direct `compile` as the default.**
 Maelstrom can now bake a reusable particle sequence, validate it, render it repeatedly with new
 presentation settings and produce selected-frame image bundles without executing fluid timesteps.

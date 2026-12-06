@@ -1,0 +1,108 @@
+   Compiling maelstrom v0.1.0 (/home/mahkrab/documents/programs/EPQ/Maelstrom)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.79s
+     Running unittests src/lib.rs (Maelstrom/target/debug/deps/maelstrom-13d532e97f74264d)
+
+running 34 tests
+test application::tests::queued_old_steps_are_discarded_and_new_generation_stays_paused_at_zero ... ok
+test application::tests::panic_retains_active_snapshot_marks_queued_runs_and_join_reports_failure ... ok
+test cache::tests::frame_size_is_checked_without_allocating_and_schedules_cross_old_boundaries ... ok
+test cache::tests::long_empty_bake_has_bounded_diagnostics_and_exact_terminal_step ... ignored, resource qualification: streams diagnostics for over a million accepted steps
+test cache::tests::million_particle_cache_streams_large_input_and_full_validation ... ignored, resource qualification: writes and fully validates a million-particle cache
+test application::tests::shutdown_with_full_queue_resolves_unconstructed_handles_and_receipts ... ok
+test application::tests::full_queue_rejects_restart_atomically_and_cancellation_bypasses_backpressure ... ok
+test cache::tests::schedule_has_exact_endpoints_and_rejects_unbounded_frame_counts ... ok
+test cache::tests::empty_initial_observation_has_a_valid_zero_payload_and_no_diagnostics ... ok
+test cache::tests::symlink_frames_are_rejected_even_when_the_target_has_valid_bytes ... ok
+test cuda::tests::capacity_checks_do_not_allocate_or_need_a_device ... ok
+test cache::tests::wire_fixture_preserves_offsets_signed_zero_and_maximum_identity ... ok
+test cache::tests::opening_cancels_during_a_streamed_input_document ... ok
+test execution::tests::unavailable_workers_are_a_typed_setup_failure ... ok
+test neighbours::grid::tests::invalid_index_and_capacity_operations_are_errors ... ok
+test neighbours::grid::tests::mapping_uses_floor_at_faces_edges_and_corners ... ok
+test simulation::tests::exhausted_step_counter_cannot_wrap_or_accept_another_step ... ok
+test execution::tests::joined_work_uses_distinct_workers_and_reports_lowest_index_failure ... ok
+test execution::tests::workers_are_reused_and_terminate_after_the_resource_is_dropped ... ok
+test cache::tests::huge_partial_schedule_indexes_only_the_committed_prefix_and_can_cancel_open ... ok
+test storage::tests::capacity_overflow_is_recoverable_and_scratch_reads_are_exact ... ok
+test workflow::record::snapshot_json::tests::canonical_bytes_preserve_empty_records_decimal_limits_and_signed_zero ... ok
+test workflow::output::tests::a_partial_write_failure_never_publishes_a_destination ... ok
+test cache::tests::asynchronous_write_failure_retains_previous_receipt_without_deadlock ... ok
+test workflow::record::snapshot_json::tests::invalid_records_fail_before_writing_and_sink_errors_remain_typed ... ok
+test workflow::tests::identity_digest_matches_the_standard_sha256_abc_vector ... ok
+test cache::tests::full_validation_detects_a_self_consistent_false_canonical_claim ... ok
+test cache::tests::missing_completion_is_explicit_even_if_all_frames_were_written ... ok
+test cache::tests::cancellation_keeps_only_receipt_backed_prefix_and_never_completes ... ok
+test cache::tests::diagnostic_file_bound_matches_the_checked_per_record_bound ... ok
+test cache::tests::changed_receipts_payloads_and_truncation_cannot_reuse_a_digest ... ok
+test workflow::record::snapshot_json::tests::canonical_numbers_match_derived_serialisation_across_finite_binary32_values ... ok
+test cache::tests::bake_round_trips_every_selected_accepted_state_and_diagnostic ... ok
+test application::tests::supported_scene_versions_construct_and_unknown_versions_fail_explicitly ... ok
+
+test result: ok. 32 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 4.41s
+
+     Running unittests src/main.rs (Maelstrom/target/debug/deps/maelstrom-610de4952316cc20)
+
+running 3 tests
+test cli::inputs::resource_tests::scenes_require_regular_files_before_consuming_bytes ... ok
+test cli::bundled::tests::built_in_defaults_do_not_supply_a_configuration_document ... ok
+test cli::bundled::tests::references_resolve_without_access_to_the_source_tree ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/application_lifecycle.rs (Maelstrom/target/debug/deps/application_lifecycle-045f59058db8ad0b)
+
+running 10 tests
+test numerical_failure_retains_accepted_state_and_failure_across_controls_and_shutdown ... ok
+test pause_acknowledgement_is_a_stable_boundary_and_running_step_is_rejected ... ok
+test cuda_selection_on_cpu_build_fails_explicitly_on_the_worker ... ok
+test cancellation_wakes_paused_worker_is_latched_and_retains_an_exact_prefix ... ok
+test invalid_setup_retains_previous_outcome_and_never_selects_a_fallback ... ok
+test shutdown_and_drop_join_idle_paused_running_and_queued_work ... ok
+test zero_step_empty_input_and_last_single_step_have_explicit_completion ... ok
+test restart_isolates_old_snapshots_commands_and_cancellation ... ok
+test slow_or_absent_display_cannot_backpressure_solver_or_lose_final_diagnostics ... ok
+test pause_step_resume_and_completion_preserve_every_accepted_bit ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
+
+     Running tests/application_motion.rs (Maelstrom/target/debug/deps/application_motion-11c712a902301b16)
+
+running 1 test
+test worker_single_steps_match_exact_constant_acceleration_motion ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/bundled_catalogue.rs (Maelstrom/target/debug/deps/bundled_catalogue-c3e52d2236ab4b5c)
+
+running 4 tests
+test catalogue_is_sorted_and_tracks_added_and_removed_files ... ok
+test filenames_must_be_selectable_through_the_cli ... ok
+test symbolic_links_cannot_pull_external_inputs_into_the_binary ... ok
+test complete_packages_embed_configuration_and_render_and_reject_missing_members ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cache_workflow.rs (Maelstrom/target/debug/deps/cache_workflow-43df69cc06507c30)
+
+running 2 tests
+test cached_timing_and_partial_options_are_validated_before_viewer_startup ... FAILED
+test headless_cache_commands_validate_without_graphics_and_preserve_existing_output ... ok
+
+failures:
+
+---- cached_timing_and_partial_options_are_validated_before_viewer_startup stdout ----
+
+thread 'cached_timing_and_partial_options_are_validated_before_viewer_startup' (12479) panicked at tests/cache_workflow.rs:92:9:
+assertion `left == right` failed: maelstrom: viewing support is not installed; reinstall with --features viewer
+
+  left: Some(3)
+ right: Some(2)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    cached_timing_and_partial_options_are_validated_before_viewer_startup
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+error: test failed, to rerun pass `--test cache_workflow`

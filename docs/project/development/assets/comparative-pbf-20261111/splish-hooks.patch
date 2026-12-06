@@ -1,0 +1,35 @@
+diff --git a/Simulator/SimulatorBase.cpp b/Simulator/SimulatorBase.cpp
+index 486141e..396b730 100644
+--- a/Simulator/SimulatorBase.cpp
++++ b/Simulator/SimulatorBase.cpp
+@@ -1,3 +1,6 @@
++#include <chrono>
++#include <cstdio>
++#include <cstdlib>
+ #include "SimulatorBase.h"
+ #include "SPlisHSPlasH/Utilities/SceneLoader.h"
+ #include "SPlisHSPlasH/Utilities/SceneWriter.h"
+@@ -985,9 +988,23 @@ bool SimulatorBase::timeStepNoGUI()
+ 	Simulation *sim = Simulation::getCurrent();
+ 	const bool sim2D = sim->is2DSimulation();
+ 
++	auto bench_start = std::chrono::steady_clock::now();
+ 	START_TIMING("SimStep");
+ 	Simulation::getCurrent()->getTimeStep()->step();
+ 	STOP_TIMING_AVG;
++    const double bench_seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-bench_start).count();
++    static FILE* trace=std::getenv("PBF_TRACE")?std::fopen(std::getenv("PBF_TRACE"),"w"):nullptr;
++    const double bench_t=TimeManager::getCurrent()->getTime();
++    if(trace) std::fprintf(trace,"%.12g,%.12g,%.12g,%u\n",bench_t,(double)TimeManager::getCurrent()->getTimeStepSize(),bench_seconds,sim->getFluidModel(0)->numActiveParticles());
++    static FILE* frames=std::getenv("PBF_FRAMES")?std::fopen(std::getenv("PBF_FRAMES"),"wb"):nullptr;
++    static double next_frame=0.0;
++    if(frames && bench_t+1e-7>=next_frame){
++        const uint64_t n=sim->getFluidModel(0)->numActiveParticles();
++        std::fwrite(&bench_t,8,1,frames);std::fwrite(&n,8,1,frames);
++        for(unsigned int i=0;i<n;i++){auto p=sim->getFluidModel(0)->getPosition(i);float xyz[3]={(float)p[0],(float)p[1],(float)p[2]};std::fwrite(xyz,12,1,frames);}
++        next_frame+=1.0/60.0;
++    }
++
+ 
+ 	m_boundarySimulator->timeStep();
+ 

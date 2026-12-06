@@ -1,0 +1,278 @@
+[
+  {
+    "trace": "viewer-v2/dense-4194304-fifo.csv",
+    "qualified_window": true,
+    "samples": 200,
+    "window_s": 29.833130566,
+    "present_calls_per_s": 6.670436398210077,
+    "accepted_state_progression_per_s": 4.4581308591052276,
+    "publication_count_between_first_last_drawn_steps": 133,
+    "accepted_boundary_rate_per_s": 4.434945827747436,
+    "consumed_unique_observations_per_s": 4.4581308591052276,
+    "reused_frames": 66,
+    "coalesced_between_presented_steps": 0,
+    "frame_interval_ms": {
+      "p50": 149.3583140000041,
+      "p95": 160.2192049999971,
+      "p99": 167.6818080000011,
+      "worst": 176.3633809999945,
+      "mean": 149.9152289748744
+    },
+    "invalid_epoch_age_ms": {
+      "p50": 251.19067,
+      "p95": 358.434432,
+      "p99": 375.766954,
+      "worst": 401.310329,
+      "mean": 247.594666385
+    },
+    "age_status": "unqualified: publication timestamp follows mutex release and epochs were not validated against one common monotonic origin",
+    "worker_solver_ms": {
+      "p50": 154.948365,
+      "p95": 185.829283,
+      "p99": 188.03899600000003,
+      "worst": 189.18524,
+      "mean": 159.6222685037594
+    },
+    "worker_clone_ms": {
+      "p50": 64.329623,
+      "p95": 69.364479,
+      "p99": 74.223121,
+      "worst": 76.431788,
+      "mean": 64.98098362406014
+    },
+    "cpu_ms": {
+      "redraw_s": {
+        "p50": 136.94973499999998,
+        "p95": 151.02701399999998,
+        "p99": 158.017512,
+        "worst": 163.56562599999998,
+        "mean": 138.452924065
+      },
+      "prepare_s": {
+        "p50": 77.476735,
+        "p95": 80.596445,
+        "p99": 81.87551699999999,
+        "worst": 85.088287,
+        "mean": 77.772587845
+      },
+      "upload_s": {
+        "p50": 48.407877,
+        "p95": 61.272054,
+        "p99": 68.249095,
+        "worst": 70.674346,
+        "mean": 49.90197989
+      },
+      "submit_s": {
+        "p50": 0.7857040000000001,
+        "p95": 1.0131400000000002,
+        "p99": 1.118476,
+        "worst": 1.178615,
+        "mean": 0.80323784
+      },
+      "acquire_s": {
+        "p50": 0.0043089999999999995,
+        "p95": 0.008535000000000001,
+        "p99": 0.010055,
+        "worst": 0.010933,
+        "mean": 0.00484558
+      },
+      "present_s": {
+        "p50": 2.524991,
+        "p95": 3.635507,
+        "p99": 4.085503,
+        "worst": 4.167488,
+        "mean": 2.425038985
+      }
+    },
+    "particle_payload_bytes_per_frame": [
+      67108864
+    ],
+    "boundary": "CPU host present-call return; visible scanout and graphics GPU duration not measured",
+    "negative_epoch_age_samples": 2,
+    "epoch_age_rejected": true
+  },
+  {
+    "trace": "viewer-v2/normal-4194304-fifo.csv",
+    "qualified_window": true,
+    "samples": 200,
+    "window_s": 29.757082005,
+    "present_calls_per_s": 6.687483670830446,
+    "accepted_state_progression_per_s": 4.536735153578443,
+    "publication_count_between_first_last_drawn_steps": 135,
+    "accepted_boundary_rate_per_s": 4.533840528426658,
+    "consumed_unique_observations_per_s": 4.536735153578443,
+    "reused_frames": 64,
+    "coalesced_between_presented_steps": 0,
+    "frame_interval_ms": {
+      "p50": 149.6135470000013,
+      "p95": 158.84776599999918,
+      "p99": 164.43584500000162,
+      "worst": 167.56592199999966,
+      "mean": 149.53307540201004
+    },
+    "invalid_epoch_age_ms": {
+      "p50": 240.553121,
+      "p95": 338.542023,
+      "p99": 360.234231,
+      "worst": 364.875247,
+      "mean": 244.270109985
+    },
+    "age_status": "unqualified: publication timestamp follows mutex release and epochs were not validated against one common monotonic origin",
+    "worker_solver_ms": {
+      "p50": 154.682804,
+      "p95": 164.505851,
+      "p99": 167.64486100000002,
+      "worst": 174.067688,
+      "mean": 154.7805746148148
+    },
+    "worker_clone_ms": {
+      "p50": 64.554377,
+      "p95": 69.680425,
+      "p99": 79.881192,
+      "worst": 83.226614,
+      "mean": 65.41965895555556
+    },
+    "cpu_ms": {
+      "redraw_s": {
+        "p50": 137.108692,
+        "p95": 149.22001500000002,
+        "p99": 155.361891,
+        "worst": 158.102575,
+        "mean": 137.94600498
+      },
+      "prepare_s": {
+        "p50": 77.266841,
+        "p95": 79.993611,
+        "p99": 80.598929,
+        "worst": 81.110476,
+        "mean": 77.621848245
+      },
+      "upload_s": {
+        "p50": 48.770827000000004,
+        "p95": 60.08408,
+        "p99": 66.188021,
+        "worst": 67.440712,
+        "mean": 49.856008505
+      },
+      "submit_s": {
+        "p50": 0.843206,
+        "p95": 1.129471,
+        "p99": 1.321706,
+        "worst": 1.350307,
+        "mean": 0.881395385
+      },
+      "acquire_s": {
+        "p50": 0.00428,
+        "p95": 0.0065509999999999995,
+        "p99": 0.014029000000000002,
+        "worst": 0.030928,
+        "mean": 0.00479824
+      },
+      "present_s": {
+        "p50": 2.386393,
+        "p95": 3.11594,
+        "p99": 3.381695,
+        "worst": 3.402421,
+        "mean": 2.2329402
+      }
+    },
+    "particle_payload_bytes_per_frame": [
+      67108864
+    ],
+    "boundary": "CPU host present-call return; visible scanout and graphics GPU duration not measured",
+    "negative_epoch_age_samples": 1,
+    "epoch_age_rejected": true
+  },
+  {
+    "trace": "viewer-v2/normal-65536-uncapped.csv",
+    "qualified_window": true,
+    "samples": 6031,
+    "window_s": 29.993839624,
+    "present_calls_per_s": 201.0412829964927,
+    "accepted_state_progression_per_s": 201.4080249721082,
+    "publication_count_between_first_last_drawn_steps": 6041,
+    "accepted_boundary_rate_per_s": 201.3874898713156,
+    "consumed_unique_observations_per_s": 200.57452048207298,
+    "reused_frames": 14,
+    "coalesced_between_presented_steps": 25,
+    "frame_interval_ms": {
+      "p50": 4.96930499999948,
+      "p95": 5.2165450000032365,
+      "p99": 5.6154389999960586,
+      "worst": 6.415892999999784,
+      "mean": 4.974102756882255
+    },
+    "invalid_epoch_age_ms": {
+      "p50": 7.761548,
+      "p95": 8.330603,
+      "p99": 8.617692,
+      "worst": 9.920036,
+      "mean": 7.3558501293317855
+    },
+    "age_status": "unqualified: publication timestamp follows mutex release and epochs were not validated against one common monotonic origin",
+    "worker_solver_ms": {
+      "p50": 4.865614,
+      "p95": 4.9979320000000005,
+      "p99": 5.058097,
+      "worst": 5.565139,
+      "mean": 4.855419587816587
+    },
+    "worker_clone_ms": {
+      "p50": 0.103201,
+      "p95": 0.146062,
+      "p99": 0.170773,
+      "worst": 0.348446,
+      "mean": 0.10692239711968217
+    },
+    "cpu_ms": {
+      "redraw_s": {
+        "p50": 4.933288,
+        "p95": 5.176981,
+        "p99": 5.578223,
+        "worst": 6.376186,
+        "mean": 4.9376472838666885
+      },
+      "prepare_s": {
+        "p50": 0.722008,
+        "p95": 0.764543,
+        "p99": 0.801849,
+        "worst": 1.181389,
+        "mean": 0.7288176720278561
+      },
+      "upload_s": {
+        "p50": 0.607639,
+        "p95": 0.6922229999999999,
+        "p99": 0.754275,
+        "worst": 2.2956,
+        "mean": 0.6132816703697562
+      },
+      "submit_s": {
+        "p50": 0.503325,
+        "p95": 0.6023040000000001,
+        "p99": 0.642016,
+        "worst": 0.876947,
+        "mean": 0.5055978232465594
+      },
+      "acquire_s": {
+        "p50": 0.002619,
+        "p95": 0.003329,
+        "p99": 0.004510999999999999,
+        "worst": 0.039972,
+        "mean": 0.0027242359476040458
+      },
+      "present_s": {
+        "p50": 2.0417120000000004,
+        "p95": 2.203808,
+        "p99": 2.654646,
+        "worst": 3.5576649999999996,
+        "mean": 2.019824310230476
+      }
+    },
+    "particle_payload_bytes_per_frame": [
+      1048576
+    ],
+    "boundary": "CPU host present-call return; visible scanout and graphics GPU duration not measured",
+    "negative_epoch_age_samples": 1,
+    "epoch_age_rejected": true
+  }
+]

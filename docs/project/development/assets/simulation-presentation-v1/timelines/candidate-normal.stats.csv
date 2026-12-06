@@ -1,0 +1,23 @@
+Generating SQLite file timelines/candidate-normal.sqlite from timelines/candidate-normal.nsys-rep
+Processing [timelines/candidate-normal.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_api_sum.py]... 
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+81.4,2007087951,357,5622095.1,685542.0,263235,39803787,7248326.1,cuStreamSynchronize
+8.5,210865771,85,2480773.8,160650.0,51389,7862505,3104936.9,cuMemcpyDtoH_v2
+5.9,146676052,1,146676052.0,146676052.0,146676052,146676052,0.0,cuCtxCreate_v4
+3.0,74006173,1,74006173.0,74006173.0,74006173,74006173,0.0,cuCtxDestroy_v2
+0.4,8734192,3,2911397.3,4041633.0,162545,4530014,2393067.3,cuMemcpyHtoD_v2
+0.3,7320603,15,488040.2,382207.0,230270,2326505,518657.1,cuMemAlloc_v2
+0.2,5438122,1088,4998.3,2782.0,1488,407470,13242.8,cuLaunchKernel
+0.1,3433538,1,3433538.0,3433538.0,3433538,3433538,0.0,cuModuleLoadData
+0.1,1709534,1,1709534.0,1709534.0,1709534,1709534,0.0,cuMemAllocHost_v2
+0.1,1433428,1,1433428.0,1433428.0,1433428,1433428,0.0,cuMemFree_v2
+0.0,298402,1,298402.0,298402.0,298402,298402,0.0,cuMemsetD8Async
+0.0,12819,1,12819.0,12819.0,12819,12819,0.0,cuStreamCreate
+
+Processing [timelines/candidate-normal.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+96.7,1912812349,884,2163814.9,354385.0,73852,21481043,3652358.6,solver
+1.9,37140391,68,546182.2,86724.5,35705,2041812,831894.5,prefix_counts
+0.9,17095076,102,167598.8,5061.0,1953,804591,282799.3,compact_grid
+0.5,10399529,34,305868.5,307222.0,210652,371830,65102.3,observe_state
+

@@ -1,0 +1,25 @@
+   Compiling maelstrom v0.1.0 (/home/oliver/.local/share/maelstrom-experiments/neighbour-pipeline-20261115/source)
+    Finished `release` profile [optimized] target(s) in 0.70s
+     Running tests/cache_workflow.rs (../target/release/deps/cache_workflow-35ee858f60704529)
+
+running 1 test
+test cached_timing_and_partial_options_are_validated_before_viewer_startup ... FAILED
+
+failures:
+
+---- cached_timing_and_partial_options_are_validated_before_viewer_startup stdout ----
+
+thread 'cached_timing_and_partial_options_are_validated_before_viewer_startup' (26402) panicked at tests/cache_workflow.rs:92:9:
+assertion `left == right` failed: maelstrom: viewing support is not installed; reinstall with --features viewer
+
+  left: Some(3)
+ right: Some(2)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    cached_timing_and_partial_options_are_validated_before_viewer_startup
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test cache_workflow`

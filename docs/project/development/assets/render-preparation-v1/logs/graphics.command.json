@@ -1,0 +1,23 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--features",
+    "cuda,viewer",
+    "--test",
+    "render_device",
+    "--",
+    "--include-ignored",
+    "--test-threads=1"
+  ],
+  "cwd": "/tmp/maelstrom-render-preparation-v1/candidate",
+  "environment_overrides": {
+    "MAELSTROM_WINDOW_BACKEND": "x11",
+    "CUDA_HOME": "/usr/local/cuda",
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_TARGET_DIR": "/tmp/maelstrom-render-preparation-v1/candidate-target"
+  },
+  "exit": 0
+}

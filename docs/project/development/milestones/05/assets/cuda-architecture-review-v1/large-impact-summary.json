@@ -1,0 +1,110 @@
+{
+  "large-impact-ordinary": {
+    "completed_steps": "720",
+    "solver_total_s": 6.068764222,
+    "simulated_s": 3.00000024,
+    "mean_step_ms": 8.428839197222223,
+    "median_step_ms": 8.312745999999999,
+    "warning_steps": 654,
+    "status": "completed_with_warnings",
+    "construction_s": 0.699054602,
+    "intervals": [
+      {
+        "steps": [
+          1,
+          120
+        ],
+        "median_ms": 5.5151085,
+        "mean_ms": 7.358648408333333
+      },
+      {
+        "steps": [
+          121,
+          360
+        ],
+        "median_ms": 6.675842499999999,
+        "mean_ms": 6.896425691666667
+      },
+      {
+        "steps": [
+          481,
+          720
+        ],
+        "median_ms": 10.2045475,
+        "mean_ms": 10.1441656875
+      }
+    ],
+    "final_snapshot_sha256": "f04db5653e0db431b5d5c55e50a3933b1b78e62811b29f80281d377afbd49e75",
+    "diagnostics_sha256": "6d5058a624a49f7ad16816af55d2f85ecd03671ae7a424e7ba5d1a424bd53ff1"
+  },
+  "large-impact-stages": {
+    "completed_steps": "720",
+    "solver_total_s": 6.074954477,
+    "simulated_s": 3.00000024,
+    "mean_step_ms": 8.437436773611111,
+    "median_step_ms": 8.354674,
+    "warning_steps": 654,
+    "status": "completed_with_warnings",
+    "construction_s": 0.193499177,
+    "intervals": [
+      {
+        "steps": [
+          1,
+          120
+        ],
+        "median_ms": 5.5285815,
+        "mean_ms": 7.344177508333333,
+        "mean_stage_ms": {
+          "validation_and_acceleration_s": 0.2542615166666667,
+          "prediction_s": 0.040640408333333336,
+          "neighbour_search_s": 2.4561023833333335,
+          "jacobi_s": 3.5520144833333336,
+          "projection_s": 0.39469306666666665,
+          "acceptance_s": 0.6463511333333333
+        }
+      },
+      {
+        "steps": [
+          121,
+          360
+        ],
+        "median_ms": 6.657457,
+        "mean_ms": 6.896293020833333,
+        "mean_stage_ms": {
+          "validation_and_acceleration_s": 0.19294720416666666,
+          "prediction_s": 0.03581037916666667,
+          "neighbour_search_s": 2.16631845,
+          "jacobi_s": 3.5143465500000004,
+          "projection_s": 0.37078906666666667,
+          "acceptance_s": 0.6159713
+        }
+      },
+      {
+        "steps": [
+          481,
+          720
+        ],
+        "median_ms": 10.235841,
+        "mean_ms": 10.1677975375,
+        "mean_stage_ms": {
+          "validation_and_acceleration_s": 0.19434192083333332,
+          "prediction_s": 0.036314175,
+          "neighbour_search_s": 4.318824770833333,
+          "jacobi_s": 4.619918045833334,
+          "projection_s": 0.3790458625,
+          "acceptance_s": 0.61924135
+        }
+      }
+    ],
+    "final_snapshot_sha256": "f04db5653e0db431b5d5c55e50a3933b1b78e62811b29f80281d377afbd49e75",
+    "diagnostics_sha256": "6d5058a624a49f7ad16816af55d2f85ecd03671ae7a424e7ba5d1a424bd53ff1",
+    "mean_stage_ms": {
+      "validation_and_acceleration_s": 0.20391003333333335,
+      "prediction_s": 0.03675689722222222,
+      "neighbour_search_s": 3.168787572222222,
+      "jacobi_s": 4.027402069444444,
+      "projection_s": 0.3781426666666667,
+      "acceptance_s": 0.6223252638888889
+    }
+  }
+}

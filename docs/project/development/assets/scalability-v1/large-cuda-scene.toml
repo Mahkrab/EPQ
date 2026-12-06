@@ -1,0 +1,18 @@
+schema_version=1
+name="large-valid-resource-fixture"
+description="A finite exactly spaced line checks capacity without a dense three-dimensional neighbour allocation"
+randomness="none"
+[configuration]
+source="built_in_defaults"
+[configuration.overrides.numerical]
+particle_spacing_m=0.125
+external_acceleration_m_s2=[0.0,0.0,0.0]
+[particles]
+construction="lattice"
+first_identity=0
+origin_m=[0.0,0.0,0.0]
+counts=[1000001,1,1]
+spacing_m=0.125
+endpoint_rule="counted_half_open"
+order="x_then_y_then_z"
+initial_velocity_m_s=[0.0,0.0,0.0]

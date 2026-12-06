@@ -67,7 +67,7 @@ pub fn run(mode: &str, request: &Path, cache: &Path, destination: &Path) -> Resu
                 solver_s += start.elapsed().as_secs_f64();
                 diagnostics.push(StepDiagnostic::new(step, outcome.cfl));
             }
-            if mode == "bake" && schedule.steps.get(next) == Some(&step) {
+            if mode == "bake" && schedule.steps.get(next) == Some(step) {
                 let snapshot = SnapshotRecord::capture(solver.snapshot());
                 let start = Instant::now();
                 let canonical = format_digest(snapshot.canonical_sha256().map_err(fail)?);
@@ -98,7 +98,7 @@ pub fn run(mode: &str, request: &Path, cache: &Path, destination: &Path) -> Resu
     if mode == "validate" {
         for (index, entry) in entries.iter().enumerate() {
             let snapshot = read_frame(cache, entry, &scene)?;
-            if entry["index"] != index || snapshot.completed_steps() != schedule.steps[index]
+            if entry["index"] != index || schedule.steps.get(index) != Some(snapshot.completed_steps())
                 || format_digest(snapshot.canonical_sha256().map_err(fail)?) != entry["snapshot_sha256"] {
                 return Err(fail("canonical cache mismatch"));
             }
@@ -117,7 +117,7 @@ pub fn run(mode: &str, request: &Path, cache: &Path, destination: &Path) -> Resu
     let mut writer = offscreen::FrameWriter {operations:offscreen::FrameOperations::default(), graphics:&graphics, settings:&settings,
         boundaries:&boundaries, spacing, mass_kg:scene.configuration.derived.particle_mass_kg,
         dt:f64::from(scene.configuration.numerical.fixed_timestep_s),destination,timings:Default::default(),worker:encoding::Worker::new()?};
-    let mut frames = Vec::new();
+    let mut frames = frame_index::FrameIndex::new()?;
     let mut progress = json!({"complete":false,"source_mode":"saved","frames":[]});
     let mut progress_time = Default::default();
     let mut read_s = 0.0;

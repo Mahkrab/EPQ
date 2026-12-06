@@ -1,0 +1,16 @@
+Generating SQLite file ../growth-dense-grid.sqlite from ../growth-dense-grid.nsys-rep
+Processing [../growth-dense-grid.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_api_sum.py]... 
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+55.5,295444184,357,827574.7,66524.0,35167,7971141,1080862.4,cuStreamSynchronize
+31.2,165771375,1,165771375.0,165771375.0,165771375,165771375,0.0,cuCtxCreate_v4
+8.2,43827718,1,43827718.0,43827718.0,43827718,43827718,0.0,cuCtxDestroy_v2
+2.3,12184543,85,143347.6,47808.0,35304,338196,122776.7,cuMemcpyDtoH_v2
+0.8,4044664,15,269644.3,265703.0,2105,693866,155190.3,cuMemAlloc_v2
+0.8,3992139,1088,3669.2,2432.0,1442,390973,11963.7,cuLaunchKernel
+0.7,3588345,1,3588345.0,3588345.0,3588345,3588345,0.0,cuModuleLoadData
+0.4,1957958,1,1957958.0,1957958.0,1957958,1957958,0.0,cuMemAllocHost_v2
+0.1,649667,3,216555.7,227085.0,190834,231748,22397.3,cuMemcpyHtoD_v2
+0.1,407373,1,407373.0,407373.0,407373,407373,0.0,cuMemFree_v2
+0.0,178993,1,178993.0,178993.0,178993,178993,0.0,cuMemsetD8Async
+0.0,11000,1,11000.0,11000.0,11000,11000,0.0,cuStreamCreate
+

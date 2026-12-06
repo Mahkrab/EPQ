@@ -1,0 +1,146 @@
+{
+  "normal": {
+    "boundary": "11 measured inter-first-launch intervals; final measured step excluded to avoid teardown; API waits overlap device busy time",
+    "api": {
+      "cuLaunchKernel": {
+        "calls_per_window": [
+          64
+        ],
+        "median_aggregate_cpu_wall_ms": 0.29562
+      },
+      "cuStreamSynchronize": {
+        "calls_per_window": [
+          21
+        ],
+        "median_aggregate_cpu_wall_ms": 128.510572
+      },
+      "cuMemcpyDtoH_v2": {
+        "calls_per_window": [
+          5
+        ],
+        "median_aggregate_cpu_wall_ms": 10.364394
+      },
+      "cuMemAlloc_v2": {
+        "calls_per_window": [
+          0,
+          1
+        ],
+        "median_aggregate_cpu_wall_ms": 0.0
+      },
+      "cuMemFree_v2": {
+        "calls_per_window": [
+          0,
+          1
+        ],
+        "median_aggregate_cpu_wall_ms": 0.0
+      }
+    }
+  },
+  "dense": {
+    "boundary": "11 measured inter-first-launch intervals; final measured step excluded to avoid teardown; API waits overlap device busy time",
+    "api": {
+      "cuLaunchKernel": {
+        "calls_per_window": [
+          64
+        ],
+        "median_aggregate_cpu_wall_ms": 0.301055
+      },
+      "cuStreamSynchronize": {
+        "calls_per_window": [
+          21
+        ],
+        "median_aggregate_cpu_wall_ms": 289.813724
+      },
+      "cuMemcpyDtoH_v2": {
+        "calls_per_window": [
+          5
+        ],
+        "median_aggregate_cpu_wall_ms": 8.761464
+      },
+      "cuMemAlloc_v2": {
+        "calls_per_window": [
+          0
+        ],
+        "median_aggregate_cpu_wall_ms": 0.0
+      },
+      "cuMemFree_v2": {
+        "calls_per_window": [
+          0
+        ],
+        "median_aggregate_cpu_wall_ms": 0.0
+      }
+    }
+  },
+  "candidate-normal": {
+    "boundary": "11 measured inter-first-launch intervals; final measured step excluded to avoid teardown; API waits overlap device busy time",
+    "api": {
+      "cuLaunchKernel": {
+        "calls_per_window": [
+          64
+        ],
+        "median_aggregate_cpu_wall_ms": 0.295172
+      },
+      "cuStreamSynchronize": {
+        "calls_per_window": [
+          21
+        ],
+        "median_aggregate_cpu_wall_ms": 117.674301
+      },
+      "cuMemcpyDtoH_v2": {
+        "calls_per_window": [
+          5
+        ],
+        "median_aggregate_cpu_wall_ms": 12.445163
+      },
+      "cuMemAlloc_v2": {
+        "calls_per_window": [
+          0,
+          1
+        ],
+        "median_aggregate_cpu_wall_ms": 0.0
+      },
+      "cuMemFree_v2": {
+        "calls_per_window": [
+          0,
+          1
+        ],
+        "median_aggregate_cpu_wall_ms": 0.0
+      }
+    }
+  },
+  "candidate-dense": {
+    "boundary": "11 measured inter-first-launch intervals; final measured step excluded to avoid teardown; API waits overlap device busy time",
+    "api": {
+      "cuLaunchKernel": {
+        "calls_per_window": [
+          64
+        ],
+        "median_aggregate_cpu_wall_ms": 0.288358
+      },
+      "cuStreamSynchronize": {
+        "calls_per_window": [
+          21
+        ],
+        "median_aggregate_cpu_wall_ms": 261.450087
+      },
+      "cuMemcpyDtoH_v2": {
+        "calls_per_window": [
+          5
+        ],
+        "median_aggregate_cpu_wall_ms": 8.974764
+      },
+      "cuMemAlloc_v2": {
+        "calls_per_window": [
+          0
+        ],
+        "median_aggregate_cpu_wall_ms": 0.0
+      },
+      "cuMemFree_v2": {
+        "calls_per_window": [
+          0
+        ],
+        "median_aggregate_cpu_wall_ms": 0.0
+      }
+    }
+  }
+}

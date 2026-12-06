@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/home/oliver/.local/share/maelstrom-experiments/simulation-presentation-v1/viewer-profile/target/release/maelstrom",
+    "view",
+    "/home/oliver/.local/share/maelstrom-experiments/simulation-presentation-v1/viewer-dense-exact-spacing/dense-2097152.toml",
+    "--backend",
+    "cuda",
+    "--steps",
+    "1000000",
+    "--width",
+    "960",
+    "--height",
+    "540",
+    "--fit-camera"
+  ],
+  "environment_overrides": {
+    "MAELSTROM_WINDOW_BACKEND": "wayland",
+    "MAELSTROM_PARTICLE_RENDERER": "impostor",
+    "MAELSTROM_VIEW_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/simulation-presentation-v1/viewer-dense-exact-spacing/dense-2097152.csv",
+    "MAELSTROM_ACCEPTANCE_PROFILE": "/home/oliver/.local/share/maelstrom-experiments/simulation-presentation-v1/viewer-dense-exact-spacing/dense-2097152-accepted.csv"
+  },
+  "exit": 0
+}

@@ -1,0 +1,565 @@
+ACCEPT native_wait ns=51
+DEVICE_ALLOC slot=0 requested=3145728 previous=0 live_before=40 transient_requested=3145768
+ACCEPT native_wait ns=30
+DEVICE_ALLOC slot=1 requested=3145744 previous=0 live_before=3145768 transient_requested=6291512
+ACCEPT native_wait ns=31
+DEVICE_ALLOC slot=2 requested=3145728 previous=0 live_before=6291512 transient_requested=9437240
+ACCEPT native_wait ns=31
+DEVICE_ALLOC slot=3 requested=3145744 previous=0 live_before=9437240 transient_requested=12582984
+ACCEPT native_wait ns=31
+DEVICE_ALLOC slot=4 requested=1048576 previous=0 live_before=12582984 transient_requested=13631560
+ACCEPT native_wait ns=31
+DEVICE_ALLOC slot=5 requested=1048576 previous=0 live_before=13631560 transient_requested=14680136
+ACCEPT native_wait ns=41
+DEVICE_ALLOC slot=6 requested=1048576 previous=0 live_before=14680136 transient_requested=15728712
+ACCEPT native_wait ns=21
+DEVICE_ALLOC slot=7 requested=3145728 previous=0 live_before=15728712 transient_requested=18874440
+ACCEPT native_wait ns=20
+DEVICE_ALLOC slot=8 requested=4194304 previous=0 live_before=18874440 transient_requested=23068744
+ACCEPT native_wait ns=30
+DEVICE_ALLOC slot=12 requested=1048576 previous=0 live_before=23068744 transient_requested=24117320
+ACCEPT native_wait ns=31
+DEVICE_ALLOC slot=13 requested=2097160 previous=0 live_before=24117320 transient_requested=26214480
+ACCEPT output_reserve bytes=3145728 ns=12843
+ACCEPT output_fill ns=1977356
+ACCEPT output_reserve bytes=3145728 ns=8177
+ACCEPT output_fill ns=1689104
+ACCEPT output_reserve bytes=0 ns=51
+ACCEPT output_fill ns=20
+ACCEPT native_wait ns=51
+ACCEPT native_wait ns=30
+ACCEPT reserve slot=7 bytes=65536 ns=696
+ACCEPT initialize slot=7 bytes=65536 ns=2783
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=7 bytes=65536 ns=54994
+ACCEPT reserve slot=7 bytes=65536 ns=491
+ACCEPT initialize slot=7 bytes=65536 ns=2108
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=7 bytes=65536 ns=51351
+ACCEPT native_wait ns=41
+DEVICE_ALLOC slot=10 requested=2382016 previous=0 live_before=26214480 transient_requested=28596496
+ACCEPT reserve slot=10 bytes=8 ns=235
+ACCEPT initialize slot=10 bytes=8 ns=41
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=10 bytes=8 ns=52855
+ACCEPT native_wait ns=31
+DEVICE_ALLOC slot=11 requested=30608384 previous=0 live_before=28596496 transient_requested=59204880
+ACCEPT velocity_effects ns=38283
+ACCEPT reserve slot=2 bytes=3145728 ns=8586
+ACCEPT initialize slot=2 bytes=3145728 ns=1448723
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=2 bytes=3145728 ns=311513
+ACCEPT position_total ns=1814166
+ACCEPT reserve slot=3 bytes=3145744 ns=7685
+ACCEPT initialize slot=3 bytes=3145744 ns=1448273
+ACCEPT native_wait ns=40
+ACCEPT d2h slot=3 bytes=3145744 ns=316128
+ACCEPT velocity_total ns=1831971
+ACCEPT output_reserve bytes=8388608 ns=10479
+ACCEPT output_fill ns=4589016
+ACCEPT pack_and_position_drop bytes=8388608 ns=4622858
+ACCEPT velocity_staging_drop ns=643073
+ACCEPT host_validation ns=293165
+ACCEPT checks_and_device_promote ns=307
+ACCEPT snapshot_swap ns=10
+ACCEPT old_snapshot_drop ns=1092286
+ACCEPT reserve slot=7 bytes=65536 ns=266
+ACCEPT initialize slot=7 bytes=65536 ns=2334
+ACCEPT native_wait ns=30
+ACCEPT d2h slot=7 bytes=65536 ns=48229
+ACCEPT reserve slot=7 bytes=65536 ns=276
+ACCEPT initialize slot=7 bytes=65536 ns=2037
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=7 bytes=65536 ns=50460
+ACCEPT reserve slot=10 bytes=8 ns=358
+ACCEPT initialize slot=10 bytes=8 ns=41
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=10 bytes=8 ns=37648
+ACCEPT velocity_effects ns=35960
+ACCEPT reserve slot=2 bytes=3145728 ns=7194
+ACCEPT initialize slot=2 bytes=3145728 ns=1396297
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=2 bytes=3145728 ns=300850
+ACCEPT position_total ns=1752294
+ACCEPT reserve slot=3 bytes=3145744 ns=7297
+ACCEPT initialize slot=3 bytes=3145744 ns=1482820
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=3 bytes=3145744 ns=333146
+ACCEPT velocity_total ns=1867747
+ACCEPT output_reserve bytes=8388608 ns=7327
+ACCEPT output_fill ns=4205481
+ACCEPT pack_and_position_drop bytes=8388608 ns=4235679
+ACCEPT velocity_staging_drop ns=174
+ACCEPT host_validation ns=283084
+ACCEPT checks_and_device_promote ns=256
+ACCEPT snapshot_swap ns=21
+ACCEPT old_snapshot_drop ns=1037036
+ACCEPT reserve slot=7 bytes=65536 ns=706
+ACCEPT initialize slot=7 bytes=65536 ns=2200
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=7 bytes=65536 ns=48199
+ACCEPT reserve slot=7 bytes=65536 ns=430
+ACCEPT initialize slot=7 bytes=65536 ns=1453
+ACCEPT native_wait ns=30
+ACCEPT d2h slot=7 bytes=65536 ns=46940
+ACCEPT reserve slot=10 bytes=8 ns=348
+ACCEPT initialize slot=10 bytes=8 ns=41
+ACCEPT native_wait ns=30
+ACCEPT d2h slot=10 bytes=8 ns=36421
+ACCEPT native_wait ns=31
+DEVICE_ALLOC slot=11 requested=45912576 previous=30608384 live_before=59204880 transient_requested=105117456
+ACCEPT velocity_effects ns=35858
+ACCEPT reserve slot=2 bytes=3145728 ns=747
+ACCEPT initialize slot=2 bytes=3145728 ns=63754
+ACCEPT native_wait ns=51
+ACCEPT d2h slot=2 bytes=3145728 ns=307337
+ACCEPT position_total ns=416446
+ACCEPT reserve slot=3 bytes=3145744 ns=8381
+ACCEPT initialize slot=3 bytes=3145744 ns=1475043
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=3 bytes=3145744 ns=325829
+ACCEPT velocity_total ns=1853226
+ACCEPT output_reserve bytes=8388608 ns=7194
+ACCEPT output_fill ns=4401490
+ACCEPT pack_and_position_drop bytes=8388608 ns=4437777
+ACCEPT velocity_staging_drop ns=154
+ACCEPT host_validation ns=286697
+ACCEPT checks_and_device_promote ns=338
+ACCEPT snapshot_swap ns=20
+ACCEPT old_snapshot_drop ns=255
+ACCEPT reserve slot=7 bytes=65536 ns=521
+ACCEPT initialize slot=7 bytes=65536 ns=1985
+ACCEPT native_wait ns=31
+ACCEPT d2h slot=7 bytes=65536 ns=45856
+ACCEPT reserve slot=7 bytes=65536 ns=430
+ACCEPT initialize slot=7 bytes=65536 ns=1790
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=7 bytes=65536 ns=40678
+ACCEPT reserve slot=10 bytes=8 ns=236
+ACCEPT initialize slot=10 bytes=8 ns=41
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=10 bytes=8 ns=35100
+ACCEPT velocity_effects ns=35377
+ACCEPT reserve slot=2 bytes=3145728 ns=276
+ACCEPT initialize slot=2 bytes=3145728 ns=57941
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=2 bytes=3145728 ns=316967
+ACCEPT position_total ns=419771
+ACCEPT reserve slot=3 bytes=3145744 ns=368
+ACCEPT initialize slot=3 bytes=3145744 ns=104656
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=3 bytes=3145744 ns=322668
+ACCEPT velocity_total ns=471235
+ACCEPT output_reserve bytes=8388608 ns=378
+ACCEPT output_fill ns=457737
+ACCEPT pack_and_position_drop bytes=8388608 ns=483065
+ACCEPT velocity_staging_drop ns=164
+ACCEPT host_validation ns=276443
+ACCEPT checks_and_device_promote ns=245
+ACCEPT snapshot_swap ns=21
+ACCEPT old_snapshot_drop ns=287
+ACCEPT reserve slot=7 bytes=65536 ns=409
+ACCEPT initialize slot=7 bytes=65536 ns=1822
+ACCEPT native_wait ns=30
+ACCEPT d2h slot=7 bytes=65536 ns=50307
+ACCEPT reserve slot=7 bytes=65536 ns=430
+ACCEPT initialize slot=7 bytes=65536 ns=1351
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=7 bytes=65536 ns=60336
+ACCEPT reserve slot=10 bytes=8 ns=604
+ACCEPT initialize slot=10 bytes=8 ns=51
+ACCEPT native_wait ns=52
+ACCEPT d2h slot=10 bytes=8 ns=52701
+ACCEPT velocity_effects ns=39357
+ACCEPT reserve slot=2 bytes=3145728 ns=389
+ACCEPT initialize slot=2 bytes=3145728 ns=55771
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=2 bytes=3145728 ns=301095
+ACCEPT position_total ns=400696
+ACCEPT reserve slot=3 bytes=3145744 ns=307
+ACCEPT initialize slot=3 bytes=3145744 ns=63846
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=3 bytes=3145744 ns=303418
+ACCEPT velocity_total ns=410664
+ACCEPT output_reserve bytes=8388608 ns=307
+ACCEPT output_fill ns=525861
+ACCEPT pack_and_position_drop bytes=8388608 ns=548302
+ACCEPT velocity_staging_drop ns=174
+ACCEPT host_validation ns=287321
+ACCEPT checks_and_device_promote ns=296
+ACCEPT snapshot_swap ns=20
+ACCEPT old_snapshot_drop ns=256
+ACCEPT reserve slot=7 bytes=65536 ns=296
+ACCEPT initialize slot=7 bytes=65536 ns=1648
+ACCEPT native_wait ns=31
+ACCEPT d2h slot=7 bytes=65536 ns=49816
+ACCEPT reserve slot=7 bytes=65536 ns=348
+ACCEPT initialize slot=7 bytes=65536 ns=1586
+ACCEPT native_wait ns=31
+ACCEPT d2h slot=7 bytes=65536 ns=39307
+ACCEPT reserve slot=10 bytes=8 ns=205
+ACCEPT initialize slot=10 bytes=8 ns=41
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=10 bytes=8 ns=48035
+ACCEPT velocity_effects ns=42990
+ACCEPT reserve slot=2 bytes=3145728 ns=368
+ACCEPT initialize slot=2 bytes=3145728 ns=74048
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=2 bytes=3145728 ns=330444
+ACCEPT position_total ns=448097
+ACCEPT reserve slot=3 bytes=3145744 ns=563
+ACCEPT initialize slot=3 bytes=3145744 ns=86697
+ACCEPT native_wait ns=51
+ACCEPT d2h slot=3 bytes=3145744 ns=315893
+ACCEPT velocity_total ns=446552
+ACCEPT output_reserve bytes=8388608 ns=204
+ACCEPT output_fill ns=541896
+ACCEPT pack_and_position_drop bytes=8388608 ns=564440
+ACCEPT velocity_staging_drop ns=174
+ACCEPT host_validation ns=277558
+ACCEPT checks_and_device_promote ns=225
+ACCEPT snapshot_swap ns=20
+ACCEPT old_snapshot_drop ns=235
+ACCEPT reserve slot=7 bytes=65536 ns=338
+ACCEPT initialize slot=7 bytes=65536 ns=1853
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=7 bytes=65536 ns=50931
+ACCEPT reserve slot=7 bytes=65536 ns=337
+ACCEPT initialize slot=7 bytes=65536 ns=1596
+ACCEPT native_wait ns=31
+ACCEPT d2h slot=7 bytes=65536 ns=43103
+ACCEPT native_wait ns=41
+DEVICE_ALLOC slot=10 requested=3573024 previous=2382016 live_before=74509072 transient_requested=78082096
+ACCEPT reserve slot=10 bytes=8 ns=286
+ACCEPT initialize slot=10 bytes=8 ns=41
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=10 bytes=8 ns=45886
+ACCEPT velocity_effects ns=45262
+ACCEPT reserve slot=2 bytes=3145728 ns=553
+ACCEPT initialize slot=2 bytes=3145728 ns=59016
+ACCEPT native_wait ns=51
+ACCEPT d2h slot=2 bytes=3145728 ns=306980
+ACCEPT position_total ns=410848
+ACCEPT reserve slot=3 bytes=3145744 ns=348
+ACCEPT initialize slot=3 bytes=3145744 ns=55158
+ACCEPT native_wait ns=40
+ACCEPT d2h slot=3 bytes=3145744 ns=322677
+ACCEPT velocity_total ns=423087
+ACCEPT output_reserve bytes=8388608 ns=5874
+ACCEPT output_fill ns=518861
+ACCEPT pack_and_position_drop bytes=8388608 ns=547259
+ACCEPT velocity_staging_drop ns=163
+ACCEPT host_validation ns=284681
+ACCEPT checks_and_device_promote ns=173
+ACCEPT snapshot_swap ns=20
+ACCEPT old_snapshot_drop ns=317
+ACCEPT reserve slot=7 bytes=65536 ns=338
+ACCEPT initialize slot=7 bytes=65536 ns=1627
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=7 bytes=65536 ns=49346
+ACCEPT reserve slot=7 bytes=65536 ns=338
+ACCEPT initialize slot=7 bytes=65536 ns=1422
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=7 bytes=65536 ns=65861
+ACCEPT reserve slot=10 bytes=8 ns=409
+ACCEPT initialize slot=10 bytes=8 ns=41
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=10 bytes=8 ns=41783
+ACCEPT velocity_effects ns=40503
+ACCEPT reserve slot=2 bytes=3145728 ns=348
+ACCEPT initialize slot=2 bytes=3145728 ns=51811
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=2 bytes=3145728 ns=299468
+ACCEPT position_total ns=394956
+ACCEPT reserve slot=3 bytes=3145744 ns=501
+ACCEPT initialize slot=3 bytes=3145744 ns=94485
+ACCEPT native_wait ns=51
+ACCEPT d2h slot=3 bytes=3145744 ns=305619
+ACCEPT velocity_total ns=443370
+ACCEPT output_reserve bytes=8388608 ns=348
+ACCEPT output_fill ns=432389
+ACCEPT pack_and_position_drop bytes=8388608 ns=455097
+ACCEPT velocity_staging_drop ns=184
+ACCEPT host_validation ns=275645
+ACCEPT checks_and_device_promote ns=256
+ACCEPT snapshot_swap ns=21
+ACCEPT old_snapshot_drop ns=317
+ACCEPT reserve slot=7 bytes=65536 ns=276
+ACCEPT initialize slot=7 bytes=65536 ns=2006
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=7 bytes=65536 ns=49068
+ACCEPT reserve slot=7 bytes=65536 ns=338
+ACCEPT initialize slot=7 bytes=65536 ns=1382
+ACCEPT native_wait ns=31
+ACCEPT d2h slot=7 bytes=65536 ns=39910
+ACCEPT reserve slot=10 bytes=8 ns=287
+ACCEPT initialize slot=10 bytes=8 ns=41
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=10 bytes=8 ns=36728
+ACCEPT velocity_effects ns=35479
+ACCEPT reserve slot=2 bytes=3145728 ns=318
+ACCEPT initialize slot=2 bytes=3145728 ns=59271
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=2 bytes=3145728 ns=301392
+ACCEPT position_total ns=404330
+ACCEPT reserve slot=3 bytes=3145744 ns=297
+ACCEPT initialize slot=3 bytes=3145744 ns=58934
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=3 bytes=3145744 ns=299529
+ACCEPT velocity_total ns=401710
+ACCEPT output_reserve bytes=8388608 ns=277
+ACCEPT output_fill ns=486165
+ACCEPT pack_and_position_drop bytes=8388608 ns=508495
+ACCEPT velocity_staging_drop ns=174
+ACCEPT host_validation ns=280055
+ACCEPT checks_and_device_promote ns=236
+ACCEPT snapshot_swap ns=21
+ACCEPT old_snapshot_drop ns=318
+ACCEPT reserve slot=7 bytes=65536 ns=337
+ACCEPT initialize slot=7 bytes=65536 ns=2138
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=7 bytes=65536 ns=48721
+ACCEPT reserve slot=7 bytes=65536 ns=347
+ACCEPT initialize slot=7 bytes=65536 ns=1382
+ACCEPT native_wait ns=31
+ACCEPT d2h slot=7 bytes=65536 ns=47390
+ACCEPT reserve slot=10 bytes=8 ns=399
+ACCEPT initialize slot=10 bytes=8 ns=41
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=10 bytes=8 ns=35960
+ACCEPT velocity_effects ns=36942
+ACCEPT reserve slot=2 bytes=3145728 ns=287
+ACCEPT initialize slot=2 bytes=3145728 ns=53019
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=2 bytes=3145728 ns=300697
+ACCEPT position_total ns=397943
+ACCEPT reserve slot=3 bytes=3145744 ns=368
+ACCEPT initialize slot=3 bytes=3145744 ns=59578
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=3 bytes=3145744 ns=299100
+ACCEPT velocity_total ns=402303
+ACCEPT output_reserve bytes=8388608 ns=225
+ACCEPT output_fill ns=425287
+ACCEPT pack_and_position_drop bytes=8388608 ns=457686
+ACCEPT velocity_staging_drop ns=185
+ACCEPT host_validation ns=278091
+ACCEPT checks_and_device_promote ns=256
+ACCEPT snapshot_swap ns=20
+ACCEPT old_snapshot_drop ns=226
+ACCEPT reserve slot=7 bytes=65536 ns=317
+ACCEPT initialize slot=7 bytes=65536 ns=1565
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=7 bytes=65536 ns=48188
+ACCEPT reserve slot=7 bytes=65536 ns=266
+ACCEPT initialize slot=7 bytes=65536 ns=1218
+ACCEPT native_wait ns=30
+ACCEPT d2h slot=7 bytes=65536 ns=41557
+ACCEPT reserve slot=10 bytes=8 ns=195
+ACCEPT initialize slot=10 bytes=8 ns=41
+ACCEPT native_wait ns=30
+ACCEPT d2h slot=10 bytes=8 ns=35725
+ACCEPT velocity_effects ns=38518
+ACCEPT reserve slot=2 bytes=3145728 ns=317
+ACCEPT initialize slot=2 bytes=3145728 ns=50451
+ACCEPT native_wait ns=30
+ACCEPT d2h slot=2 bytes=3145728 ns=310101
+ACCEPT position_total ns=404974
+ACCEPT reserve slot=3 bytes=3145744 ns=389
+ACCEPT initialize slot=3 bytes=3145744 ns=48332
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=3 bytes=3145744 ns=297196
+ACCEPT velocity_total ns=389481
+ACCEPT output_reserve bytes=8388608 ns=276
+ACCEPT output_fill ns=429861
+ACCEPT pack_and_position_drop bytes=8388608 ns=452303
+ACCEPT velocity_staging_drop ns=174
+ACCEPT host_validation ns=279083
+ACCEPT checks_and_device_promote ns=164
+ACCEPT snapshot_swap ns=21
+ACCEPT old_snapshot_drop ns=317
+ACCEPT reserve slot=7 bytes=65536 ns=307
+ACCEPT initialize slot=7 bytes=65536 ns=1781
+ACCEPT native_wait ns=31
+ACCEPT d2h slot=7 bytes=65536 ns=48445
+ACCEPT reserve slot=7 bytes=65536 ns=266
+ACCEPT initialize slot=7 bytes=65536 ns=1381
+ACCEPT native_wait ns=30
+ACCEPT d2h slot=7 bytes=65536 ns=33166
+ACCEPT reserve slot=10 bytes=8 ns=307
+ACCEPT initialize slot=10 bytes=8 ns=41
+ACCEPT native_wait ns=40
+ACCEPT d2h slot=10 bytes=8 ns=37771
+ACCEPT velocity_effects ns=40821
+ACCEPT reserve slot=2 bytes=3145728 ns=337
+ACCEPT initialize slot=2 bytes=3145728 ns=50399
+ACCEPT native_wait ns=51
+ACCEPT d2h slot=2 bytes=3145728 ns=299540
+ACCEPT position_total ns=393789
+ACCEPT reserve slot=3 bytes=3145744 ns=369
+ACCEPT initialize slot=3 bytes=3145744 ns=75747
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=3 bytes=3145744 ns=308085
+ACCEPT velocity_total ns=427825
+ACCEPT output_reserve bytes=8388608 ns=399
+ACCEPT output_fill ns=427477
+ACCEPT pack_and_position_drop bytes=8388608 ns=449939
+ACCEPT velocity_staging_drop ns=184
+ACCEPT host_validation ns=282276
+ACCEPT checks_and_device_promote ns=307
+ACCEPT snapshot_swap ns=20
+ACCEPT old_snapshot_drop ns=276
+ACCEPT reserve slot=7 bytes=65536 ns=318
+ACCEPT initialize slot=7 bytes=65536 ns=1719
+ACCEPT native_wait ns=31
+ACCEPT d2h slot=7 bytes=65536 ns=47923
+ACCEPT reserve slot=7 bytes=65536 ns=277
+ACCEPT initialize slot=7 bytes=65536 ns=1402
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=7 bytes=65536 ns=46634
+ACCEPT reserve slot=10 bytes=8 ns=318
+ACCEPT initialize slot=10 bytes=8 ns=41
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=10 bytes=8 ns=35592
+ACCEPT velocity_effects ns=39204
+ACCEPT reserve slot=2 bytes=3145728 ns=399
+ACCEPT initialize slot=2 bytes=3145728 ns=50420
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=2 bytes=3145728 ns=302763
+ACCEPT position_total ns=397493
+ACCEPT reserve slot=3 bytes=3145744 ns=317
+ACCEPT initialize slot=3 bytes=3145744 ns=59231
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=3 bytes=3145744 ns=297145
+ACCEPT velocity_total ns=399959
+ACCEPT output_reserve bytes=8388608 ns=296
+ACCEPT output_fill ns=492960
+ACCEPT pack_and_position_drop bytes=8388608 ns=515166
+ACCEPT velocity_staging_drop ns=174
+ACCEPT host_validation ns=284845
+ACCEPT checks_and_device_promote ns=164
+ACCEPT snapshot_swap ns=21
+ACCEPT old_snapshot_drop ns=286
+ACCEPT reserve slot=7 bytes=65536 ns=379
+ACCEPT initialize slot=7 bytes=65536 ns=1842
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=7 bytes=65536 ns=48280
+ACCEPT reserve slot=7 bytes=65536 ns=276
+ACCEPT initialize slot=7 bytes=65536 ns=1167
+ACCEPT native_wait ns=31
+ACCEPT d2h slot=7 bytes=65536 ns=45641
+ACCEPT reserve slot=10 bytes=8 ns=286
+ACCEPT initialize slot=10 bytes=8 ns=41
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=10 bytes=8 ns=35438
+ACCEPT velocity_effects ns=35243
+ACCEPT reserve slot=2 bytes=3145728 ns=338
+ACCEPT initialize slot=2 bytes=3145728 ns=56980
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=2 bytes=3145728 ns=312823
+ACCEPT position_total ns=414235
+ACCEPT reserve slot=3 bytes=3145744 ns=378
+ACCEPT initialize slot=3 bytes=3145744 ns=64982
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=3 bytes=3145744 ns=312905
+ACCEPT velocity_total ns=422770
+ACCEPT output_reserve bytes=8388608 ns=215
+ACCEPT output_fill ns=450430
+ACCEPT pack_and_position_drop bytes=8388608 ns=473046
+ACCEPT velocity_staging_drop ns=184
+ACCEPT host_validation ns=282809
+ACCEPT checks_and_device_promote ns=246
+ACCEPT snapshot_swap ns=20
+ACCEPT old_snapshot_drop ns=236
+ACCEPT reserve slot=7 bytes=65536 ns=327
+ACCEPT initialize slot=7 bytes=65536 ns=2395
+ACCEPT native_wait ns=31
+ACCEPT d2h slot=7 bytes=65536 ns=47574
+ACCEPT reserve slot=7 bytes=65536 ns=256
+ACCEPT initialize slot=7 bytes=65536 ns=1238
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=7 bytes=65536 ns=41742
+ACCEPT reserve slot=10 bytes=8 ns=307
+ACCEPT initialize slot=10 bytes=8 ns=51
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=10 bytes=8 ns=37915
+ACCEPT velocity_effects ns=34947
+ACCEPT reserve slot=2 bytes=3145728 ns=307
+ACCEPT initialize slot=2 bytes=3145728 ns=50092
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=2 bytes=3145728 ns=328439
+ACCEPT position_total ns=423946
+ACCEPT reserve slot=3 bytes=3145744 ns=307
+ACCEPT initialize slot=3 bytes=3145744 ns=56017
+ACCEPT native_wait ns=40
+ACCEPT d2h slot=3 bytes=3145744 ns=295253
+ACCEPT velocity_total ns=394925
+ACCEPT output_reserve bytes=8388608 ns=266
+ACCEPT output_fill ns=416763
+ACCEPT pack_and_position_drop bytes=8388608 ns=438980
+ACCEPT velocity_staging_drop ns=174
+ACCEPT host_validation ns=278459
+ACCEPT checks_and_device_promote ns=194
+ACCEPT snapshot_swap ns=20
+ACCEPT old_snapshot_drop ns=297
+ACCEPT reserve slot=7 bytes=65536 ns=307
+ACCEPT initialize slot=7 bytes=65536 ns=1791
+ACCEPT native_wait ns=31
+ACCEPT d2h slot=7 bytes=65536 ns=48168
+ACCEPT reserve slot=7 bytes=65536 ns=266
+ACCEPT initialize slot=7 bytes=65536 ns=1269
+ACCEPT native_wait ns=31
+ACCEPT d2h slot=7 bytes=65536 ns=46152
+ACCEPT reserve slot=10 bytes=8 ns=194
+ACCEPT initialize slot=10 bytes=8 ns=41
+ACCEPT native_wait ns=31
+ACCEPT d2h slot=10 bytes=8 ns=38887
+ACCEPT velocity_effects ns=42325
+ACCEPT reserve slot=2 bytes=3145728 ns=297
+ACCEPT initialize slot=2 bytes=3145728 ns=49396
+ACCEPT native_wait ns=40
+ACCEPT d2h slot=2 bytes=3145728 ns=297923
+ACCEPT position_total ns=391261
+ACCEPT reserve slot=3 bytes=3145744 ns=389
+ACCEPT initialize slot=3 bytes=3145744 ns=55127
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=3 bytes=3145744 ns=303582
+ACCEPT velocity_total ns=403408
+ACCEPT output_reserve bytes=8388608 ns=215
+ACCEPT output_fill ns=428347
+ACCEPT pack_and_position_drop bytes=8388608 ns=450645
+ACCEPT velocity_staging_drop ns=174
+ACCEPT host_validation ns=278520
+ACCEPT checks_and_device_promote ns=174
+ACCEPT snapshot_swap ns=20
+ACCEPT old_snapshot_drop ns=235
+ACCEPT reserve slot=7 bytes=65536 ns=287
+ACCEPT initialize slot=7 bytes=65536 ns=2282
+ACCEPT native_wait ns=31
+ACCEPT d2h slot=7 bytes=65536 ns=48199
+ACCEPT reserve slot=7 bytes=65536 ns=266
+ACCEPT initialize slot=7 bytes=65536 ns=1197
+ACCEPT native_wait ns=31
+ACCEPT d2h slot=7 bytes=65536 ns=47216
+ACCEPT reserve slot=10 bytes=8 ns=194
+ACCEPT initialize slot=10 bytes=8 ns=41
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=10 bytes=8 ns=38058
+ACCEPT velocity_effects ns=35724
+ACCEPT reserve slot=2 bytes=3145728 ns=307
+ACCEPT initialize slot=2 bytes=3145728 ns=50962
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=2 bytes=3145728 ns=301269
+ACCEPT position_total ns=396184
+ACCEPT reserve slot=3 bytes=3145744 ns=307
+ACCEPT initialize slot=3 bytes=3145744 ns=55260
+ACCEPT native_wait ns=41
+ACCEPT d2h slot=3 bytes=3145744 ns=299816
+ACCEPT velocity_total ns=399182
+ACCEPT output_reserve bytes=8388608 ns=266
+ACCEPT output_fill ns=409958
+ACCEPT pack_and_position_drop bytes=8388608 ns=432174
+ACCEPT velocity_staging_drop ns=173
+ACCEPT host_validation ns=281949
+ACCEPT checks_and_device_promote ns=194
+ACCEPT snapshot_swap ns=20
+ACCEPT old_snapshot_drop ns=307
